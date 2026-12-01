@@ -62,7 +62,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .hud .loc{margin-top:3px;font-size:11.5px;color:#e7d6b6;opacity:.85}
 .hud .rt{pointer-events:auto;display:flex;gap:8px}
 .chip{background:rgba(24,16,10,.82);border:1px solid var(--line);color:var(--paper);
-  padding:8px 11px;border-radius:12px;font-size:12px;display:flex;align-items:center;gap:6px;
+  padding:8px 11px;border-radius:12px;font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap;
   box-shadow:0 6px 18px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
 .chip b{color:var(--gold);font-weight:700}
 
@@ -112,8 +112,14 @@ body:not(.playing) .hintbar{display:none}
 .back-btn{border:1px solid rgba(240,206,140,.32);background:rgba(20,13,8,.72);color:#ffe8bd;
   font-size:12.5px;padding:8px 12px;border-radius:11px;backdrop-filter:blur(6px);white-space:nowrap}
 .back-btn:active{transform:translateY(1px)}
-.scene-top .rt{margin-left:auto;display:flex;align-items:center;gap:7px}
-.scene-crumb{font-size:11px;color:#e2cfa9;opacity:.85;text-align:right;line-height:1.3;margin-right:2px}
+.scene-top .rt{margin-left:auto;display:flex;align-items:center;gap:7px;min-width:0}
+.scene-crumb{font-size:11px;color:#e2cfa9;opacity:.85;text-align:right;line-height:1.3;margin-right:2px;overflow:hidden}
+@media(max-width:374px){
+  .scene-top .rt{gap:6px}
+  .scene-top .scene-crumb{display:none}
+  .scene-top .chip{padding:7px 9px;font-size:11.5px}
+  .scene-top .back-btn{padding:7px 9px;font-size:11.5px}
+}
 .chip.book{background:rgba(24,16,10,.86)}
 
 #stage{position:absolute;inset:0;overflow:hidden;overflow:clip}
@@ -135,7 +141,8 @@ body:not(.playing) .hintbar{display:none}
 .pnav:active{background:rgba(230,189,104,.4)}
 .pnav[disabled]{opacity:.2;pointer-events:none}
 
-.hotspot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:none;padding:0;z-index:5;display:grid;place-items:center}
+.hotspot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:none;padding:0;z-index:5;display:grid;place-items:center;
+  transition:opacity .25s ease}
 .hotspot .dot{width:13px;height:13px;border-radius:50%;background:#fff2c9;
   box-shadow:0 0 0 3px rgba(255,214,120,.34),0 0 16px 6px rgba(255,190,70,.6);transition:all .3s}
 .hotspot .ring{position:absolute;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,216,130,.65);animation:pulse 2.6s ease-out infinite}
@@ -155,6 +162,8 @@ body:not(.playing) .hintbar{display:none}
 .hotspot.on .tag:before{content:"✓ "}
 .hotspot:hover .dot{transform:scale(1.25)}
 
+#sceneScreen.immersive .hotspot,
+#sceneScreen.hide-dots .hotspot{opacity:0;pointer-events:none}
 #sceneScreen.immersive .scene-card{opacity:0;pointer-events:none;transform:translateY(26px)}
 #sceneScreen.immersive .scene-bg{filter:blur(26px) brightness(.34) saturate(1.1)}
 #sceneScreen.immersive .scene-veil{opacity:.55}
@@ -326,6 +335,7 @@ blockquote{margin:14px 0 0;padding:13px 15px;border-radius:4px 16px 16px 16px;ba
       <button class="back-btn" id="backToMap" data-testid="backToMap">🗺️ 지도로</button>
       <div class="rt">
         <div class="scene-crumb serif" id="crumb">한양 · 1795</div>
+        <button class="chip icon" id="dotsBtn" data-testid="dotsBtn" aria-label="반짝이는 점 숨기기" aria-pressed="false" title="반짝이는 점 숨기기">점 숨김</button>
         <button class="chip icon" id="immersBtn" data-testid="immersBtn" aria-label="크게 보기" title="크게 보기">크게</button>
         <button class="chip book" id="sceneBook" data-testid="sceneBook">수첩 <b id="scHudCount">0/12</b></button>
       </div>
@@ -916,7 +926,7 @@ function renderSpots(){
     layer.appendChild(b);
   });
   $('#scCount').textContent='이야기 '+found+'/'+sc.spots.length;
-  $('#scHint').textContent = found>=sc.spots.length ? '이 풍경의 이야기를 모두 찾았어요. 다른 풍경으로 넘어가 볼까요?' : '그림 위 반짝이는 점을 눌러 보세요';
+  updateSceneHint(found, sc.spots.length);
   var chips=$('#scChips'); chips.innerHTML='';
   sc.spots.forEach(function(sp,i){
     var c=document.createElement('button');
@@ -926,6 +936,13 @@ function renderSpots(){
     chips.appendChild(c);
   });
   if(sceneOpen) setTimeout(layoutScene,10);
+}
+
+function updateSceneHint(found, total){
+  if(found===undefined && curPlace){ var sc=curPlace.scenes[curScene]; found=sceneFound(curPlace,sc); total=sc.spots.length; }
+  var dotsOff=$('#sceneScreen').classList.contains('hide-dots');
+  $('#scHint').textContent = dotsOff ? '점을 숨겼어요. 위의 ‘점 표시’를 누르면 다시 나타나요'
+    : (found>=total ? '이 풍경의 이야기를 모두 찾았어요. 다른 풍경으로 넘어가 볼까요?' : '그림 위 반짝이는 점을 눌러 보세요');
 }
 
 function openSpot(i){
@@ -962,6 +979,15 @@ function toggleImmersive(){
   requestAnimationFrame(layoutScene);
   setTimeout(layoutScene,320);
 }
+function toggleDots(){
+  var off=$('#sceneScreen').classList.toggle('hide-dots');
+  $('#dotsBtn').textContent=off?'점 표시':'점 숨김';
+  $('#dotsBtn').title=off?'반짝이는 점 다시 보기':'반짝이는 점 숨기기';
+  $('#dotsBtn').setAttribute('aria-label',off?'반짝이는 점 다시 보기':'반짝이는 점 숨기기');
+  $('#dotsBtn').setAttribute('aria-pressed',off?'true':'false');
+  if(curPlace) updateSceneHint();
+}
+$('#dotsBtn').addEventListener('click',toggleDots);
 $('#immersBtn').addEventListener('click',toggleImmersive);
 $('#nextPhoto').addEventListener('click',nextScene);
 $('#prevPhoto').addEventListener('click',prevScene);
@@ -1111,7 +1137,7 @@ $('#continueBtn').addEventListener('click',function(){
 window.addEventListener('load',function(){ resize(); });
 
 window.__hanyang={
-  places:PLACES, state:state, enter:enterPlace, exit:exitScene,
+  places:PLACES, state:state, enter:enterPlace, exit:exitScene, toggleDots:toggleDots, toggleImmersive:toggleImmersive,
   map:M, found:totalFound, visits:visits, share:buildShareText, walkTo:walkTo,
   showScene:function(i){showScene(i);}, next:nextScene, prev:prevScene,
   sceneIndex:function(){return curScene;}, current:function(){return curPlace&&curPlace.id;},
