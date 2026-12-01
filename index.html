@@ -568,7 +568,16 @@ function step(dt){
     p.dir = Math.abs(dx)>Math.abs(dy) ? (dx>0?'right':'left') : (dy>0?'down':'up');
     p.phase+=dt*9;
     if(moved) M.stuck=0; else M.stuck+=dt;
-    if(M.stuck>1.6 && M.target){ M.route=[]; M.target=null; M.stuck=0; toast('길이 막혔어요. 돌아가서 걸어가 볼까요?'); }
+    if(M.stuck>0.5 && M.target){
+      /* 막히면 옆으로 돌아간다 */
+      var cands=[[76,0],[-76,0],[0,76],[0,-76],[56,56],[-56,56],[56,-56],[-56,-56]];
+      var found=false;
+      for(var ci=0;ci<cands.length;ci++){
+        var nx=p.x+cands[ci][0], ny=p.y+cands[ci][1];
+        if(!blocked(nx,ny)){ M.route=[{x:nx,y:ny}].concat(computeRoute(nx,ny)); M.stuck=0; found=true; break; }
+      }
+      if(!found && M.stuck>2.4){ M.route=[]; M.target=null; M.stuck=0; toast('길이 막혔어요. 돌아가서 걸어가 볼까요?'); }
+    }
   }
   p.moving=!!(dx||dy);
   if(!p.moving) p.phase*=0.6;
