@@ -271,7 +271,7 @@ blockquote{margin:14px 0 0;padding:13px 15px;border-radius:4px 16px 16px 16px;ba
 /* ---------- TOAST / COPY ---------- */
 #toast{position:absolute;left:50%;top:calc(74px + env(safe-area-inset-top));transform:translate(-50%,-10px);z-index:90;
   background:rgba(20,13,8,.94);border:1px solid var(--line);color:#ffeccb;font-size:12.5px;padding:10px 16px;border-radius:99px;
-  opacity:0;transition:all .3s ease;pointer-events:none;max-width:86vw;text-align:center;box-shadow:var(--shadow)}
+  opacity:0;transition:all .3s ease;pointer-events:none;width:max-content;max-width:86vw;text-align:center;box-shadow:var(--shadow)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .copybox{width:100%;height:180px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#f0e2c8;
   font-size:12px;line-height:1.55;padding:12px;resize:none;font-family:inherit}
@@ -983,7 +983,7 @@ function exitScene(){
   window.__mapFade=setTimeout(function(){ if(!sceneOpen) $('#sceneScreen').classList.remove('on'); },430);
   closeAllSheets();
   startLoop(); updateHUD(); updateEnter(); buildPins();
-  setTimeout(function(){ if(!sceneOpen) toast('다시 걸어서 다음 명소로 가 볼까요',1600); },600);
+  setTimeout(function(){ if(!sceneOpen) toast('다음 명소로 걸어가 볼까요',1600); },600);
 }
 $('#backToMap').addEventListener('click',exitScene);
 $('#scFold').addEventListener('click',function(){
