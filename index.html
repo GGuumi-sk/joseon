@@ -47,6 +47,11 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .pin.done .head{background:linear-gradient(150deg,#a9d6bd,#4f8369);border-color:#1f3a2c}
 .pin.done .tag{color:#cdebdc}
 .pin:active .body{transform:translateY(-2px) scale(.96)}
+#mapScreen.fit .pin .tag{display:none}
+#mapScreen.fit .enter{display:none !important}
+#mapScreen.fit .pin .head{width:22px;height:22px}
+#mapScreen.fit .pin .head span{font-size:10px}
+@media(max-width:619px){ #zoomBtn{display:none} }
 
 .hud{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 14px 26px;
   display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;
@@ -513,6 +518,7 @@ function fitZoom(){
 }
 function toggleFit(){
   M.fit=!M.fit;
+  $('#mapScreen').classList.toggle('fit',!!M.fit);
   resize();
   $('#zoomBtn').textContent=M.fit?'따라가기':'지도 전체';
   toast(M.fit?'지도 전체를 봅니다. 명소를 눌러 바로 들어갈 수 있어요':'여행자 주변을 따라갑니다',2000);
@@ -744,7 +750,10 @@ function showPop(pl,btn){
   var pop=$('#pinPop'); pop.classList.remove('hidden');
   var r=btn.getBoundingClientRect(), ar=$('#mapScreen').getBoundingClientRect();
   var x=Math.min(Math.max(r.left-ar.left,120), cw-120);
-  pop.style.transform='translate('+x+'px,'+Math.max(r.top-ar.top-6,92)+'px) translate(-50%,-100%)';
+  var ph=pop.offsetHeight||130;
+  var y=Math.max(r.top-ar.top-6, ph+14);
+  y=Math.min(y, ch-10);
+  pop.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-100%)';
 }
 function hidePop(){ $('#pinPop').classList.add('hidden'); popPlace=null; }
 $('#popWalk').addEventListener('click',function(){
