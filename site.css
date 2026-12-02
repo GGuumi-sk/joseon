@@ -43,6 +43,9 @@ a:hover{text-decoration:underline}
 .site-nav a:hover{color:var(--gold2);text-decoration:none}
 .site-nav a[aria-current="page"]{color:var(--gold2);border-bottom-color:var(--gold)}
 .site-nav a em{font-style:normal;font-size:11px;color:var(--dim2);margin-left:4px}
+.nav-en{display:none}
+html[data-lang="en"] .nav-ko{display:none}
+html[data-lang="en"] .nav-en{display:inline}
 
 /* ---------- layout ---------- */
 .wrap{max-width:940px;margin:0 auto;padding:0 18px}
