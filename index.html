@@ -1910,7 +1910,10 @@ function chatKwHit(text, k){
 }
 function matchChatTopic(text){
   var low=text.toLowerCase().replace(/\s+/g,' ').trim();
-  var list=(CHAT.place_kw[chatEra]||[]).concat(CHAT.topics[chatEra]);
+  var places=(CHAT.place_kw[chatEra]||[]);
+  var list=places.filter(function(x){return x.id!=='here';})
+    .concat(CHAT.topics[chatEra])
+    .concat(places.filter(function(x){return x.id==='here';}));
   var best=null, bs=0;
   list.forEach(function(tp){
     var sc=0;
