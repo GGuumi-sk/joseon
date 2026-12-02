@@ -103,6 +103,8 @@ body:not(.playing) .hintbar{display:none}
 .pop button{flex:1;border-radius:10px;padding:8px 6px;font-size:12px;border:1px solid rgba(240,206,140,.3);
   background:rgba(255,235,190,.08);color:#ffe9c0}
 .pop button.go{background:linear-gradient(160deg,#f6dc9f,#cf9b43);color:#26180a;font-weight:700;border-color:transparent}
+.pop button.chatpop{width:100%;flex:none;margin-top:6px;padding:7px 6px;font-size:12px;font-weight:600;
+  border:1px solid rgba(140,205,175,.42);background:rgba(80,150,115,.18);color:#dcf3e6}
 
 /* ---------- SCENE ---------- */
 .scene-bg{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(22px) brightness(.62) saturate(1.08);transform:scale(1.1);transition:background-image .3s}
@@ -240,12 +242,64 @@ blockquote{margin:14px 0 0;padding:13px 15px;border-radius:4px 16px 16px 16px;ba
 /* ---------- COMPARE (1795 ↔ 2026) ---------- */
 .sc-share{display:inline-flex;align-items:center;gap:5px;margin-left:auto;margin-right:4px;
   border:1px solid rgba(230,189,104,.55);background:rgba(230,189,104,.16);color:#ffe2ab;
-  font-size:11px;font-weight:700;letter-spacing:.01em;padding:5px 10px;border-radius:99px;white-space:nowrap;
+  font-size:11px;font-weight:700;letter-spacing:.01em;padding:7px 11px;border-radius:99px;white-space:nowrap;
   transition:transform .15s ease,background .2s ease}
 .sc-share:active{transform:scale(.96)}
 .sc-share .ss-ico{font-size:12px;line-height:1}
 @media(max-width:480px){ .sc-share{font-size:10.5px;padding:4px 9px;gap:4px} .sc-eyebrow{letter-spacing:.08em} .sc-fold{flex:none} }
 @media(max-width:374px){ .sc-share{font-size:10px;padding:4px 7px;gap:3px} }
+
+/* ---------- CHAT (1795 사람 · 2026 가이드) ---------- */
+.sc-chat{display:inline-flex;align-items:center;gap:5px;margin-left:auto;
+  border:1px solid rgba(140,205,175,.5);background:rgba(80,150,115,.2);color:#dcf3e6;
+  font-size:11px;font-weight:700;letter-spacing:.01em;padding:7px 11px;border-radius:99px;white-space:nowrap;
+  transition:transform .15s ease,background .2s ease}
+.sc-chat:active{transform:scale(.96)}
+.sc-chat .ss-ico{font-size:12px;line-height:1}
+.sc-top .sc-share{margin-left:4px}
+.scene-card.nowmode .sc-chat{border-color:rgba(140,205,235,.55);background:rgba(70,130,175,.22);color:#e0f3ff}
+@media(max-width:480px){ .sc-chat{font-size:10.5px;padding:6px 9px;gap:4px} }
+@media(max-width:430px){ .sc-eyebrow{display:none} }
+@media(max-width:374px){ .sc-chat{font-size:10px;padding:6px 7px;gap:3px} }
+#chatSheet{z-index:72}
+#chatSheet .card{width:min(560px,100%);max-height:92%;height:min(86vh,720px);padding:0;overflow:hidden;
+  display:flex;flex-direction:column;background:linear-gradient(178deg,#241a12,#120c08)}
+@media(min-width:860px){ #chatSheet .card{border-radius:22px;border-bottom:1px solid var(--line)} }
+.ch-head{display:flex;align-items:center;gap:10px;padding:14px 14px 8px;flex:none;
+  background:linear-gradient(180deg,rgba(255,235,190,.07),transparent);border-bottom:1px solid rgba(240,206,140,.12)}
+.ch-ava{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 22%;flex:none;
+  background:#2a1c11;border:1px solid rgba(240,206,140,.4);box-shadow:0 6px 18px -8px rgba(0,0,0,.9)}
+.ch-who{min-width:0;flex:1}
+.ch-who b{display:block;font-size:16px;line-height:1.25;color:#fff0d0;font-weight:600}
+.ch-who span{display:block;margin-top:2px;font-size:11px;line-height:1.35;color:#c0ab88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-era{display:flex;flex:none;padding:2px;gap:2px;border-radius:99px;border:1px solid rgba(240,206,140,.24);background:rgba(0,0,0,.22)}
+.ch-era button{border:0;background:none;color:#a99879;font-size:10px;font-weight:700;letter-spacing:.02em;
+  padding:5px 7px;border-radius:99px;line-height:1;font-family:inherit}
+.ch-era button[aria-pressed="true"]{background:linear-gradient(160deg,#f6dc9f,#cf9b43);color:#2a1a08}
+.ch-era button[aria-pressed="true"][data-era="now"]{background:linear-gradient(160deg,#bfe8ff,#5fa8cf);color:#0d2433}
+.ch-place{flex:none;font-size:10.5px;letter-spacing:.02em;color:#9c8b70;padding:0 16px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 14px 12px;display:flex;flex-direction:column;gap:8px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.msg{max-width:86%;padding:9px 12px;border-radius:4px 14px 14px 14px;background:rgba(255,235,190,.085);
+  font-size:13px;line-height:1.62;color:#f0e2c8;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;border-radius:14px 4px 14px 14px;background:linear-gradient(160deg,#f6dc9f,#cf9b43);color:#2a1a08;font-weight:500}
+.msg.typing{color:#b9a689;font-style:italic}
+.ch-loading{margin:14px 4px;font-size:12.5px;color:#bda98a}
+.ch-fail{margin:14px 4px;font-size:12.5px;line-height:1.6;color:#e8c9b0}
+.ch-chips{flex:none;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:9px 14px;border-top:1px solid rgba(240,206,140,.12);
+  scrollbar-width:none;-ms-overflow-style:none;background:rgba(0,0,0,.12)}
+.ch-chips::-webkit-scrollbar{display:none}
+.ch-chips button{flex:none;max-width:min(280px,80vw);font-size:11.5px;padding:7px 11px;border-radius:99px;line-height:1.25;
+  border:1px solid rgba(240,206,140,.28);background:rgba(255,235,190,.06);color:#e9d7b4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit}
+.ch-chips button:active{background:rgba(230,189,104,.2)}
+.ch-form{flex:none;display:flex;gap:7px;padding:9px 12px 6px;border-top:1px solid rgba(240,206,140,.14);background:rgba(10,6,4,.5)}
+.ch-form input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid rgba(240,206,140,.26);
+  background:rgba(0,0,0,.3);color:#ffe9c3;font-size:16px;font-family:inherit}
+.ch-form input::placeholder{color:#8e7d63;font-size:13px}
+.ch-form input:focus{outline:none;border-color:rgba(240,206,140,.62)}
+.ch-form button{flex:none;padding:0 15px;border-radius:12px;border:0;font-size:13px;font-weight:700;font-family:inherit;
+  background:linear-gradient(160deg,#f6dc9f,#cf9b43);color:#2a1a08}
+.ch-note{flex:none;margin:0;padding:0 14px calc(8px + env(safe-area-inset-bottom));font-size:9.5px;line-height:1.4;color:#7f7059;background:rgba(10,6,4,.5)}
 #shareSheet .card{width:min(520px,100%)}
 .share-prev{margin:6px 0 6px;border-radius:14px;overflow:hidden;background:#120d08;border:1px solid rgba(240,206,140,.18)}
 .share-prev img{display:block;width:100%;height:auto}
@@ -438,6 +492,7 @@ gtag('config', 'G-WQPE3KXQ1N');
           <button id="popWalk" data-t="popWalk">걸어서 가기</button>
           <button id="popGo" class="go" data-t="popGo">바로 들어가기</button>
         </div>
+        <button id="popChat" class="chatpop" data-testid="popChat"><span>💬</span> <span data-t="chatBtn">대화하기</span></button>
       </div>
     </div>
   </section>
@@ -477,6 +532,7 @@ gtag('config', 'G-WQPE3KXQ1N');
         <div class="sc-top">
           <span class="sc-eyebrow" id="scEyebrow">시간여행 · 1795</span>
           <span class="sc-count" id="scCount">이야기 0/3</span>
+          <button class="sc-chat" id="sceneChat" data-testid="sceneChat" data-ta="chatBtnAriaPast"><span class="ss-ico">💬</span><span data-t="chatBtn">대화하기</span></button>
           <button class="sc-share" id="cmpShareBtn" data-testid="cmpShareBtn" data-ta="cmpBtnAria"><span class="ss-ico">📸</span><span data-t="cmpBtn">반반 공유</span></button>
           <button class="sc-fold" id="scFold" aria-label="설명 접기" data-ta="foldAria">▾</button>
         </div>
@@ -527,6 +583,29 @@ gtag('config', 'G-WQPE3KXQ1N');
         <button class="primary" id="cmpSaveBtn" data-testid="cmpSaveBtn" data-t="cmpSave">이미지 저장</button>
         <button id="cmpDoBtn" data-testid="cmpDoBtn" data-t="cmpDo">공유하기</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ============ CHAT (1795 사람 · 2026 가이드) ============ -->
+  <div class="sheet hidden" id="chatSheet" data-testid="chatSheet" role="dialog" aria-modal="true" data-ta="chatSheetAria">
+    <div class="card">
+      <div class="ch-head">
+        <img class="ch-ava" id="chImg" alt="" loading="lazy" decoding="async">
+        <div class="ch-who"><b id="chName"></b><span id="chRole"></span></div>
+        <div class="ch-era" role="group" data-ta="chatEraAria">
+          <button type="button" data-era="past" aria-pressed="true">1795</button>
+          <button type="button" data-era="now" aria-pressed="false">2026</button>
+        </div>
+        <button class="x" data-close aria-label="close">×</button>
+      </div>
+      <div class="ch-place" id="chPlace"></div>
+      <div class="ch-body" id="chBody" data-testid="chBody" aria-live="polite"></div>
+      <div class="ch-chips" id="chChips" data-testid="chChips"></div>
+      <form class="ch-form" id="chForm" autocomplete="off">
+        <input id="chInput" data-testid="chInput" type="text" maxlength="200" data-ph="chatInput" aria-label="ask">
+        <button type="submit" id="chSend" data-testid="chSend" data-t="chatSend">보내기</button>
+      </form>
+      <p class="ch-note" data-t="chatNote">역사 기록을 바탕으로 재구성한 상상 속 인물의 대화입니다.</p>
     </div>
   </div>
 
@@ -694,6 +773,17 @@ ko: {
   cmpShareText: '{p} — 1795년과 2026년, 같은 자리',
   cmpCityHanyang: '한양 1795 · 서울', cmpCityGwangju: '광주목 1795 · 광주광역시',
   cmpSrc: '대한민국 시간여행 1795 · gguumi-sk.github.io/joseon',
+  chatBtn: '대화하기', chatBtnAriaPast: '이곳의 1795년 사람과 대화하기', chatBtnAriaNow: '이곳의 2026년 가이드와 대화하기',
+  chatEraPast: '1795년 사람', chatEraNow: '2026년 가이드', chatEraAria: '대화 상대 시대 바꾸기',
+  chatSheetAria: '명소 캐릭터와 대화',
+  chatInput: '궁금한 것을 물어보세요', chatSend: '보내기',
+  chatLoading: '이야기를 불러오는 중…',
+  chatFail: '이야기를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.',
+  chatFallbackPast: '그런 것은 내가 잘 알지 못하오. 대신 아래 추천 질문을 눌러 보시지요.',
+  chatFallbackNow: '그건 제가 자신 있게 답할 분야는 아니에요. 대신 아래 추천 질문을 눌러 보세요.',
+  chatNote: '역사 기록을 바탕으로 재구성한 상상 속 인물의 대화입니다.',
+  chatWhoPast: '나는 {name}, {role}. 이곳에서 만난 것도 인연이니 궁금한 것을 물어보시오.',
+  chatWhoNow: '저는 {name}이고, {role}이에요. 이 동네는 제가 자주 오는 곳이라 편하게 물어보세요.',
   share: '내 여행기 공유하기',
   copyTitle: '여행기 복사', copyNote: '아래 글을 복사해서 어디든 붙여 넣어 보세요.', close: '닫기',
   startKicker: '조선 후기 · 한양(서울)과 광주목(광주광역시)',
@@ -782,6 +872,17 @@ en: {
   cmpShareText: '{p} — the same place in 1795 and 2026',
   cmpCityHanyang: 'Hanyang 1795 · Seoul', cmpCityGwangju: 'Gwangju-mok 1795 · Gwangju',
   cmpSrc: 'Korea Time Travel 1795 · gguumi-sk.github.io/joseon/?lang=en',
+  chatBtn: 'Ask Local', chatBtnAriaPast: 'Talk with a person from 1795 here', chatBtnAriaNow: 'Talk with a 2026 local guide here',
+  chatEraPast: '1795 local', chatEraNow: '2026 guide', chatEraAria: 'Switch the era you are talking to',
+  chatSheetAria: 'Chat with a local character',
+  chatInput: 'Ask anything', chatSend: 'Send',
+  chatLoading: 'Loading the story…',
+  chatFail: 'Could not load the chat. Please reopen in a moment.',
+  chatFallbackPast: 'That is beyond what I know. Try one of the suggested questions below.',
+  chatFallbackNow: 'That is not really my area. Try one of the suggestions below.',
+  chatNote: 'An imagined character based on historical records.',
+  chatWhoPast: 'I am {name}, {role}. Ask me anything you are curious about.',
+  chatWhoNow: 'I am {name}, {role}. I walk this neighbourhood often, so ask away.',
   share: 'Share my travelogue',
   copyTitle: 'Copy travelogue', copyNote: 'Copy the text below and paste it anywhere.', close: 'Close',
   startKicker: 'Late Joseon · Hanyang (Seoul) and Gwangju-mok (Gwangju)',
@@ -843,6 +944,7 @@ function applyStatic(){
   document.querySelectorAll('[data-th]').forEach(function(el){ var v=t(el.getAttribute('data-th')); if(v) el.innerHTML=v; });
   document.querySelectorAll('[data-ta]').forEach(function(el){ var v=t(el.getAttribute('data-ta')); if(v) el.setAttribute('aria-label',v); });
   document.querySelectorAll('[data-tt]').forEach(function(el){ var v=t(el.getAttribute('data-tt')); if(v) el.title=v; });
+  document.querySelectorAll('[data-ph]').forEach(function(el){ var v=t(el.getAttribute('data-ph')); if(v) el.placeholder=v; });
   document.title = t('docTitle');
   var md=document.querySelector('meta[name="description"]'); if(md) md.setAttribute('content', t('metaDesc'));
   var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content', isEN() ? 'Korea Time Travel 1795: Hanyang (Seoul) & Gwangju-mok (Gwangju)' : '대한민국 시간여행 1795 : 한양(서울) · 광주목(광주광역시)');
@@ -925,7 +1027,7 @@ function toast(msg,ms){
 }
 function openSheet(el){ el.classList.remove('hidden'); }
 function closeSheet(el){ el.classList.add('hidden'); }
-function closeAllSheets(){ ['#sheet','#book','#copySheet'].forEach(function(s){ closeSheet($(s)); }); }
+function closeAllSheets(){ ['#sheet','#book','#copySheet','#shareSheet','#chatSheet'].forEach(function(s){ closeSheet($(s)); }); }
 
 /* ================= IMAGE CACHE ================= */
 var CACHE={};
@@ -1431,6 +1533,8 @@ function applyEraChrome(){
   var card=document.querySelector('.scene-card');
   if(card) card.classList.toggle('nowmode', now);
   $('#dotsBtn').style.display = now?'none':'';
+  var sc=$('#sceneChat');
+  if(sc){ var lab=now?t('chatBtnAriaNow'):t('chatBtnAriaPast'); sc.setAttribute('aria-label',lab); sc.title=lab; }
 }
 
 function renderNowTabs(){
@@ -1678,6 +1782,202 @@ $('#scFold').addEventListener('click',function(){
   setTimeout(layoutScene,240);
 });
 
+/* ================= CHAT (1795 사람 · 2026 가이드) ================= */
+var CHAT=null, CHAT_P=null, chatPlaceId=null, chatEra='past', chatLogs={}, chatBusy=false;
+
+function loadChat(){
+  if(CHAT) return Promise.resolve(CHAT);
+  if(CHAT_P) return CHAT_P;
+  CHAT_P = fetch('assets/chat.json', {cache:'force-cache'}).then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(function(j){
+    if(!j || !j.past || !j.now || !j.topics) throw new Error('bad chat.json');
+    CHAT=j; return j;
+  }).catch(function(e){ CHAT_P=null; throw e; });
+  return CHAT_P;
+}
+function chatKey(){ return chatPlaceId+':'+chatEra; }
+function chatCurPlace(){
+  for(var i=0;i<PLACES.length;i++) if(PLACES[i].id===chatPlaceId) return PLACES[i];
+  return null;
+}
+function chatPartner(){ return (CHAT && chatPlaceId) ? CHAT[chatEra][chatPlaceId] : null; }
+function chatEraLabel(){ return chatEra==='now' ? t('chatEraNow') : t('chatEraPast'); }
+function tL(lg, key, vars){
+  var d=UI[lg]||UI.ko, s=(d && d[key]!=null)?d[key]:UI.ko[key];
+  if(s==null) return '';
+  if(vars) for(var k in vars) s=s.split('{'+k+'}').join(vars[k]);
+  return s;
+}
+function findChatTopic(era, id){
+  var list=(CHAT && CHAT.topics[era])||[];
+  for(var i=0;i<list.length;i++) if(list[i].id===id) return list[i];
+  return null;
+}
+
+function renderChatMsgs(log){
+  var body=$('#chBody'); body.innerHTML='';
+  log.forEach(function(m){
+    var d=document.createElement('div');
+    d.className='msg '+(m.who==='me'?'me':'them');
+    d.textContent=m.text;
+    body.appendChild(d);
+  });
+  if(chatBusy){ var ty=document.createElement('div'); ty.className='msg them typing'; ty.textContent='…'; body.appendChild(ty); }
+  body.scrollTop=body.scrollHeight;
+}
+
+function chatChipList(){
+  var out=[], lg=(LANG==='en')?'en':'ko', p=chatPartner();
+  if(!CHAT||!p) return out;
+  var placeIds = chatEra==='now' ? ['here','transit','photo','nearby','tip'] : ['here','mood','now'];
+  placeIds.forEach(function(id){ var c=CHAT.chips[chatEra][id]; if(c) out.push({id:id,text:c[lg]}); });
+  var idx=0;
+  for(var i=0;i<PLACES.length;i++) if(PLACES[i].id===chatPlaceId) idx=i;
+  if(chatEra==='past'){
+    var pref={seonbi:['study','king','daily'], naegwan:['king','class','daily'], poyo:['night','transport','food'],
+              bobusang:['food','drink','money'], jumo:['food','drink','money'], gyusu:['clothes','house','family']}[p.char] || ['food','night','daily'];
+    pref.slice(0,2).forEach(function(id){
+      var tp=findChatTopic('past',id);
+      if(tp&&tp.chip) out.push({id:id,text:tp.chip[lg]});
+    });
+  }else{
+    var tip=CITY==='gwangju'?'gwangju_tips':'seoul_tips';
+    var a=findChatTopic('now',tip); if(a&&a.chip) out.push({id:tip,text:a.chip[lg]});
+    var rot=['tmoney','weather_wear','cafe_food','photo_night','toilet','tour_info','safety','shopping','language'];
+    var id2=rot[idx%rot.length], b=findChatTopic('now',id2);
+    if(b&&b.chip) out.push({id:id2,text:b.chip[lg]});
+  }
+  return out;
+}
+function renderChatChips(){
+  var box=$('#chChips'); box.innerHTML='';
+  if(!CHAT) return;
+  chatChipList().forEach(function(c){
+    var b=document.createElement('button');
+    b.type='button'; b.textContent=c.text; b.setAttribute('data-topic', c.id);
+    b.addEventListener('click', function(){ chatAsk(c.text, c.id); });
+    box.appendChild(b);
+  });
+  box.scrollLeft=0;
+}
+
+function renderChat(){
+  var p=chatPartner(); if(!p) return;
+  var pl=chatCurPlace(), lg=(LANG==='en')?'en':'ko', d=p[lg];
+  $('#chImg').src='assets/chars/'+p.char+'.jpg';
+  $('#chImg').alt=d.name;
+  $('#chName').textContent=d.name;
+  $('#chRole').textContent=d.role;
+  $('#chPlace').textContent=(pl?pl.name:'')+' · '+chatEraLabel();
+  var bs=document.querySelectorAll('#chatSheet .ch-era button');
+  for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-era')===chatEra?'true':'false');
+  var key=chatKey(), log=chatLogs[key];
+  if(!log){ log=[{who:'them',text:d.greet}]; chatLogs[key]=log; }
+  chatBusy=false;
+  renderChatMsgs(log);
+  renderChatChips();
+}
+
+function openChat(eraOverride){
+  var pl=(sceneOpen && curPlace) ? curPlace : (popPlace || (M && M.near) || null);
+  if(!pl) return;
+  chatPlaceId=pl.id;
+  chatEra=eraOverride || ((sceneOpen && eraMode==='now') ? 'now' : 'past');
+  closeAllSheets();
+  openSheet($('#chatSheet'));
+  try{ toastEl.classList.remove('on'); clearTimeout(toastT); }catch(e){}
+  gaEvent('chat_open', {city:CITY, place_id:pl.id, lang:LANG, era:chatEra});
+  $('#chBody').innerHTML='<p class="ch-loading">'+t('chatLoading')+'</p>';
+  $('#chChips').innerHTML='';
+  $('#chImg').removeAttribute('src');
+  loadChat().then(function(){ renderChat(); }, function(){
+    $('#chBody').innerHTML='<p class="ch-fail">'+t('chatFail')+'</p>';
+  });
+}
+
+var chatReCache={};
+function chatKwHit(text, k){
+  if(!k) return false;
+  if(!/[a-z]/i.test(k)) return text.indexOf(k)>=0;
+  var re=chatReCache[k];
+  if(!re){
+    re=new RegExp('(^|[^a-z])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z])','i');
+    chatReCache[k]=re;
+  }
+  return re.test(text);
+}
+function matchChatTopic(text){
+  var low=text.toLowerCase().replace(/\s+/g,' ').trim();
+  var list=(CHAT.place_kw[chatEra]||[]).concat(CHAT.topics[chatEra]);
+  var best=null, bs=0;
+  list.forEach(function(tp){
+    var sc=0;
+    (tp.kw||[]).forEach(function(k){ if(low.indexOf(k)>=0) sc+=k.length; });
+    (tp.kwen||[]).forEach(function(k){ if(chatKwHit(low,k)) sc+=k.length*1.5; });
+    if(sc>bs){ bs=sc; best=tp; }
+  });
+  return best;
+}
+function chatAnswer(id, lg){
+  var p=chatPartner(); if(!p) return null;
+  var d=p[lg];
+  if(id==='hello') return d.greet;
+  if(id==='who') return tL(lg, chatEra==='now'?'chatWhoNow':'chatWhoPast', {name:d.name, role:d.role});
+  if(d[id]) return d[id];
+  var tp=findChatTopic(chatEra,id); if(!tp) return null;
+  if(tp.by==='char') return tp[lg][p.char] || null;
+  var suf=(CHAT.chars[p.char] && CHAT.chars[p.char][lg].suffix) || '';
+  return tp[lg]+(suf?' '+suf:'');
+}
+function chatFallback(lg){
+  return tL(lg, chatEra==='now'?'chatFallbackNow':'chatFallbackPast');
+}
+function chatAsk(text, topicId){
+  var p=chatPartner(); if(!CHAT||!p) return;
+  text=(text||'').trim(); if(!text) return;
+  var lg=/[가-힣]/.test(text) ? 'ko' : (LANG==='en' || text.trim().split(/\s+/).length>1 ? 'en' : 'ko');
+  var key=chatKey(), log=chatLogs[key];
+  if(!log){ log=[{who:'them',text:p[(LANG==='en')?'en':'ko'].greet}]; chatLogs[key]=log; }
+  log.push({who:'me',text:text});
+  var id=topicId;
+  if(!id){
+    if(/누구|이름|소개|who are you|your name|introduce/i.test(text)) id='who';
+    else if(/(^|[^a-z])(hello|hi|hey)([^a-z]|$)|안녕|반가/i.test(text)) id='hello';
+    else { var tp=matchChatTopic(text); id=tp?tp.id:'fallback'; }
+  }
+  var ans=chatAnswer(id,lg);
+  if(!ans){ id='fallback'; ans=chatFallback(lg); }
+  chatBusy=true;
+  renderChatMsgs(log);
+  gaEvent('chat_ask', {city:CITY, place_id:chatPlaceId, topic:id, lang:LANG, era:chatEra});
+  setTimeout(function(){
+    chatBusy=false;
+    log.push({who:'them',text:ans});
+    renderChatMsgs(log);
+  }, 280);
+}
+
+$('#sceneChat').addEventListener('click', function(){ openChat(null); });
+$('#popChat').addEventListener('click', function(){ openChat('past'); hidePop(); });
+$('#chForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var v=$('#chInput').value;
+  if(!v.trim()) return;
+  $('#chInput').value='';
+  chatAsk(v, null);
+});
+document.querySelectorAll('#chatSheet .ch-era button').forEach(function(b){
+  b.addEventListener('click', function(){
+    var era=this.getAttribute('data-era');
+    if(era===chatEra) return;
+    chatEra=era;
+    renderChat();
+    gaEvent('chat_era', {city:CITY, place_id:chatPlaceId, era:chatEra, lang:LANG});
+  });
+});
+
 /* ================= NOTEBOOK ================= */
 function renderBook(){
   $('#bkPlaces').textContent=visits();
@@ -1909,6 +2209,7 @@ function refreshLangUI(){
     if(sheetSpot!=null && !$('#sheet').classList.contains('hidden')) fillSpot(sheetSpot);
   }
   if(!$('#book').classList.contains('hidden')) renderBook();
+  if(CHAT && !$('#chatSheet').classList.contains('hidden')){ chatLogs={}; renderChat(); }
   if(!$('#copySheet').classList.contains('hidden') && window.__lastShareText) $('#copyText').value=window.__lastShareText;
   applyStartTexts();
   updateEnter();
@@ -2073,6 +2374,8 @@ window.__hanyang={
   places:function(){return PLACES;}, state:state, enter:enterPlace, exit:exitScene, toggleDots:toggleDots, toggleImmersive:toggleImmersive,
   map:M, found:totalFound, visits:visits, share:buildShareText, walkTo:walkTo,
   openCompare:openCompare, buildCompareCard:buildCompareCard, saveCompare:saveCompare, shareCompare:shareCompare, cmpState:function(){return cmpState;},
+  openChat:openChat, chatAsk:chatAsk, chatEra:function(){return chatEra;}, chatPartner:chatPartner,
+  chatChips:chatChipList, chatData:function(){return CHAT;},
   showScene:function(i){showScene(i);}, next:nextScene, prev:prevScene,
   sceneIndex:function(){return curScene;}, current:function(){return curPlace&&curPlace.id;},
   openSpot:openSpot, preload:preload,
