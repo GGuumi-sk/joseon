@@ -1797,7 +1797,7 @@ function loadChat(){
   }).catch(function(e){ CHAT_P=null; throw e; });
   return CHAT_P;
 }
-function chatKey(){ return chatPlaceId+':'+chatEra; }
+function chatKey(){ return chatPlaceId+':'+chatEra+':'+LANG; }
 function chatCurPlace(){
   for(var i=0;i<PLACES.length;i++) if(PLACES[i].id===chatPlaceId) return PLACES[i];
   return null;
@@ -1957,6 +1957,7 @@ function chatAsk(text, topicId){
   gaEvent('chat_ask', {city:CITY, place_id:chatPlaceId, topic:id, lang:LANG, era:chatEra});
   setTimeout(function(){
     chatBusy=false;
+    if(chatKey()!==key) return;
     log.push({who:'them',text:ans});
     renderChatMsgs(log);
   }, 280);
@@ -2212,7 +2213,7 @@ function refreshLangUI(){
     if(sheetSpot!=null && !$('#sheet').classList.contains('hidden')) fillSpot(sheetSpot);
   }
   if(!$('#book').classList.contains('hidden')) renderBook();
-  if(CHAT && !$('#chatSheet').classList.contains('hidden')){ chatLogs={}; renderChat(); }
+  if(CHAT && !$('#chatSheet').classList.contains('hidden')) renderChat();
   if(!$('#copySheet').classList.contains('hidden') && window.__lastShareText) $('#copyText').value=window.__lastShareText;
   applyStartTexts();
   updateEnter();
