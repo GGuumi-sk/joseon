@@ -345,6 +345,14 @@ html[lang="en"] .hud h1{font-size:13.5px;letter-spacing:.03em}
   .scene-top .scene-crumb{display:none}
 }
 </style>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WQPE3KXQ1N"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-WQPE3KXQ1N');
+</script>
 </head>
 <body>
 <div id="app">
@@ -521,6 +529,11 @@ var PLACES = [{"id":"gw","name":"광화문 앞 육조거리","short":"육조거�
 /* ================= I18N ================= */
 var LANG = 'ko';
 var LANG_KEY = 'hanyang1795.lang';
+
+/* ================= ANALYTICS (GA4) ================= */
+function gaEvent(name, params){
+  try{ if(typeof gtag === 'function') gtag('event', name, params || {}); }catch(e){}
+}
 var KO = JSON.parse(JSON.stringify(PLACES));
 var KO_BY_ID = {}; KO.forEach(function(p){ KO_BY_ID[p.id] = p; });
 var EN = null, EN_PROMISE = null;
@@ -1138,6 +1151,7 @@ function enterPlace(id){
   hidePop();
   curPlace=pl;
   eraMode='past'; curNow=0; applyEraChrome();
+  gaEvent('place_open', {place_id: pl.id, lang: LANG});
   var first=!state.visited[pl.id];
   state.visited[pl.id]=true; save();
   $('#scName').textContent=pl.name;
@@ -1305,6 +1319,7 @@ function toggleEra(){
     $('#crumb').innerHTML=t('crumbPast',{p:curPlace.short});
     showScene(curScene,true);
   }
+  gaEvent('mode_switch', {mode: eraMode, place_id: curPlace.id, lang: LANG});
 }
 
 function stepPhoto(d){
@@ -1389,6 +1404,7 @@ function openSpot(i){
   var id=curPlace.id+'-'+sc.img+'-'+i;
   var isNew=!state.found[id];
   state.found[id]=true; save();
+  gaEvent('story_open', {place_id: curPlace.id, story_id: id, lang: LANG});
   renderSpots(); renderTabs(); buildPins(); updateHUD();
   fillSpot(i);
   var cardEl=document.querySelector('.scene-card');
@@ -1586,7 +1602,7 @@ function setLang(l){
   if(LANG==='en' && !EN){
     applyStatic();
     ['#langBtn','#langBtn2','#langBtn3'].forEach(function(s){ var b=$(s); if(b) b.textContent='…'; });
-    return loadEN().then(function(){ refreshLangUI(); return true; },
+    return loadEN().then(function(){ refreshLangUI(); gaEvent('lang_switch', {lang: LANG}); return true; },
       function(){
         LANG=prev;
         try{ localStorage.setItem(LANG_KEY, LANG); }catch(e){}
@@ -1596,6 +1612,7 @@ function setLang(l){
       });
   }
   refreshLangUI();
+  gaEvent('lang_switch', {lang: LANG});
   return Promise.resolve(true);
 }
 function toggleLang(){ return setLang(isEN()?'ko':'en'); }
