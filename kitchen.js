@@ -146,7 +146,7 @@
   function loadData() {
     if (DATA) return Promise.resolve(DATA);
     if (DATA_PROMISE) return DATA_PROMISE;
-    DATA_PROMISE = fetch('assets/kitchen.json', { cache: 'force-cache' })
+    DATA_PROMISE = fetch('assets/kitchen.json?v=20261204a', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) {
         if (!j || !j.dishes || !j.dishes.length) throw new Error('empty');
@@ -620,10 +620,22 @@
   }
 
   /* ---------- open / close ---------- */
+  /* The kitchen follows whichever city the traveller is standing in. */
+  function syncCityFromPage() {
+    var c = null, e = null;
+    try {
+      if (window.__hanyang && typeof window.__hanyang.city === 'function') c = window.__hanyang.city();
+      if (window.__hanyang && typeof window.__hanyang.era === 'function') e = window.__hanyang.era();
+    } catch (err) {}
+    if (c === 'hanyang' || c === 'gwangju' || c === 'suwon') st.city = c;
+    if (e === 'past' || e === 'now') st.era = e;
+  }
+
   function open(opts) {
     opts = opts || {};
     buildIfNeeded();
     LANG = pageLang();
+    syncCityFromPage();
     root.classList.add('open');
     root.setAttribute('aria-hidden', 'false');
     root.setAttribute('data-era', st.era);
@@ -720,6 +732,7 @@
     loadDone();
     loadData().then(function () {
       renderMenu();
+      syncCounters();
     }).catch(function () {});
     syncTexts();
     syncEntryLabels();

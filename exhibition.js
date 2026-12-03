@@ -386,7 +386,7 @@
   function loadData() {
     if (DATA) return Promise.resolve(DATA);
     if (DATA_PROMISE) return DATA_PROMISE;
-    DATA_PROMISE = fetch('assets/exhibition.json', { cache: 'force-cache' })
+    DATA_PROMISE = fetch('assets/exhibition.json?v=20261204a', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) { DATA = j; return j; })
       .catch(function (e) { DATA_PROMISE = null; throw e; });
