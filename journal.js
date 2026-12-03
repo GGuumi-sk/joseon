@@ -830,7 +830,7 @@
     title: '', body: '', nick: '', date: todayISO(), id: null
   };
   var dom = {};
-  var built = false, returnView = '', renderTimer = null, lastCanvas = null, lastUrl = null;
+  var built = false, returnView = '', renderTimer = null, lastCanvas = null;
   var screenCache = { key: '', canvas: null };
 
   var SHELL =
@@ -1079,15 +1079,27 @@
     if (!e.tagKey && !e.tagText) e.tagKey = 'today';
     return e;
   }
+  var previewUrl = null;
   function renderPreview() {
     if (!built) return;
     var cv = makeCard(previewEntry());
     lastCanvas = cv;
+    /* a blob URL keeps iOS Safari's press-and-hold "Add to Photos" available */
     try {
-      var url = cv.toDataURL('image/jpeg', 0.92);
-      lastUrl = url;
-      dom.preview.src = url;
-    } catch (e) {}
+      cv.toBlob(function (blob) {
+        if (!blob) {
+          try { dom.preview.src = cv.toDataURL('image/jpeg', 0.92); } catch (e) {}
+          return;
+        }
+        var u = URL.createObjectURL(blob);
+        dom.preview.src = u;
+        var old = previewUrl;
+        previewUrl = u;
+        if (old) setTimeout(function () { try { URL.revokeObjectURL(old); } catch (e) {} }, 1200);
+      }, 'image/jpeg', 0.92);
+    } catch (e) {
+      try { dom.preview.src = cv.toDataURL('image/jpeg', 0.92); } catch (e2) {}
+    }
     var real = collect();
     if (real.body.trim().length >= 8) autoKeep(real);
   }
