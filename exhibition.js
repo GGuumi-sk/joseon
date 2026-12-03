@@ -293,6 +293,7 @@
     dom.vLang = viewer.querySelector('.ex-vlang');
 
     dom.soundBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleSound(); });
+    scroll.addEventListener('scroll', function () { hideSoundHint(); }, { passive: true });
     dom.langBtn.addEventListener('click', function () { toggleLang(); });
     dom.closeBtn.addEventListener('click', function () { close(); });
     viewer.querySelector('.ex-vclose').addEventListener('click', function () { closeViewer(); });
