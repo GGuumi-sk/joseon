@@ -1,0 +1,907 @@
+{
+  "title": {
+    "ko": "조선의 한, 빛이 되다",
+    "en": "Han — When Sorrow Becomes Light"
+  },
+  "kicker": {
+    "ko": "특별전시 · 조선의 아픔과 한, 현대미술로 다시 읽다",
+    "en": "Special Exhibition · Joseon's wounds in contemporary art"
+  },
+  "lead": {
+    "ko": "한(恨)은 조선 사람들이 슬픔을 견디던 방식이었습니다. 이별과 가난, 이름 없이 살아간 사람들의 시간은 기록보다 노래와 옷과 그릇에 더 많이 남아 있습니다. 이 전시는 한지·먹·자수·달항아리·소반·쪽빛·연지 같은 전통의 재료를 현대미술의 언어로 다시 읽습니다.",
+    "en": "Han is the Korean word for a sorrow that does not harden into hatred — the way ordinary people of Joseon carried loss. Parting, poverty, and lives lived without a name survive less in official records than in songs, clothes and vessels. This exhibition rereads traditional materials — hanji paper, ink, embroidery, moon jars, small dining tables, indigo and rouge — in the language of contemporary art."
+  },
+  "notice": {
+    "ko": "본 전시의 30점은 AI가 조선의 정서를 현대미술로 새롭게 창작한 오리지널 작품입니다. 실존 작가의 작품을 모방하거나 도용하지 않았습니다.",
+    "en": "All 30 works in this exhibition are original pieces newly created by AI, reinterpreting the feelings of Joseon through contemporary art. No existing artist's work has been copied or reproduced."
+  },
+  "themes": [
+    {
+      "id": "t1",
+      "ko": "이별과 기다림",
+      "en": "Parting and Waiting",
+      "sub": {
+        "ko": "부역과 전쟁, 유배로 갈라진 사람들",
+        "en": "Separated by corvée, war and exile"
+      }
+    },
+    {
+      "id": "t2",
+      "ko": "이름 없는 목소리",
+      "en": "Nameless Voices",
+      "sub": {
+        "ko": "여인·서얼·노비의 침묵과 소망",
+        "en": "The silence and hope of women, secondary sons and servants"
+      }
+    },
+    {
+      "id": "t3",
+      "ko": "가난과 버팀",
+      "en": "Poverty and Endurance",
+      "sub": {
+        "ko": "흉년과 노동 속에서도 남은 온기",
+        "en": "The warmth that survived hunger and labour"
+      }
+    },
+    {
+      "id": "t4",
+      "ko": "그리움과 달빛",
+      "en": "Longing and Moonlight",
+      "sub": {
+        "ko": "고향을 떠난 마음과 기억",
+        "en": "A heart away from home, and memory"
+      }
+    },
+    {
+      "id": "t5",
+      "ko": "한에서 빛으로",
+      "en": "From Han to Light",
+      "sub": {
+        "ko": "슬픔을 소리·춤·희망으로 승화",
+        "en": "Sorrow lifted into sound, dance and hope"
+      }
+    }
+  ],
+  "works": [
+    {
+      "id": "w01",
+      "no": 1,
+      "theme": "t1",
+      "img": "assets/exhibition/w01.webp",
+      "ko": {
+        "title": "빈 문",
+        "medium": "먹 · 한지 콜라주 · 금박",
+        "line": "문은 남았고, 사람은 없다.",
+        "docent": {
+          "symbol": "문은 사람이 드나들 자리인데, 화면 안에는 문틀만 서 있습니다. 안과 밖이 하나로 이어져 버린 구조이고, 기둥 한쪽을 타고 내려오는 금빛 한 줄이 누군가 지나간 자리의 흔적처럼 남아 있습니다.",
+          "joseon": "조선의 남자들은 부역과 군역, 유배로 집을 떠났습니다. 남은 사람들은 문을 닫지 않고 기다렸고, 그 기다림의 길이는 대개 몇 해였습니다.",
+          "modern": "찢은 한지의 거친 가장자리와 먹의 번짐으로 시간의 결을 만들고, 금박 한 줄만 남겨 시선을 한 곳에 모으는 최소한의 개입을 택했습니다.",
+          "message": "기다림은 비어 있는 문을 계속 열어 두는 일입니다. 오늘 우리가 닫지 못한 문은 무엇일까요."
+        }
+      },
+      "en": {
+        "title": "The Empty Gate",
+        "medium": "Ink, hanji collage and gold leaf",
+        "line": "The gate remains; the person does not.",
+        "docent": {
+          "symbol": "A gate is a place people pass through, yet only its frame stands here. Inside and outside have become one continuous space, and a single line of gold runs down one post like the trace of someone who has just gone.",
+          "joseon": "Men of Joseon left home for corvée labour, military service and exile. Those who stayed kept the gate open and waited — usually for years.",
+          "modern": "Torn hanji edges and bleeding ink give the surface the grain of time, while one seam of gold leaf gathers the eye into a single point of attention.",
+          "message": "Waiting is the work of keeping an empty gate open. Which door have we not been able to close?"
+        }
+      }
+    },
+    {
+      "id": "w02",
+      "no": 2,
+      "theme": "t1",
+      "img": "assets/exhibition/w02.webp",
+      "ko": {
+        "title": "기다림의 실",
+        "medium": "한지 위 자수 · 붉은 명주실",
+        "line": "하루에 한 땀씩, 소식 대신 놓인 실.",
+        "docent": {
+          "symbol": "창호지 격자 위를 지그재그로 지나가는 붉은 실은 날짜를 세는 표시처럼 보입니다. 끝은 매듭지어지지 않고 아래로 늘어져 있어, 기다림이 아직 끝나지 않았음을 알려 줍니다.",
+          "joseon": "여인들은 규방에서 바느질로 시간을 보냈습니다. 멀리 간 남편과 아들의 소식은 늘 늦었고, 한 땀은 기다림의 단위가 되었습니다.",
+          "modern": "격자라는 규칙적인 구조 위에 실이라는 손의 흔적을 얹은 섬유 작업입니다. 색을 붉은 하나로 줄여 감정의 밀도를 높였습니다.",
+          "message": "기다림은 아무 일도 아닌 것처럼 보이지만, 매일 한 땀씩 쌓여 형태가 됩니다."
+        }
+      },
+      "en": {
+        "title": "Thread of Waiting",
+        "medium": "Embroidery on hanji, red silk thread",
+        "line": "One stitch a day, in place of news.",
+        "docent": {
+          "symbol": "A red thread crosses the paper lattice in a slow zigzag, like marks counting days. Its end is left unknotted and hanging, telling us the waiting is not over.",
+          "joseon": "Women passed time with needlework in the inner rooms. News of husbands and sons far away always came late, and a single stitch became the unit of waiting.",
+          "modern": "Thread is laid over the strict order of a lattice — the trace of a hand on a structure. Reducing the palette to one red concentrates the emotional pressure.",
+          "message": "Waiting looks like nothing happening, yet it accumulates one stitch a day until it has a form."
+        }
+      }
+    },
+    {
+      "id": "w03",
+      "no": 3,
+      "theme": "t1",
+      "img": "assets/exhibition/w03.webp",
+      "ko": {
+        "title": "접힌 편지",
+        "medium": "접은 한지 · 밀랍",
+        "line": "부치지 못한 말의 두께.",
+        "docent": {
+          "symbol": "겹겹이 접힌 한지 한 장과 붉은 밀랍 한 점. 종이의 결이 곧 전하지 못한 말의 두께이고, 밀랍은 마지막 용기입니다.",
+          "joseon": "글을 아는 이가 드물었던 시대에 편지는 안부와 부탁, 사연을 대신하는 거의 유일한 통로였습니다. 부치지 못한 편지가 서랍에 쌓이는 일도 흔했습니다.",
+          "modern": "한지를 재료가 아니라 주인공으로 세운 미니멀 오브제입니다. 배경의 먹·쪽빛·연지 색면은 편지의 감정 온도를 색으로 옮긴 장치입니다.",
+          "message": "오늘 우리에게는 말할 수단이 너무 많은데, 끝내 접어 두는 말이 있습니다."
+        }
+      },
+      "en": {
+        "title": "The Folded Letter",
+        "medium": "Folded hanji, wax seal",
+        "line": "The thickness of words never sent.",
+        "docent": {
+          "symbol": "One sheet of hanji folded over and over, with a single drop of red wax. The creases are the thickness of unspoken words; the seal is the last bit of courage.",
+          "joseon": "When few could write, a letter was almost the only channel for news, requests and confessions. Unsendable letters gathering in a drawer was an ordinary thing.",
+          "modern": "Hanji is the subject rather than the support — a minimal object. The ink, indigo and rouge planes behind it translate the letter's emotional temperature into colour.",
+          "message": "We have more ways to speak than ever, and still there are words we fold away."
+        }
+      }
+    },
+    {
+      "id": "w04",
+      "no": 4,
+      "theme": "t1",
+      "img": "assets/exhibition/w04.webp",
+      "ko": {
+        "title": "두 개의 사발",
+        "medium": "놋그릇 · 먹 · 금박",
+        "line": "한 사발은 비어 있고, 한 사발은 엎어 두었다.",
+        "docent": {
+          "symbol": "한 사발은 밥그릇으로 놓였고, 다른 하나는 엎어져 있습니다. 엎어 둔 그릇은 돌아오지 않은 사람의 자리를 대신합니다.",
+          "joseon": "유배지로 떠난 가족을 위해 상을 차리던 집은 사람이 없어도 자리를 남겨 두었습니다. 제사상의 빈 잔과도 닿아 있는 풍경입니다.",
+          "modern": "놋쇠의 금빛만 남기고 배경을 한지 색면으로 눌러, 정물화의 시간을 멈춰 세웠습니다. 사물의 광택이 곧 기억의 온도입니다.",
+          "message": "함께 먹는 일의 반대편에는, 자리를 비워 두는 일이 있습니다."
+        }
+      },
+      "en": {
+        "title": "Two Bowls",
+        "medium": "Brass bowls, ink and gold leaf",
+        "line": "One bowl empty, one turned face down.",
+        "docent": {
+          "symbol": "One brass bowl is set for a meal; the other lies face down. The inverted bowl stands in for the place of someone who has not come back.",
+          "joseon": "Households set the table for a family member sent into exile and kept his place even when no one was there. It echoes the empty cup left on a memorial table.",
+          "modern": "Only the gold of the brass is kept bright; the background is pressed flat into hanji tones, freezing the still life in its own time.",
+          "message": "The opposite of eating together is the act of keeping someone's place empty."
+        }
+      }
+    },
+    {
+      "id": "w05",
+      "no": 5,
+      "theme": "t1",
+      "img": "assets/exhibition/w05.webp",
+      "ko": {
+        "title": "접어 둔 저고리",
+        "medium": "천 · 한지 · 네오미니멀 조각",
+        "line": "옷은 사람이 빠져나간 자리를 지킨다.",
+        "docent": {
+          "symbol": "입던 저고리를 돌처럼 단단히 접어 둔 형태입니다. 흘러내린 붉은 고름만이 유일한 움직임으로 남아 있습니다.",
+          "joseon": "전쟁과 역병이 지나간 뒤 남은 옷은 사람을 대신하는 물건이 되었습니다. 옷을 개켜 두는 일은 돌아올 사람을 기다리는 방식이었습니다.",
+          "modern": "천을 조각처럼 다루는 네오미니멀 조각입니다. 흰색과 붉은 고름, 두 색만으로 형태의 무게를 세웠습니다.",
+          "message": "사라진 사람의 물건에는 무게가 있습니다. 그것을 어떻게 두느냐가 애도의 방식입니다."
+        }
+      },
+      "en": {
+        "title": "A Folded Jacket",
+        "medium": "Fabric, hanji, neo-minimal sculpture",
+        "line": "Clothes keep the shape of an absence.",
+        "docent": {
+          "symbol": "A worn jacket folded hard into a stone-like block. The only movement left is the red tie ribbon slipping over the edge.",
+          "joseon": "After war and plague, the clothes left behind became stand-ins for people. Folding a garment away was a way of waiting for its owner to return.",
+          "modern": "Cloth is handled as though it were carved — a neo-minimal form built from just two colours, white and the red of the ribbon.",
+          "message": "The belongings of someone gone have weight. How we set them down is how we mourn."
+        }
+      }
+    },
+    {
+      "id": "w06",
+      "no": 6,
+      "theme": "t1",
+      "img": "assets/exhibition/w06.webp",
+      "ko": {
+        "title": "먼 길",
+        "medium": "먹 · 쪽빛 안료 · 한지",
+        "line": "사람은 점 하나, 길은 화면보다 길다.",
+        "docent": {
+          "symbol": "긴 쪽빛 띠가 화면을 가로지르고, 그 위에 아주 작은 점 하나가 서 있습니다. 사람은 저만큼 작고, 길은 화면 밖으로 이어집니다.",
+          "joseon": "부역과 유배의 길은 걸어서 수백 리였습니다. 한양에서 땅 끝까지는 사흘이 아니라 보름이 걸렸고, 그 길에는 아무 표지도 없었습니다.",
+          "modern": "화면의 여덟 할을 비워 둔 극단적 미니멀 풍경입니다. 먹과 쪽빛의 그라데이션만으로 거리감을 만듭니다.",
+          "message": "멀어진다는 것은 크기가 작아지는 일이 아니라, 배경이 커지는 일입니다."
+        }
+      },
+      "en": {
+        "title": "The Long Road",
+        "medium": "Ink, indigo pigment on hanji",
+        "line": "A person is one dot; the road is longer than the frame.",
+        "docent": {
+          "symbol": "A long indigo band crosses the picture with a single tiny figure standing on it. The person is that small, and the road continues past the edge of the frame.",
+          "joseon": "The roads of corvée and exile ran for hundreds of li on foot. From Hanyang to the far coast took not three days but a fortnight, with no signposts at all.",
+          "modern": "A minimal landscape that leaves eight-tenths of the surface empty; distance is made entirely from gradients of ink and indigo.",
+          "message": "To become distant is not to grow smaller but to let the background grow larger."
+        }
+      }
+    },
+    {
+      "id": "w07",
+      "no": 7,
+      "theme": "t2",
+      "img": "assets/exhibition/w07.webp",
+      "ko": {
+        "title": "이름 없는 종이들",
+        "medium": "한지 · 빛 설치",
+        "line": "이름을 적지 못한 목소리들이 빛을 받아 매달려 있다.",
+        "docent": {
+          "symbol": "수백 장의 빈 종이 조각이 실에 매달려 커튼을 이룹니다. 글자는 한 자도 없지만 뒤에서 비치는 빛 때문에 종이가 말을 하는 것처럼 보입니다.",
+          "joseon": "노비와 서얼, 이름 없이 호적에 오른 사람들이 있었습니다. 이름을 제대로 갖는 것 자체가 신분의 특권이던 사회였습니다.",
+          "modern": "언어 대신 빛과 그림자로 '말'을 만드는 설치입니다. 종이의 말림과 간격이 리듬을 만들고, 관람객이 지나가면 그림자가 흔들립니다.",
+          "message": "이름을 부르지 못한 사람들의 이야기는 지금도 공기 중에 떠 있습니다."
+        }
+      },
+      "en": {
+        "title": "Untitled Papers",
+        "medium": "Hanji, light installation",
+        "line": "Nameless voices hanging in the light.",
+        "docent": {
+          "symbol": "Hundreds of blank paper strips hang from threads as a curtain. Not one letter appears, yet the light behind them makes the paper seem to speak.",
+          "joseon": "There were servants and secondary sons, people entered in the household register without a proper name. To possess a name at all was a privilege of status.",
+          "modern": "An installation that makes 'speech' from light and shadow instead of language. The curl and spacing of the paper create rhythm, and visitors' shadows set it moving.",
+          "message": "The stories of people who were never called by name are still suspended in the air."
+        }
+      }
+    },
+    {
+      "id": "w08",
+      "no": 8,
+      "theme": "t2",
+      "img": "assets/exhibition/w08.webp",
+      "ko": {
+        "title": "바늘과 천",
+        "medium": "린넨 · 명주실 자수",
+        "line": "수천 개의 매듭이 한 점으로 모였다가 풀린다.",
+        "docent": {
+          "symbol": "둥근 수틀 안에서 수천 개의 작은 매듭이 한 점으로 모였다가 다시 풀려 나갑니다. 말하지 못한 것들이 촘촘히 쌓인 자리입니다.",
+          "joseon": "규방의 자수는 여성의 언어였습니다. 글 대신 실로 마음을 적었고, 그 솜씨로 집안의 격을 보였습니다.",
+          "modern": "바늘과 실의 노동을 그대로 작품의 표면으로 삼은 텍스타일 아트입니다. 붉은 실과 쪽실의 밀도 차이로 감정의 압력을 표현했습니다.",
+          "message": "말하지 못한 것은 사라지지 않고 촘촘히 쌓여 형태가 됩니다."
+        }
+      },
+      "en": {
+        "title": "Needle and Cloth",
+        "medium": "Linen, silk embroidery",
+        "line": "Thousands of knots gather to a point, then come loose.",
+        "docent": {
+          "symbol": "Inside a round hoop, thousands of tiny knots gather toward a single point and then unravel outward again. It is the place where unspoken things have been densely stored.",
+          "joseon": "Embroidery in the women's quarters was a language. Feeling was recorded in thread rather than writing, and the quality of the stitching showed the standing of a household.",
+          "modern": "Textile art that makes the labour of needle and thread into the surface of the work itself; the difference in density between red and indigo thread measures emotional pressure.",
+          "message": "What cannot be said does not disappear — it gathers until it takes a form."
+        }
+      }
+    },
+    {
+      "id": "w09",
+      "no": 9,
+      "theme": "t2",
+      "img": "assets/exhibition/w09.webp",
+      "ko": {
+        "title": "손이 있던 자리",
+        "medium": "레이어 한지 컷아웃 · 쪽빛",
+        "line": "손은 없고, 손이 있던 자리만 남았다.",
+        "docent": {
+          "symbol": "여러 겹의 한지를 오려 낸 손 모양의 빈자리. 안쪽에는 깊은 쪽빛이 보이고, 오려 낸 단면의 두께가 손의 부피를 대신합니다.",
+          "joseon": "여인과 노비의 손은 기록에 남지 않았습니다. 밥을 짓고 바느질하고 아이를 안은 손이 역사의 여백에 있었습니다.",
+          "modern": "형체가 아니라 형체의 부재를 조각하는 방식입니다. 레이어 컷아웃의 단면과 쪽빛 안쪽 면의 대비가 깊이를 만듭니다.",
+          "message": "우리는 무엇이 있었는지가 아니라, 무엇이 빠져 있는지를 봐야 할 때가 있습니다."
+        }
+      },
+      "en": {
+        "title": "Where a Hand Was",
+        "medium": "Layered hanji cut-out, indigo",
+        "line": "No hand — only the place a hand was.",
+        "docent": {
+          "symbol": "A hand-shaped void cut from many layers of hanji. Deep indigo shows through the opening, and the thickness of the cut edge stands in for the volume of the hand.",
+          "joseon": "The hands of women and servants were not recorded. Hands that cooked, sewed and held children exist in the margins of history.",
+          "modern": "Sculpting absence rather than form: the contrast between the cut sections and the indigo interior creates the depth.",
+          "message": "Sometimes we must look not at what was there, but at what is missing."
+        }
+      }
+    },
+    {
+      "id": "w10",
+      "no": 10,
+      "theme": "t2",
+      "img": "assets/exhibition/w10.webp",
+      "ko": {
+        "title": "치마의 빛",
+        "medium": "반투명 종이 레이어 · 후광",
+        "line": "가두는 옷이면서, 동시에 아름다움이었다.",
+        "docent": {
+          "symbol": "수십 겹의 반투명 종이가 아래로 갈수록 붉어지며 치마의 형태를 만듭니다. 바닥에서 조금 떠 있어 걸음에 따라 색이 번지는 것처럼 보입니다.",
+          "joseon": "여인의 치마는 신분과 예법의 표시였고, 동시에 몸을 가두는 구조이기도 했습니다. 아름다움과 제한이 같은 천에 있었습니다.",
+          "modern": "종이의 층을 빛으로 통과시켜 색을 쌓는 조각입니다. 형태를 만드는 대신 '빛의 두께'를 만드는 방식입니다.",
+          "message": "가두는 옷이면서 동시에 아름다움이었던 것들, 그 이중성을 지우지 않고 봅니다."
+        }
+      },
+      "en": {
+        "title": "Light of the Skirt",
+        "medium": "Translucent paper layers, backlight",
+        "line": "A garment that confined, and was also beautiful.",
+        "docent": {
+          "symbol": "Dozens of translucent paper layers deepen into red toward the hem, forming the shape of a skirt. It floats slightly off the ground, so the colour seems to spread with each step.",
+          "joseon": "A woman's skirt marked status and propriety, and was also a structure that confined the body. Beauty and restriction were cut from the same cloth.",
+          "modern": "Sculpture that builds colour by passing light through layers of paper — making not a form but a thickness of light.",
+          "message": "We look at things that confined and were beautiful at once, without erasing the doubleness."
+        }
+      }
+    },
+    {
+      "id": "w11",
+      "no": 11,
+      "theme": "t2",
+      "img": "assets/exhibition/w11.webp",
+      "ko": {
+        "title": "봉한 항아리",
+        "medium": "백자 · 천 · 붉은 끈",
+        "line": "덮여 있다고 비어 있는 것은 아니다.",
+        "docent": {
+          "symbol": "천으로 덮고 붉은 끈으로 묶은 달항아리. 안을 보여 주지 않는 그릇입니다. 흰 몸체와 붉은 끈 하나가 화면의 거의 전부입니다.",
+          "joseon": "장독과 술독은 집안의 살림이자 비밀이었습니다. 무엇이 들었는지 함부로 묻지 않는 것이 예의였습니다.",
+          "modern": "백자와 천, 끈의 질감 대비를 살린 정물입니다. 흰 여백 위에 붉은 끈 하나만 남겨 긴장을 만듭니다.",
+          "message": "침묵에는 내용이 있습니다. 덮여 있다고 비어 있는 것은 아닙니다."
+        }
+      },
+      "en": {
+        "title": "The Sealed Jar",
+        "medium": "Porcelain, cloth, red cord",
+        "line": "Covered does not mean empty.",
+        "docent": {
+          "symbol": "A moon jar covered with cloth and tied with a red cord — a vessel that refuses to show its inside. The white body and the single red tie are almost the whole picture.",
+          "joseon": "Jars of soy and wine were a household's provisions and its secrets. Not asking what was inside was a matter of manners.",
+          "modern": "A still life built on the contrast of porcelain, cloth and cord, with one red line left on white space to hold the tension.",
+          "message": "Silence has contents. Covered is not the same as empty."
+        }
+      }
+    },
+    {
+      "id": "w12",
+      "no": 12,
+      "theme": "t2",
+      "img": "assets/exhibition/w12.webp",
+      "ko": {
+        "title": "열여섯 개의 창",
+        "medium": "회벽 · 한지 · 빛",
+        "line": "빛나는 창은 하나, 나머지 열다섯은 어둡다.",
+        "docent": {
+          "symbol": "4×4로 난 작은 창 열여섯 개. 열다섯은 어둡고 하나만 따뜻한 금빛으로 빛납니다. 벽은 거칠고 손때가 묻은 듯합니다.",
+          "joseon": "서얼은 아버지의 성을 쓰면서도 벼슬의 문 앞에서 막혔습니다. 열린 창은 하나뿐인 사회였습니다.",
+          "modern": "벽과 빛만으로 이루어진 건축적 미니멀리즘입니다. 회벽의 거친 질감이 인물 대신 시간을 보여 줍니다.",
+          "message": "하나의 빛을 위해 열다섯의 어둠을 견디는 일, 그것이 신분이었습니다."
+        }
+      },
+      "en": {
+        "title": "Sixteen Windows",
+        "medium": "Plaster wall, hanji, light",
+        "line": "One window lit; fifteen dark.",
+        "docent": {
+          "symbol": "Sixteen small windows in a four-by-four grid. Fifteen are dark and one glows warm gold, in a wall that looks rough and worn by hands.",
+          "joseon": "Secondary sons carried their father's surname yet were stopped at the door of office. It was a society with only one window open.",
+          "modern": "Architectural minimalism made of wall and light alone; the coarse plaster takes the place of a figure and shows time instead.",
+          "message": "Enduring fifteen darknesses for the sake of one light — that was what status meant."
+        }
+      }
+    },
+    {
+      "id": "w13",
+      "no": 13,
+      "theme": "t3",
+      "img": "assets/exhibition/w13.webp",
+      "ko": {
+        "title": "김 오르는 사발",
+        "medium": "먹 · 금박 · 한지",
+        "line": "밥은 없고 김만 남아 온기를 증명한다.",
+        "docent": {
+          "symbol": "거친 사발 하나와 그 위로 가늘게 오르는 김이 전부입니다. 김이 금빛으로 그려져 있어, 보이지 않는 온기가 물질처럼 남습니다.",
+          "joseon": "흉년이 들면 죽을 묽게 끓여 사발에 띄웠습니다. 김이 오르는 것만으로도 그날은 버틸 만했습니다.",
+          "modern": "금박 한 줄로 형태의 무게를 버티는 극단적 최소주의 정물입니다. 사발의 얼룩과 금의 광택이 서로 다른 시간을 말합니다.",
+          "message": "온기는 눈에 보이지 않지만, 사라진 뒤에 더 선명합니다."
+        }
+      },
+      "en": {
+        "title": "Bowl of Steam",
+        "medium": "Ink, gold leaf on hanji",
+        "line": "No rice — only steam, proving the warmth.",
+        "docent": {
+          "symbol": "A rough bowl and a thin curl of steam are everything. The steam is drawn in gold, so invisible warmth remains like a material.",
+          "joseon": "In a famine year, porridge was boiled thin and floated in the bowl. Steam alone could make a day survivable.",
+          "modern": "An extreme-minimal still life where a single line of gold carries the weight of the form; the bowl's stains and the gold's shine speak of different times.",
+          "message": "Warmth is invisible, and clearest after it has gone."
+        }
+      }
+    },
+    {
+      "id": "w14",
+      "no": 14,
+      "theme": "t3",
+      "img": "assets/exhibition/w14.webp",
+      "ko": {
+        "title": "조각보",
+        "medium": "헌 천 · 바느질",
+        "line": "남은 것을 버리지 않고 이어 붙인 하루.",
+        "docent": {
+          "symbol": "크기가 다른 천 조각들이 규칙 없이 이어져 하나의 면을 만듭니다. 가운데 붉은 조각 하나가 전체의 리듬을 잡아 줍니다.",
+          "joseon": "조각보는 버린 천을 아까워하며 이어 붙인 살림의 기술이었습니다. 궁중에서도 쓰였지만 뿌리는 재활용이었습니다.",
+          "modern": "우연한 색면의 구성을 그대로 회화처럼 보여 주는 텍스타일입니다. 쪽빛의 농담이 리듬을 만들고, 바느질 자국이 선이 됩니다.",
+          "message": "남은 것을 버리지 않고 이어 붙이는 일이 미학이 될 수 있습니다."
+        }
+      },
+      "en": {
+        "title": "Patchwork",
+        "medium": "Worn cloth, hand stitching",
+        "line": "A day pieced together from what was left.",
+        "docent": {
+          "symbol": "Scraps of different sizes are joined without a plan into a single plane; one red piece in the middle sets the rhythm of the whole.",
+          "joseon": "Jogakbo was the craft of a household that could not bear to throw cloth away. It reached the court, but its root was reuse.",
+          "modern": "Textile shown as painting — an accidental composition of colour fields. The shades of indigo make the rhythm, and the stitch marks become lines.",
+          "message": "Not discarding what remains, and joining it, can become an aesthetic."
+        }
+      }
+    },
+    {
+      "id": "w15",
+      "no": 15,
+      "theme": "t3",
+      "img": "assets/exhibition/w15.webp",
+      "ko": {
+        "title": "솥 아래 불",
+        "medium": "먹 · 목탄 · 불빛",
+        "line": "가장 어두운 화면에서 가장 따뜻한 것은 아주 작다.",
+        "docent": {
+          "symbol": "무쇠 솥 하나가 낮은 아궁이 위에 매달려 있고, 그 아래로 주황빛 불이 살아 있습니다. 화면의 대부분은 어둡고, 따뜻한 곳은 아주 좁습니다.",
+          "joseon": "가난한 집의 부엌은 방보다 따뜻했습니다. 겨울밤 가족은 아궁이 곁에 모여 몸을 녹였습니다.",
+          "modern": "명암의 대비만으로 화면을 구성한 키아로스쿠로입니다. 불빛은 붓으로 그린 것이 아니라 어둠을 남겨 둔 여백입니다.",
+          "message": "가장 어두운 화면에서 가장 따뜻한 것은 아주 작습니다."
+        }
+      },
+      "en": {
+        "title": "Fire Under the Pot",
+        "medium": "Ink, charcoal, ember light",
+        "line": "In the darkest frame, the warmest thing is very small.",
+        "docent": {
+          "symbol": "An iron pot hangs over a low stone hearth with an orange fire alive beneath it. Most of the picture is dark; the warm part is very narrow.",
+          "joseon": "In a poor house the kitchen was warmer than the room. On winter nights the family gathered by the hearth to thaw.",
+          "modern": "Chiaroscuro built purely on contrast: the firelight is not painted with a brush but left as the space the darkness does not cover.",
+          "message": "In the darkest frame, the warmest thing is very small."
+        }
+      }
+    },
+    {
+      "id": "w16",
+      "no": 16,
+      "theme": "t3",
+      "img": "assets/exhibition/w16.webp",
+      "ko": {
+        "title": "짚신 한 켤레",
+        "medium": "먹 · 흙 안료 · 한지",
+        "line": "걸어온 거리를 신발이 증언한다.",
+        "docent": {
+          "symbol": "나란히 놓인 짚신 한 켤레. 한쪽 끈이 조금 끊어져 있고, 바닥은 닳아 있습니다. 화면의 나머지는 비어 있습니다.",
+          "joseon": "짚신은 서민의 신발이었습니다. 겨울에도 맨발에 짚신을 신고 부역길을 걸었고, 밤에는 새 짚신을 삼았습니다.",
+          "modern": "사물 하나를 화면 가운데 두고 세밀하게 그리는 오브제 회화입니다. 배경에는 색면의 흔적만 남겨 사물을 고립시킵니다.",
+          "message": "발에 맞는 신발보다, 걸어야 하는 길이 먼 경우가 많습니다."
+        }
+      },
+      "en": {
+        "title": "A Pair of Straw Shoes",
+        "medium": "Ink, earth pigment on hanji",
+        "line": "The shoes testify to the distance walked.",
+        "docent": {
+          "symbol": "A pair of straw shoes set side by side, one strap slightly broken, the soles worn. The rest of the picture is empty.",
+          "joseon": "Straw shoes were the footwear of commoners. People walked the corvée roads barefoot in them even in winter, and wove new ones at night.",
+          "modern": "Object painting that places a single thing at the centre and renders it closely, leaving only traces of colour behind so the object stands alone.",
+          "message": "More often than not, the road is longer than the shoes were made for."
+        }
+      }
+    },
+    {
+      "id": "w17",
+      "no": 17,
+      "theme": "t3",
+      "img": "assets/exhibition/w17.webp",
+      "ko": {
+        "title": "금 간 달항아리",
+        "medium": "백자 · 금 수리",
+        "line": "깨진 자리가 가장 밝다.",
+        "docent": {
+          "symbol": "둥글지만 정확히 둥글지 않은 항아리에 여러 갈래의 금빛 선이 지나갑니다. 균열을 감추지 않고 오히려 가장 밝은 선으로 만들었습니다.",
+          "joseon": "달항아리는 임금의 그릇이면서도 손때 묻은 살림의 그릇이었습니다. 완벽한 대칭보다 사람의 손이 닿은 어긋남이 남아 있습니다.",
+          "modern": "금으로 이어 붙이는 수리 방식(긴쓰기)을 회화적 재료로 씁니다. 완벽한 형태보다 균열의 선을 강조합니다.",
+          "message": "깨진 것을 숨기지 않고 금으로 표시하는 태도는, 상처를 기록하는 방식입니다."
+        }
+      },
+      "en": {
+        "title": "Cracked Moon Jar",
+        "medium": "Porcelain, gold repair",
+        "line": "The broken place is the brightest.",
+        "docent": {
+          "symbol": "A jar that is round but not exactly round, crossed by several lines of gold. The cracks are not hidden; they have been made the brightest lines in the work.",
+          "joseon": "The moon jar was a vessel for kings and also a worn household jar. More than perfect symmetry, it kept the slight offness of human hands.",
+          "modern": "Kintsugi repair becomes a painterly material, emphasising the line of the crack over the perfection of the form.",
+          "message": "Marking a break in gold instead of hiding it is a way of recording a wound."
+        }
+      }
+    },
+    {
+      "id": "w18",
+      "no": 18,
+      "theme": "t3",
+      "img": "assets/exhibition/w18.webp",
+      "ko": {
+        "title": "등에 진 짐",
+        "medium": "목재 · 천 · 노끈 · 황토 안료",
+        "line": "사람은 없고, 노동의 자세만 남았다.",
+        "docent": {
+          "symbol": "세워 둔 지게에 보따리와 바구니가 노끈으로 묶여 있습니다. 짐은 내려놓았지만 지게의 기울기가 몸의 자세를 기억합니다.",
+          "joseon": "지게는 조선 후기 한양에서 가장 흔한 운반 수단이었습니다. 지게꾼은 새벽부터 짐을 지고 도성을 오갔습니다.",
+          "modern": "목재와 천, 노끈을 그대로 화면에 세운 혼합매체입니다. 인물을 그리지 않고 노동의 형태만으로 사람을 환기합니다.",
+          "message": "사람이 없는 자리에 노동의 모양만 남습니다. 그것을 알아보는 일이 존중의 시작입니다."
+        }
+      },
+      "en": {
+        "title": "The Load",
+        "medium": "Wood, cloth, straw rope, ochre pigment",
+        "line": "No person — only the posture of labour.",
+        "docent": {
+          "symbol": "A jige carrying frame stands with a bundle and basket lashed to it. The load is set down, but the angle of the frame still remembers the body.",
+          "joseon": "The jige was the most common means of carrying goods in late Joseon Hanyang. Porters hauled loads through the city from before dawn.",
+          "modern": "A mixed-media work that stands wood, cloth and rope in the frame as they are — evoking a person through the shape of labour rather than a figure.",
+          "message": "Where the person is gone, the shape of their labour remains. Recognising it is where respect begins."
+        }
+      }
+    },
+    {
+      "id": "w19",
+      "no": 19,
+      "theme": "t4",
+      "img": "assets/exhibition/w19.webp",
+      "ko": {
+        "title": "빈 마당의 달",
+        "medium": "먹 · 은백색 안료 · 한지",
+        "line": "같은 달을 보고 있다는 것.",
+        "docent": {
+          "symbol": "둥근 달과 처마선 하나, 그리고 비어 있는 마당. 화면의 절반 이상이 하늘과 벽의 여백입니다.",
+          "joseon": "달은 조선 사람들의 공용 시계이자 편지였습니다. 같은 달을 보며 그리움을 전했고, 달빛 아래에서 빨래와 이야기가 이어졌습니다.",
+          "modern": "면과 선만 남긴 극단적 단순화입니다. 먹의 번짐과 은백색 안료로 달을 평면 위의 물질로 만듭니다.",
+          "message": "같은 것을 보고 있다는 것만으로도 그리움의 절반은 해결됩니다."
+        }
+      },
+      "en": {
+        "title": "Moon over an Empty Courtyard",
+        "medium": "Ink, silver-white pigment on hanji",
+        "line": "Knowing we look at the same moon.",
+        "docent": {
+          "symbol": "A round moon, one eave line, and an empty courtyard. More than half the frame is the blank of sky and wall.",
+          "joseon": "The moon was Joseon's shared clock and its letter. People sent longing to each other by looking at the same moon, and washing and stories went on under its light.",
+          "modern": "Radical simplification into plane and line; bleeding ink and silver-white pigment make the moon a material thing on a flat surface.",
+          "message": "Looking at the same thing is already half of longing answered."
+        }
+      }
+    },
+    {
+      "id": "w20",
+      "no": 20,
+      "theme": "t4",
+      "img": "assets/exhibition/w20.webp",
+      "ko": {
+        "title": "창살 그림자",
+        "medium": "빛 · 한지 · 회벽",
+        "line": "아무것도 없는 방에도 빛은 이야기를 남긴다.",
+        "docent": {
+          "symbol": "창살이 벽에 그린 격자, 그리고 바닥에 번지는 빛. 화면 안에 실체는 빛과 그림자뿐입니다.",
+          "joseon": "창호지 창은 빛을 부드럽게 걸러 방을 따뜻하게 했습니다. 겨울 오후 방바닥에 비치는 격자는 시간을 알려 주는 시계였습니다.",
+          "modern": "오브제 없이 빛만으로 만든 작업입니다. 벽의 질감과 그림자의 각도가 시간을 대신합니다.",
+          "message": "아무것도 없는 방에도, 빛이 지나가면 이야기가 남습니다."
+        }
+      },
+      "en": {
+        "title": "Lattice Shadow",
+        "medium": "Light, hanji, plaster",
+        "line": "Even an empty room keeps a story when light passes.",
+        "docent": {
+          "symbol": "The grid a window lattice draws on a wall, and light spreading on the floor. The only substances in the frame are light and shadow.",
+          "joseon": "Paper windows filtered light softly and kept rooms warm. On winter afternoons the lattice on the floor was a clock telling the hour.",
+          "modern": "A work made of light without objects: the texture of the wall and the angle of the shadow take the place of time.",
+          "message": "Even an empty room keeps a story when light passes through it."
+        }
+      }
+    },
+    {
+      "id": "w21",
+      "no": 21,
+      "theme": "t4",
+      "img": "assets/exhibition/w21.webp",
+      "ko": {
+        "title": "고향으로 흐르는 물",
+        "medium": "쪽빛 안료 · 은박 · 한지",
+        "line": "돌아갈 곳이 있다는 것은 방향을 아는 일.",
+        "docent": {
+          "symbol": "수평의 쪽빛 띠와 그 위로 길게 번지는 달의 반사. 위쪽은 비어 있고 빛은 아래쪽에만 머뭅니다.",
+          "joseon": "고향을 떠난 사람은 강과 배를 따라 마음을 실었습니다. 물길은 곧 고향으로 가는 길이었습니다.",
+          "modern": "수평 구도와 은박의 반사로 물의 표면을 만드는 미니멀 풍경입니다. 은박은 보는 각도에 따라 밝기가 달라져 물처럼 흔들립니다.",
+          "message": "돌아갈 곳이 있다는 것은, 흐르는 방향을 아는 일입니다."
+        }
+      },
+      "en": {
+        "title": "Water Homeward",
+        "medium": "Indigo pigment, silver leaf on hanji",
+        "line": "Having somewhere to return to is knowing which way the water flows.",
+        "docent": {
+          "symbol": "A horizontal band of indigo with a long broken reflection of the moon across it. The upper frame is empty, and the light stays only on the water.",
+          "joseon": "People far from home entrusted their hearts to rivers and boats. A waterway was a road home.",
+          "modern": "A minimal landscape built from a horizontal structure and silver leaf; the leaf shifts brightness with the viewing angle, trembling like water.",
+          "message": "Having somewhere to return to is knowing the direction the water runs."
+        }
+      }
+    },
+    {
+      "id": "w22",
+      "no": 22,
+      "theme": "t4",
+      "img": "assets/exhibition/w22.webp",
+      "ko": {
+        "title": "먼 산",
+        "medium": "먹 · 금박 · 한지",
+        "line": "멀리 있는 것은 가까이 있는 것보다 정확하게 보인다.",
+        "docent": {
+          "symbol": "겹겹이 이어지는 산의 능선, 그 사이에 작은 금빛 달 하나. 아래로 갈수록 산은 짙어지고 위로 갈수록 흐려집니다.",
+          "joseon": "산은 조선의 지도이자 신앙이었습니다. 마을을 둘러싼 산은 담장이었고, 넘어가면 다른 세상이 시작되었습니다.",
+          "modern": "먹의 농담을 겹쳐 공간을 쌓는 전통 산수법을 현대적 최소 구도로 다시 읽었습니다. 금박의 달이 화면의 유일한 초점입니다.",
+          "message": "멀리 있는 것은 가까이 있는 것보다 정확하게 보일 때가 있습니다."
+        }
+      },
+      "en": {
+        "title": "Distant Mountain",
+        "medium": "Ink, gold leaf on hanji",
+        "line": "What is far can be seen more clearly than what is near.",
+        "docent": {
+          "symbol": "Ridges layered behind one another with a small gold moon between them. The mountains darken toward the bottom and fade toward the top.",
+          "joseon": "Mountains were Joseon's map and its faith. The mountains around a village were its wall; crossing them began another world.",
+          "modern": "The traditional method of building space by layering ink washes is reread in a contemporary minimal composition, with the gold moon as the only focus.",
+          "message": "What is far can sometimes be seen more clearly than what is close."
+        }
+      }
+    },
+    {
+      "id": "w23",
+      "no": 23,
+      "theme": "t4",
+      "img": "assets/exhibition/w23.webp",
+      "ko": {
+        "title": "기억의 배",
+        "medium": "먹 · 금 안료 · 한지",
+        "line": "기억은 배처럼 작고, 그 아래 어둠은 깊다.",
+        "docent": {
+          "symbol": "어둠 위에 떠 있는 작은 종이배 한 척. 배는 물보다 밝고, 물에 비친 빛만이 화면의 유일한 온기입니다.",
+          "joseon": "뱃사공과 나루는 사람과 소식을 실어 날랐습니다. 배를 기다리는 일은 사람을 기다리는 일과 같았습니다.",
+          "modern": "야경화의 어둠을 한지와 먹으로 처리하고 금빛 반사로 빛의 방향을 만듭니다. 어둠을 칠하지 않고 남겨 두는 방식입니다.",
+          "message": "기억은 배처럼 작고, 그 아래 어둠은 생각보다 깊습니다."
+        }
+      },
+      "en": {
+        "title": "Boat of Memory",
+        "medium": "Ink, gold pigment on hanji",
+        "line": "Memory is small as a boat, and the dark beneath is deep.",
+        "docent": {
+          "symbol": "A small folded paper boat on black water. The boat is brighter than the water, and its reflection is the only warmth in the frame.",
+          "joseon": "Ferrymen and crossings carried people and news. Waiting for a boat was the same as waiting for a person.",
+          "modern": "A nocturne where darkness is made with hanji and ink and the gold reflection sets the direction of light — darkness left unpainted rather than applied.",
+          "message": "Memory is as small as a boat, and the dark beneath it is deeper than we think."
+        }
+      }
+    },
+    {
+      "id": "w24",
+      "no": 24,
+      "theme": "t4",
+      "img": "assets/exhibition/w24.webp",
+      "ko": {
+        "title": "밤의 달항아리",
+        "medium": "유화 · 먹 · 톤 종이",
+        "line": "빛이 없어도 보이는 것이 있다.",
+        "docent": {
+          "symbol": "어두운 방에서 혼자 빛나는 달항아리. 왼쪽 벽에는 같은 빛을 받은 작은 달이 걸려 있어, 항아리와 달이 같은 것을 가리킵니다.",
+          "joseon": "달항아리는 해가 진 뒤 촛불을 받으면 달처럼 보였다고 전해집니다. 임금의 그릇이면서 서민의 살림에도 스며든 형태입니다.",
+          "modern": "어둠 속 최소한의 하이라이트로 형태를 세우는 저조도 정물입니다. 여백이 곧 어둠이고, 어둠이 곧 재료입니다.",
+          "message": "빛이 없어도 보이는 것이 있습니다. 그것을 위해 눈을 적응시키는 시간이 필요합니다."
+        }
+      },
+      "en": {
+        "title": "Moon Jar at Night",
+        "medium": "Oil, ink on toned paper",
+        "line": "Some things are visible without light.",
+        "docent": {
+          "symbol": "A moon jar glowing alone in a dark room. On the wall at left hangs a small moon catching the same light, so the jar and the moon point to the same thing.",
+          "joseon": "A moon jar lit by a candle after sunset is said to have looked like the moon itself — a royal vessel whose shape also settled into common households.",
+          "modern": "A low-key still life built from the minimum of highlights; the empty space is the darkness, and the darkness is the material.",
+          "message": "Some things are visible without light. We only need time for the eyes to adjust."
+        }
+      }
+    },
+    {
+      "id": "w25",
+      "no": 25,
+      "theme": "t5",
+      "img": "assets/exhibition/w25.webp",
+      "ko": {
+        "title": "북의 심장",
+        "medium": "먹 · 금박 · 한지",
+        "line": "소리는 사라지지 않고 파동으로 남는다.",
+        "docent": {
+          "symbol": "북 가죽의 둥근 면과, 중심에서 바깥으로 뻗어 나가는 가느다란 금빛 선들. 소리가 보이는 순간을 붙잡은 그림입니다.",
+          "joseon": "북은 조선의 소리 가운데 가장 큰 것이었습니다. 농악과 굿, 군대의 신호가 모두 북에서 시작되었습니다.",
+          "modern": "원과 방사선만으로 소리를 시각화한 기하학적 회화입니다. 금박의 미세한 요철이 빛을 받아 떨림을 만듭니다.",
+          "message": "소리는 사라지지 않고, 파동으로 남습니다."
+        }
+      },
+      "en": {
+        "title": "Heart of the Drum",
+        "medium": "Ink, gold leaf on hanji",
+        "line": "Sound does not vanish; it remains as a wave.",
+        "docent": {
+          "symbol": "The round face of a drum skin with fine gold lines radiating from its centre. A picture that holds the instant when sound becomes visible.",
+          "joseon": "The drum was the largest of Joseon's sounds. Farmers' music, shamanic rites and army signals all began with a drum.",
+          "modern": "A geometric painting that visualises sound with nothing but a circle and radiating lines; the slight relief of the gold leaf catches light and seems to vibrate.",
+          "message": "Sound does not vanish — it stays on as a wave."
+        }
+      }
+    },
+    {
+      "id": "w26",
+      "no": 26,
+      "theme": "t5",
+      "img": "assets/exhibition/w26.webp",
+      "ko": {
+        "title": "오르는 비단",
+        "medium": "비단 · 금사 · 공간 설치",
+        "line": "슬픔은 없애는 것이 아니라, 올라가게 하는 것이다.",
+        "docent": {
+          "symbol": "아래에서 위로 길게 올라가는 비단 띠. 아래쪽은 짙은 연지빛이고 위로 갈수록 금빛으로 옅어지며 사라집니다.",
+          "joseon": "한의 정서는 춤과 소리로 풀어냈습니다. 승무의 소매와 살풀이의 천은 슬픔을 몸으로 흘려보내는 장치였습니다.",
+          "modern": "천을 공간에 띄워 조각과 회화의 경계를 넘는 설치입니다. 색의 그라데이션이 실제 움직임처럼 느껴집니다.",
+          "message": "슬픔은 없애는 것이 아니라, 올라가게 하는 것입니다."
+        }
+      },
+      "en": {
+        "title": "Rising Silk",
+        "medium": "Silk, gold thread, installation",
+        "line": "Sorrow is not removed; it is let rise.",
+        "docent": {
+          "symbol": "A long ribbon of silk climbing upward through the frame. Deep rouge at the bottom fades into gold at the top and disappears.",
+          "joseon": "The feeling of han was released through dance and sound. The long sleeves of seungmu and the cloth of salpuri were devices for letting grief move through the body.",
+          "modern": "Silk suspended in space, crossing the border between sculpture and painting; the colour gradient reads as actual motion.",
+          "message": "Sorrow is not something to remove; it is something to let rise."
+        }
+      }
+    },
+    {
+      "id": "w27",
+      "no": 27,
+      "theme": "t5",
+      "img": "assets/exhibition/w27.webp",
+      "ko": {
+        "title": "소리가 보이는 자리",
+        "medium": "한지 위 먹 · 일필",
+        "line": "한 번의 소리가 오래 남는다.",
+        "docent": {
+          "symbol": "하나의 점에서 퍼져 나가는 먹의 동심원과, 가장자리로 튀어 나간 작은 점들. 물에 닿은 소리 한 번의 기록입니다.",
+          "joseon": "장구와 꽹과리의 소리는 마을의 리듬이었습니다. 흉년에도 장단은 멈추지 않았습니다.",
+          "modern": "한 번의 붓질로 완성하는 일필의 먹 작업입니다. 번짐과 튐을 통제하지 않고 그대로 기록합니다.",
+          "message": "한 번의 소리가 오래 남습니다. 오늘 당신이 낸 소리는 어디까지 갔을까요."
+        }
+      },
+      "en": {
+        "title": "Where Sound Becomes Visible",
+        "medium": "Ink on hanji, single breath",
+        "line": "One sound stays a long time.",
+        "docent": {
+          "symbol": "Rings of ink spreading from a single point, with small drops thrown out to the edges — the record of one sound touching water.",
+          "joseon": "The janggu and kkwaenggwari were the rhythm of a village. Even in a famine year the beat did not stop.",
+          "modern": "Ink work made in a single breath; the bleeding and splashing are recorded rather than controlled.",
+          "message": "One sound stays a long time. How far has the sound you made today travelled?"
+        }
+      }
+    },
+    {
+      "id": "w28",
+      "no": 28,
+      "theme": "t5",
+      "img": "assets/exhibition/w28.webp",
+      "ko": {
+        "title": "빛의 부채",
+        "medium": "금박 · 컷 종이 · 빛",
+        "line": "부치면 형태가 되고, 펼치면 빛이 된다.",
+        "docent": {
+          "symbol": "펼쳐진 부챗살이 빛으로 이루어져 있고, 오른쪽 절반은 배경 속으로 녹아 사라집니다. 형태가 스스로 해체되는 순간입니다.",
+          "joseon": "부채는 여름의 필수품이자 얼굴을 가리는 도구였고, 글과 그림을 담는 자리이기도 했습니다.",
+          "modern": "금박과 절개한 종이로 만든 빛의 설치입니다. 단단한 재료가 빛을 받아 형태를 잃는 순간을 포착했습니다.",
+          "message": "부치면 형태가 되고, 펼치면 빛이 됩니다. 같은 것이 어떻게 보이느냐의 문제입니다."
+        }
+      },
+      "en": {
+        "title": "Fan of Light",
+        "medium": "Gold leaf, cut paper, light",
+        "line": "Folded it is a form; opened it is light.",
+        "docent": {
+          "symbol": "The ribs of an opened fan made of light, with the right half dissolving into the background — the instant a form dismantles itself.",
+          "joseon": "A fan was a summer necessity, a screen for the face, and a surface for writing and painting.",
+          "modern": "A light installation of gold leaf and cut paper, catching the moment a solid material loses its form to light.",
+          "message": "Folded it is a form; opened it is light. It is a question of how the same thing is seen."
+        }
+      }
+    },
+    {
+      "id": "w29",
+      "no": 29,
+      "theme": "t5",
+      "img": "assets/exhibition/w29.webp",
+      "ko": {
+        "title": "금의 이음새",
+        "medium": "흑도자 · 금",
+        "line": "상처를 금으로 채우면 가장 밝은 선이 된다.",
+        "docent": {
+          "symbol": "검은 판을 위에서 아래로 가르는 굵은 금빛 이음새. 갈라진 것이 아니라 다시 이어진 자리입니다.",
+          "joseon": "한은 슬픔이면서 동시에 응어리입니다. 그것을 감추지 않고 표시하는 태도는 현대의 수리 미학과 맞닿아 있습니다.",
+          "modern": "흑도자와 금의 물성 대비만으로 화면을 구성했습니다. 검정의 무게와 금의 광택이 서로를 강조합니다.",
+          "message": "상처를 금으로 채우면, 가장 밝은 선이 됩니다."
+        }
+      },
+      "en": {
+        "title": "The Golden Seam",
+        "medium": "Black ceramic, gold",
+        "line": "Fill a wound with gold and it becomes the brightest line.",
+        "docent": {
+          "symbol": "A thick seam of gold running from top to bottom of a black plane. It is not a place that split but a place rejoined.",
+          "joseon": "Han is sorrow and also a knot held inside. Marking it instead of hiding it touches the contemporary aesthetics of repair.",
+          "modern": "The picture is built purely on the material contrast of black ceramic and gold: the weight of black and the shine of gold reinforce each other.",
+          "message": "Fill a wound with gold and it becomes the brightest line."
+        }
+      }
+    },
+    {
+      "id": "w30",
+      "no": 30,
+      "theme": "t5",
+      "img": "assets/exhibition/w30.webp",
+      "ko": {
+        "title": "지붕 위의 새벽",
+        "medium": "먹 · 쪽빛 · 금 안료 · 한지",
+        "line": "한은 끝이 아니라 아침 직전의 색이다.",
+        "docent": {
+          "symbol": "겹겹이 이어지는 지붕선과, 인디고에서 복숭아빛으로 넘어가는 하늘. 건물의 아래쪽은 그리지 않아 지붕만 떠 있는 것처럼 보입니다.",
+          "joseon": "새벽은 조선의 하루가 시작되는 시간이었습니다. 닭이 울고, 물동이 소리가 골목을 지나고, 절과 관청의 종이 울렸습니다.",
+          "modern": "지붕선만 남긴 풍경화입니다. 하늘의 색 변화를 색면으로 분할해 시간을 그립니다.",
+          "message": "한은 끝이 아니라 아침 직전의 색입니다."
+        }
+      },
+      "en": {
+        "title": "Dawn over the Roofs",
+        "medium": "Ink, indigo, gold pigment on hanji",
+        "line": "Han is not an ending but the colour just before morning.",
+        "docent": {
+          "symbol": "Ridgelines of roofs receding into a sky that moves from indigo to peach. The buildings below are not drawn, so the roofs seem to float.",
+          "joseon": "Dawn was when the Joseon day began: roosters, the sound of water jars in the alley, the bells of temples and government offices.",
+          "modern": "A landscape that keeps only the rooflines; the changing colour of the sky is divided into planes, painting time itself.",
+          "message": "Han is not an ending. It is the colour just before morning."
+        }
+      }
+    }
+  ]
+}

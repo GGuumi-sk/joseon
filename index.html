@@ -65,6 +65,14 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   padding:8px 11px;border-radius:12px;font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap;
   box-shadow:0 6px 18px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
 .chip b{color:var(--gold);font-weight:700}
+.ex-chip{margin-top:7px; display:inline-flex; align-items:center; gap:6px; padding:5px 11px 5px 9px; border-radius:99px;
+  pointer-events:auto; white-space:nowrap; color:#ffe9bd; font-size:10.5px; letter-spacing:.02em;
+  border:1px solid rgba(230,189,104,.42); background:rgba(24,16,10,.66); backdrop-filter:blur(6px);
+  box-shadow:0 6px 16px -8px rgba(0,0,0,.7); transition:background .2s,border-color .2s,color .2s}
+.ex-chip:active{transform:scale(.97)}
+.ex-chip:hover{background:rgba(230,189,104,.2); border-color:rgba(230,189,104,.7)}
+.ex-chip .ex-ico{font-size:12px; line-height:1}
+@media(max-width:374px){ .ex-chip{font-size:9.5px; padding:4px 9px 4px 8px} }
 
 .dpad{position:absolute;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));display:none;
   grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);gap:4px;opacity:.92}
@@ -342,6 +350,8 @@ blockquote{margin:14px 0 0;padding:13px 15px;border-radius:4px 16px 16px 16px;ba
 #start .btn{margin-top:22px;width:100%;max-width:300px;padding:15px;border-radius:15px;border:0;font-size:15px;font-weight:700;
   background:linear-gradient(160deg,#f8e0a6,#c9973f);color:#2a1a08;box-shadow:0 14px 34px -10px rgba(230,180,80,.55)}
 #start .btn.ghost{margin-top:9px;background:rgba(255,235,190,.07);color:#ffe9c0;border:1px solid rgba(240,206,140,.3);box-shadow:none;font-weight:500}
+#start .btn.ghost.ex-entry{color:#ffe6b4; border-color:rgba(230,189,104,.5); font-size:13.5px; letter-spacing:.01em}
+#start .btn.ghost.ex-entry:active{background:rgba(230,189,104,.18)}
 #start .keys{margin-top:16px;font-size:11px;color:#a89879;line-height:1.8}
 #start .keys kbd{font-family:inherit;border:1px solid rgba(255,255,255,.2);border-radius:5px;padding:1px 5px;font-size:10.5px}
 #start .era-note{margin-top:14px;font-size:10.5px;line-height:1.6;color:#8f8069;border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
@@ -439,6 +449,7 @@ html[lang="en"] .hud h1{font-size:13.5px;letter-spacing:.03em}
   .scene-top .scene-crumb{display:none}
 }
 </style>
+<link rel="stylesheet" href="exhibition.css">
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1962979284683698" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 -->
@@ -465,6 +476,8 @@ gtag('config', 'G-WQPE3KXQ1N');
           <button data-city="hanyang" data-testid="city-hanyang" aria-pressed="true"><span>🏯</span><span class="cb-t">한양·서울</span></button>
           <button data-city="gwangju" data-testid="city-gwangju" aria-pressed="false"><span>🌿</span><span class="cb-t">광주목·광주</span></button>
         </div>
+        <button class="ex-chip" id="exEntryMap" data-testid="exEntryMap" data-ta="exChipAria" data-tt="exChipTitle"
+          aria-label="특별전시관" title="조선의 한, 빛이 되다 · 특별전시관"><span class="ex-ico">🎨</span><span class="ex-tx" data-t="exChip">특별전시관</span></button>
       </div>
       <div class="rt">
         <button class="chip" id="zoomBtn" data-testid="zoomBtn" title="지도 전체 보기" data-tt="mapFitTitle" data-t="mapFit">지도 전체</button>
@@ -638,6 +651,9 @@ gtag('config', 'G-WQPE3KXQ1N');
     </div>
   </div>
 
+  <!-- ============ SPECIAL EXHIBITION (assets/exhibition.json) ============ -->
+  <section id="exhibit" aria-hidden="true" aria-label="특별전시관 · 조선의 한, 빛이 되다"></section>
+
   <!-- ============ START ============ -->
   <div id="start">
     <div class="box">
@@ -651,6 +667,7 @@ gtag('config', 'G-WQPE3KXQ1N');
       </div>
       <button class="btn" id="startBtn" data-testid="startBtn" data-t="startBtn">여행 시작하기</button>
       <button class="btn ghost hidden" id="continueBtn" data-t="startContinue">이어서 걷기</button>
+      <button class="btn ghost ex-entry" id="exEntryStart" data-testid="exEntryStart" data-t="exEntry">🎨 특별전시관 · 조선의 한, 현대미술로</button>
       <div class="keys ks-desk" data-th="keysDesk">
         <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 또는 방향키로 걷기 · 화면을 눌러도 걸어갑니다<br>
         명소에 다가가면 <b>들어가서 구경하기</b>가 나타납니다
@@ -728,6 +745,8 @@ ko: {
   hudNear: '{p} 근처',
   mapFit: '지도 전체', mapFitTitle: '지도 전체 보기', mapFollow: '따라가기',
   book: '수첩',
+  exChip: '특별전시관', exChipAria: '특별전시관 열기', exChipTitle: '조선의 한, 빛이 되다 · 특별전시관',
+  exEntry: '🎨 특별전시관 · 조선의 한, 현대미술로',
   backToMapTx: ' 지도로', backToMapAria: '지도로',
   dirUp: '위', dirLeft: '왼쪽', dirRight: '오른쪽', dirDown: '아래',
   hintbar: '방향키·WASD로 걷고, 화면을 눌러도 걸어갑니다',
@@ -826,6 +845,8 @@ en: {
   hudNear: 'near {p}',
   mapFit: 'Full map', mapFitTitle: 'View the whole map', mapFollow: 'Follow me',
   book: 'Notebook',
+  exChip: 'Exhibition', exChipAria: 'Open the special exhibition', exChipTitle: 'Han — When Sorrow Becomes Light · Special Exhibition',
+  exEntry: '🎨 Special Exhibition · Han in contemporary art',
   backToMapTx: ' Map', backToMapAria: 'Back to the map',
   dirUp: 'Up', dirLeft: 'Left', dirRight: 'Right', dirDown: 'Down',
   hintbar: 'Walk with the arrow keys or WASD — or tap the map',
@@ -2389,6 +2410,7 @@ window.__hanyang={
   era:function(){return eraMode;}, toggleEra:toggleEra, showNow:function(i){showNow(i);},
   nowIndex:function(){return curNow;}, nowTag:function(){return nowTag;},
   city:function(){return CITY;}, setCity:switchCity, cities:function(){return CITY_ORDER.slice();},
+  setLang:setLang, lang:function(){return LANG;},
   mapCfg:function(){return MAP;}, player:function(){return M.player;}
 };
 
@@ -2396,5 +2418,6 @@ bindCityButtons();
 boot();
 })();
 </script>
+<script src="exhibition.js"></script>
 </body>
 </html>
