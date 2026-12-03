@@ -389,7 +389,10 @@ body:not(.playing) .hud{opacity:0;pointer-events:none;transition:opacity .35s}
   background:rgba(0,0,0,.28);border:1px solid rgba(240,206,140,.14)}
 .bk-city button{flex:1;border:0;background:none;color:#bfae90;font-size:11.5px;padding:6px;border-radius:8px}
 .bk-city button.on{background:rgba(230,189,104,.18);color:#ffe9bd;font-weight:700}
-@media(max-width:420px){ .hud h1{font-size:14px} .citybar button{padding:4px 7px;font-size:10px} }
+@media(max-width:430px){ .hud h1{font-size:14px} .hud .lt{min-width:0} .hud .rt{gap:6px}
+  .citybar{gap:2px;padding:2px} .citybar button{padding:3px 6px;font-size:9.5px;gap:3px}
+  .citybar button>span:first-child{display:none}
+  .chip{padding:7px 9px;font-size:11.5px} }
 
 /* ---------- TOAST / COPY ---------- */
 #toast{position:absolute;left:50%;top:calc(96px + env(safe-area-inset-top));transform:translate(-50%,-10px);z-index:90;
