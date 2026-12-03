@@ -382,7 +382,7 @@
         "line": "빛나는 창은 하나, 나머지 열다섯은 어둡다.",
         "docent": {
           "symbol": "4×4로 난 작은 창 열여섯 개. 열다섯은 어둡고 하나만 따뜻한 금빛으로 빛납니다. 벽은 거칠고 손때가 묻은 듯합니다.",
-          "joseon": "서얼은 아버지의 성을 쓰면서도 벼슬의 문 앞에서 막혔습니다. 열린 창은 하나뿐인 사회였습니다.",
+          "joseon": "서얼은 아버지의 성을 쓰면서도 오랫동안 벼슬의 문 앞에서 막혔습니다. 1772년 정조가 서얼의 과거 응시를 허락한 뒤에도 실제 관직의 벽은 높았고, 열린 창은 여전히 하나뿐이었습니다.",
           "modern": "벽과 빛만으로 이루어진 건축적 미니멀리즘입니다. 회벽의 거친 질감이 인물 대신 시간을 보여 줍니다.",
           "message": "하나의 빛을 위해 열다섯의 어둠을 견디는 일, 그것이 신분이었습니다."
         }
@@ -393,7 +393,7 @@
         "line": "One window lit; fifteen dark.",
         "docent": {
           "symbol": "Sixteen small windows in a four-by-four grid. Fifteen are dark and one glows warm gold, in a wall that looks rough and worn by hands.",
-          "joseon": "Secondary sons carried their father's surname yet were stopped at the door of office. It was a society with only one window open.",
+          "joseon": "Secondary sons carried their father's surname yet were long stopped at the door of office. Even after Jeongjo allowed them to sit the state examination in 1772, the wall in practice stayed high — only one window was ever open.",
           "modern": "Architectural minimalism made of wall and light alone; the coarse plaster takes the place of a figure and shows time instead.",
           "message": "Enduring fifteen darknesses for the sake of one light — that was what status meant."
         }
