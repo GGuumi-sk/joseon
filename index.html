@@ -453,6 +453,7 @@ html[lang="en"] .hud h1{font-size:13.5px;letter-spacing:.03em}
 </style>
 <link rel="stylesheet" href="exhibition.css">
 <link rel="stylesheet" href="journal.css">
+<link rel="stylesheet" href="kitchen.css">
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1962979284683698" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 -->
@@ -484,6 +485,8 @@ gtag('config', 'G-WQPE3KXQ1N');
             aria-label="특별전시관" title="조선의 한, 빛이 되다 · 특별전시관"><span class="ex-ico">🎨</span><span class="ex-tx" data-t="exChip">특별전시관</span></button>
           <button class="ex-chip jn-chip" id="journalEntryMap" data-testid="journalEntryMap"
             aria-label="사색의 방 열기" title="여백의 일기 · 오늘의 사색을 카드로"><span class="ex-ico">✍️</span><span class="ex-tx" data-jn-label>사색의 방</span></button>
+          <button class="ex-chip tk-chip" id="kitchenEntryMap" data-testid="kitchenEntryMap"
+            aria-label="시간여행 주방 열기" title="한 그릇으로 만나는 시간여행"><span class="ex-ico">🍲</span><span class="ex-tx" data-tk-label>주방</span></button>
         </div>
       </div>
       <div class="rt">
@@ -636,6 +639,7 @@ gtag('config', 'G-WQPE3KXQ1N');
         <button data-city="hanyang" aria-pressed="true">🏯 <span>한양·서울</span></button>
         <button data-city="gwangju" aria-pressed="false">🌿 <span>광주목·광주</span></button>
       </div>
+        <button class="bk-kitchen" id="kitchenEntryBook" data-testid="kitchenEntryBook" type="button"><span class="ico">🍲</span><span data-tk-book>시간여행 주방 · 요리 도감</span><b id="bkKitchenCount">0/12</b></button>
       <div class="bk-stamp">
         <div class="bk-num"><b id="bkPlaces">0</b><span id="bkStampsTx">/12 스탬프</span></div>
         <div class="bk-num"><b id="bkStories">0</b><span id="bkStoriesTx">/144 이야기</span></div>
@@ -664,6 +668,9 @@ gtag('config', 'G-WQPE3KXQ1N');
   <!-- ============ JOURNAL · 사색의 방 (journal.js) ============ -->
   <section id="journal" aria-hidden="true" aria-label="사색의 방 · 여백의 일기"></section>
 
+  <!-- ============ TIME TRAVEL KITCHEN · 시간여행 주방 (kitchen.js) ============ -->
+  <section id="kitchen" aria-hidden="true" aria-label="시간여행 주방"></section>
+
   <!-- ============ START ============ -->
   <div id="start">
     <div class="box">
@@ -679,6 +686,7 @@ gtag('config', 'G-WQPE3KXQ1N');
       <button class="btn ghost hidden" id="continueBtn" data-t="startContinue">이어서 걷기</button>
       <button class="btn ghost ex-entry" id="exEntryStart" data-testid="exEntryStart" data-t="exEntry">🎨 특별전시관 · 조선의 한, 현대미술로</button>
       <button class="btn ghost jn-entry" id="journalEntryStart" data-testid="journalEntryStart">✍️ 사색의 방 · 여백의 일기</button>
+      <button class="btn ghost tk-entry" id="kitchenEntryStart" data-testid="kitchenEntryStart">🍲 시간여행 주방 · 1795·2026 요리</button>
       <div class="keys ks-desk" data-th="keysDesk">
         <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 또는 방향키로 걷기 · 화면을 눌러도 걸어갑니다<br>
         명소에 다가가면 <b>들어가서 구경하기</b>가 나타납니다
@@ -2431,5 +2439,6 @@ boot();
 </script>
 <script src="exhibition.js"></script>
 <script src="journal.js"></script>
+<script src="kitchen.js"></script>
 </body>
 </html>
