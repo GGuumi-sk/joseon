@@ -296,6 +296,7 @@
   #journal .jn-sheet{align-items:center; padding:24px}
   #journal .jn-sheet-card{border-radius:14px; max-height:min(72vh,680px); transform:translateY(10px) scale(.985)}
   #journal .jn-sheet.on .jn-sheet-card{transform:none}
+  #journal .jn-prev-frame img{max-height:calc(100vh - 330px); width:auto; max-width:100%; margin:0 auto}
 }
 
 /* ---------- toast ---------- */
