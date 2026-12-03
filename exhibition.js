@@ -23,6 +23,7 @@
       back: '돌아가기', backTitle: '전시관 닫고 시간여행으로 돌아가기',
       soundOn: '배경음 ON', soundOff: '배경음 OFF', soundTitle: '잔잔한 배경음 켜기/끄기', soundWord: '배경음',
       langBtn: 'EN', langTitle: 'View in English',
+      journal: '사색의 방', journalTitle: '전통 배경 위에 오늘의 사색을 적고 기념품 카드로 저장하기',
       all: '전체', part: '제{n}부', works: '{n}점', loadFail: '작품을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.',
       view: '감상하기', docent: 'AI 도슨트', docentOn: '해설 접기',
       docHead: 'AI 도슨트 해설',
@@ -38,6 +39,7 @@
       back: 'Back', backTitle: 'Close the exhibition and return to the walk',
       soundOn: 'Sound ON', soundOff: 'Sound OFF', soundTitle: 'Turn the ambient sound on or off', soundWord: 'Sound',
       langBtn: 'KO', langTitle: '한국어로 보기',
+      journal: 'Journal', journalTitle: 'Write today’s reflection on traditional paper and keep it as a card',
       all: 'All', part: 'Part {n}', works: '{n} works', loadFail: 'The works could not be loaded. Please open the exhibition again in a moment.',
       view: 'View work', docent: 'AI Docent', docentOn: 'Hide commentary',
       docHead: 'AI Docent Commentary',
@@ -256,6 +258,7 @@
       '<span class="rule"></span><span class="sb" data-sb>' + esc(T('short')) + '</span></div>' +
       '<div class="ex-tools">' +
       '<button class="ex-btn ex-sound" type="button" aria-pressed="false"><span class="ic">🔊</span><span class="tx">배경음</span><span class="st">ON</span></button>' +
+      '<button class="ex-btn ex-jn" type="button"><span class="ic">✍️</span><span class="tx">사색의 방</span></button>' +
       '<button class="ex-btn ex-lang" type="button"><span class="tx">EN</span></button>' +
       '<button class="ex-btn ex-close" type="button"><span class="ic">✕</span><span class="tx">' + esc(T('back')) + '</span></button>' +
       '</div>';
@@ -286,6 +289,7 @@
     dom.bar = bar; dom.scroll = scroll; dom.viewer = viewer; dom.hint = hint;
     dom.soundBtn = bar.querySelector('.ex-sound');
     dom.langBtn = bar.querySelector('.ex-lang');
+    dom.jnBtn = bar.querySelector('.ex-jn');
     dom.closeBtn = bar.querySelector('.ex-close');
     dom.viewBody = viewer.querySelector('.ex-vbody');
     dom.viewCrumb = viewer.querySelector('.crumb');
@@ -296,6 +300,10 @@
     scroll.addEventListener('scroll', function () { hideSoundHint(); }, { passive: true });
     dom.langBtn.addEventListener('click', function () { toggleLang(); });
     dom.closeBtn.addEventListener('click', function () { close(); });
+    dom.jnBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openJournal();
+    });
     viewer.querySelector('.ex-vclose').addEventListener('click', function () { closeViewer(); });
     viewer.querySelector('.ex-vprevtop').addEventListener('click', function () { step(-1); });
     dom.vSound.addEventListener('click', function () { toggleSound(); });
@@ -330,6 +338,11 @@
     dom.closeBtn.title = T('backTitle');
     dom.langBtn.querySelector('.tx').textContent = T('langBtn');
     dom.langBtn.title = T('langTitle');
+    if (dom.jnBtn) {
+      dom.jnBtn.querySelector('.tx').textContent = T('journal');
+      dom.jnBtn.title = T('journalTitle');
+      dom.jnBtn.setAttribute('aria-label', T('journal'));
+    }
     dom.viewer.querySelector('.ex-vclose .tx').textContent = T('close');
     dom.viewBody.querySelectorAll('[data-dl]').forEach(function (n) { n.textContent = T(n.getAttribute('data-dl')); });
     if (dom.vLang) dom.vLang.querySelector('.tx').textContent = T('langBtn');
@@ -342,6 +355,11 @@
 
   function toggleLang() {
     if (LANG === 'ko') setLang('en'); else setLang('ko');
+  }
+  function openJournal() {
+    if (window.__journal && typeof window.__journal.open === 'function') {
+      window.__journal.open({ gesture: true, entry: 'exhibition' });
+    }
   }
   function setLang(l) {
     l = (l === 'en') ? 'en' : 'ko';
@@ -466,8 +484,10 @@
     foot.innerHTML =
       '<p class="notice">' + esc(L(DATA.notice)) + '</p>' +
       '<div class="sig"><b>' + esc(L(DATA.title)) + '</b><span>' + esc(LANG === 'ko' ? '대한민국 시간여행 1795 · 특별전시' : 'Time Travel Korea 1795 · Special Exhibition') + '</span></div>' +
-      '<button class="back" type="button">← ' + esc(LANG === 'ko' ? '시간여행으로 돌아가기' : 'Return to the walk') + '</button>';
+      '<button class="back" type="button">← ' + esc(LANG === 'ko' ? '시간여행으로 돌아가기' : 'Return to the walk') + '</button>' +
+      '<button class="jn-link" type="button"><span>✍️</span>' + esc(LANG === 'ko' ? '사색의 방에서 오늘의 일기 쓰기' : 'Write today’s page in the journal') + '</button>';
     foot.querySelector('.back').addEventListener('click', function () { close(); });
+    foot.querySelector('.jn-link').addEventListener('click', function () { openJournal(); });
     wrap.appendChild(foot);
 
     scroll.appendChild(wrap);
@@ -735,6 +755,8 @@
   var GAME_KEYS = /^(ArrowUp|ArrowDown|ArrowLeft|ArrowRight|w|a|s|d|e|W|A|S|D|E| )$/;
   document.addEventListener('keydown', function (e) {
     if (!root.classList.contains('open')) return;
+    var jn = document.getElementById('journal');
+    if (jn && jn.classList.contains('open')) return;
     /* the walking game also listens for these on window; keep it still while the gallery is open */
     if (GAME_KEYS.test(e.key)) e.stopPropagation();
     if (e.key === 'Escape') {
