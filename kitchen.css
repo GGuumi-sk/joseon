@@ -210,15 +210,15 @@
 }
 #kitchen[data-era="now"] .tk-pan{
   background:
-    radial-gradient(circle at 36% 28%, #fffdf8 0%, #efe7d6 38%, #cdc2ac 72%, #9e927c 100%);
-  box-shadow:0 20px 34px -20px rgba(60,40,10,.5), inset 0 2px 3px rgba(255,255,255,.95),
-             inset 0 -9px 18px rgba(110,86,50,.35), inset 0 0 0 1px rgba(110,86,50,.18);
+    radial-gradient(circle at 36% 26%, #7d766c 0%, #56504a 34%, #35312d 68%, #1d1a18 100%);
+  box-shadow:0 20px 34px -20px rgba(40,25,10,.6), inset 0 2px 3px rgba(255,255,255,.22),
+             inset 0 -10px 20px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08);
 }
 #kitchen .tk-pan:after{
   content:""; position:absolute; inset:4.6%; border-radius:50%;
   box-shadow:inset 0 3px 8px rgba(0,0,0,.55), inset 0 -2px 3px rgba(255,235,200,.12);
 }
-#kitchen[data-era="now"] .tk-pan:after{box-shadow:inset 0 3px 8px rgba(110,86,50,.42), inset 0 -2px 3px rgba(255,255,255,.6)}
+#kitchen[data-era="now"] .tk-pan:after{box-shadow:inset 0 3px 8px rgba(0,0,0,.6), inset 0 -2px 3px rgba(255,255,255,.22)}
 #kitchen .tk-handle{position:absolute; top:50%; width:18%; height:12px; margin-top:-6px; border-radius:7px; z-index:3;
   background:linear-gradient(180deg,#6b5138,#251a11); box-shadow:0 4px 8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,230,190,.3)}
 #kitchen .tk-handle.l{left:-13%}
