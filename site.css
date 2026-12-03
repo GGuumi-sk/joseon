@@ -38,6 +38,7 @@ a:hover{text-decoration:underline}
 .citylink:hover{background:rgba(230,189,104,.16)}
 @media(max-width:620px){ .brand small{display:none} .brand{font-size:14.5px;gap:7px} .brand .mark{width:24px;height:24px;font-size:12px}
   .citylink{padding:5px 7px;font-size:10px} .site-head .wrap{gap:8px;padding:10px 12px} .head-right{gap:5px} }
+@media(max-width:700px){ .head-right .citylink{display:none} }
 @media(max-width:390px){ .brand{font-size:13.5px} .citylink{font-size:9.5px;padding:5px 6px} .langbtn{padding:6px 9px;font-size:11px} }
 .langbtn{border:1px solid rgba(240,206,140,.42);background:rgba(24,16,10,.8);color:#ffe9bd;
   font-size:12px;font-weight:700;letter-spacing:.05em;padding:7px 12px;border-radius:99px;cursor:pointer;

@@ -108,6 +108,7 @@
   var TAGS = [
     { id: 'hanyang', ko: '한양 · 서울', en: 'Hanyang · Seoul' },
     { id: 'gwangju', ko: '광주목 · 광주', en: 'Gwangju-mok · Gwangju' },
+    { id: 'suwon', ko: '화성유수부 · 수원', en: 'Hwaseong Yusubu · Suwon' },
     { id: 'exhibit', ko: '특별전시관', en: 'Special exhibition' },
     { id: 'today', ko: '오늘의 사색', en: 'Today’s reflection' }
   ];
