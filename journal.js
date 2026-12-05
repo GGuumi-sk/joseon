@@ -1359,7 +1359,7 @@
   var HKEY = 'joseon.journal.musicHint';
   var SND = {
     ctx: null, master: null, bus: null, analyser: null,
-    on: false, built: false, timer: null, notes: 0, want: false, armed: false, trace: [], lastMotif: -1
+    on: false, built: false, timer: null, notes: 0, want: false, armed: false, trace: [], lastMotif: -1, hintTimer: null
   };
 
   function soundPref() { try { return localStorage.getItem(SKEY) === 'on'; } catch (e) { return false; } }
@@ -1687,6 +1687,11 @@
     }
     setSoundPref(true);
     SND.want = true;
+    clearTimeout(SND.hintTimer);
+    if (dom.toast && dom.toast.classList.contains('on')) {
+      dom.toast.classList.remove('on');
+      clearTimeout(toastTimer);
+    }
     if (!startSound()) { SND.want = false; return; }
     ga('journal_music', { state: 'on', lang: LANG });
   }
@@ -1734,7 +1739,8 @@
     var shown = '';
     try { shown = localStorage.getItem(HKEY) || ''; } catch (e) {}
     if (shown === '1') return;
-    setTimeout(function () {
+    clearTimeout(SND.hintTimer);
+    SND.hintTimer = setTimeout(function () {
       if (!root.classList.contains('open') || SND.on) return;
       try { localStorage.setItem(HKEY, '1'); } catch (e) {}
       toast(T('sndHint'), 4600);
