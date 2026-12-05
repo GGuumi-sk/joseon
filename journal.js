@@ -42,6 +42,9 @@
     ko: {
       brand: '사색의 방', sub: '여백의 일기', lang: 'EN', langTitle: 'View in English',
       mine: '내 사색첩', mineShort: '사색첩', close: '돌아가기', closeTitle: '사색의 방 닫기',
+      snd: '국악 배경음', sndShort: '국악', sndOn: '국악 배경음 켜짐',
+      sndAriaOff: '국악 배경음 켜기', sndAriaOn: '국악 배경음 끄기',
+      sndHint: '🎶 국악 배경음을 켜 보세요 · 가야금 다섯 음, 대금의 여운',
       kicker: '전통 배경 위에 남기는 하루', h1: '사색의 방',
       lead: '오늘 본 것과 남은 마음을 한지 위에 적어 보세요. 1080×1350 기념품 카드로 저장해 인스타그램에 올릴 수 있습니다.',
       themeLabel: '배경', themeHint: '네 가지 전통 배경',
@@ -71,6 +74,9 @@
     en: {
       brand: 'Journal', sub: 'A page of quiet', lang: 'KO', langTitle: '한국어로 보기',
       mine: 'My journal', mineShort: 'Journal', close: 'Back', closeTitle: 'Close the journal',
+      snd: 'Gayageum music', sndShort: 'Music', sndOn: 'Music playing',
+      sndAriaOff: 'Play the gayageum music', sndAriaOn: 'Stop the gayageum music',
+      sndHint: '🎶 Turn on the gayageum music · five notes, a daegeum hush',
       kicker: 'A day kept on traditional paper', h1: 'The Room of Quiet',
       lead: 'Write what you saw and what stayed with you. Save it as a 1080×1350 keepsake card for Instagram.',
       themeLabel: 'Paper', themeHint: 'Four traditional grounds',
@@ -842,6 +848,7 @@
       '<span class="rule"></span><span class="sb" data-jn="sub">여백의 일기</span></div>' +
       '<div class="jn-tools">' +
         '<button class="jn-btn jn-lang" type="button" data-testid="jnLang"><span data-jn="lang">EN</span></button>' +
+        '<button class="jn-btn jn-snd" type="button" data-testid="jnSound" aria-pressed="false" aria-label="국악 배경음 켜기"><span class="ic" aria-hidden="true">🔇</span><span class="tx" data-jn="sndShort">국악</span><span class="st">OFF</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>' +
         '<button class="jn-btn jn-mine" type="button" data-testid="jnMine"><span data-jn="mine">내 사색첩</span> <b class="jn-count">0</b></button>' +
         '<button class="jn-btn jn-close" type="button" data-testid="jnClose" aria-label="닫기"><span class="ic">✕</span><span class="tx" data-jn="close">돌아가기</span></button>' +
       '</div>' +
@@ -923,6 +930,7 @@
     dom.list = $('#jnList');
     dom.sheetCount = $('#jnSheetCount');
     dom.mineCount = $('.jn-count');
+    dom.snd = $('.jn-snd');
 
     bind();
     renderThemes();
@@ -947,6 +955,7 @@
     renderThemeLabels();
     renderTagButtons();
     updateCounter();
+    syncSoundBtn();
     dom.sheetCount.textContent = T('sheetCount', { n: loadEntries().length });
     if (!dom.sheet.hidden) renderList();
     root.setAttribute('aria-label', LANG === 'en' ? 'Journal — a page of quiet' : '사색의 방 · 여백의 일기');
@@ -1314,6 +1323,7 @@
     });
     $('.jn-close').addEventListener('click', function () { close(); });
     $$('.jn-lang').forEach(function (b) { b.addEventListener('click', function () { toggleLang(); }); });
+    if (dom.snd) dom.snd.addEventListener('click', function (e) { e.stopPropagation(); toggleSound(); });
     $('.jn-mine').addEventListener('click', function () { openSheet(); });
     $('#jnSheetClose').addEventListener('click', function () { closeSheet(); });
     dom.sheet.addEventListener('click', function (e) { if (e.target === dom.sheet) closeSheet(); });
@@ -1342,6 +1352,405 @@
   }
 
   /* ============================================================
+     국악 배경음 — 황·태·중·임·남 다섯 음을 실시간 합성한다
+     가야금 뜯는 선율 + 대금의 숨결 + 풍경의 여운. 외부 음원 0.
+     ============================================================ */
+  var SKEY = 'joseon.journal.music';
+  var HKEY = 'joseon.journal.musicHint';
+  var SND = {
+    ctx: null, master: null, bus: null, analyser: null,
+    on: false, built: false, timer: null, notes: 0, want: false, armed: false, trace: [], lastMotif: -1
+  };
+
+  function soundPref() { try { return localStorage.getItem(SKEY) === 'on'; } catch (e) { return false; } }
+  function setSoundPref(v) { try { localStorage.setItem(SKEY, v ? 'on' : 'off'); } catch (e) {} }
+
+  /* 황종(C)을 으뜸음으로 한 다섯 음. 순정률이라 겹치는 음이 맑게 울린다. */
+  var HWANG = 261.63;
+  var YUL = [1, 9 / 8, 4 / 3, 3 / 2, 5 / 3];   /* 황 · 태 · 중 · 임 · 남 */
+  function degFreq(d) {
+    var o = Math.floor(d / 5), i = d - o * 5;
+    return HWANG * YUL[i] * Math.pow(2, o);
+  }
+
+  var NOISE_BUF = null;
+  function noiseBuf(ctx) {
+    if (NOISE_BUF) return NOISE_BUF;
+    var n = Math.floor(ctx.sampleRate * 0.4);
+    var b = ctx.createBuffer(1, n, ctx.sampleRate);
+    var d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    NOISE_BUF = b;
+    return b;
+  }
+
+  /* 방의 잔향 — 감쇠하는 노이즈로 만든 짧은 리버브 */
+  function impulse(ctx, sec, decay) {
+    var rate = ctx.sampleRate, len = Math.floor(rate * sec);
+    var buf = ctx.createBuffer(2, len, rate);
+    for (var ch = 0; ch < 2; ch++) {
+      var d = buf.getChannelData(ch);
+      for (var i = 0; i < len; i++) {
+        var fade = i < rate * 0.012 ? i / (rate * 0.012) : 1;
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay) * fade;
+      }
+    }
+    return buf;
+  }
+
+  function buildSound() {
+    if (SND.built) return SND.ctx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      var ctx = new AC();
+
+      var master = ctx.createGain();
+      master.gain.value = 0.0001;
+      var analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048;
+      master.connect(analyser);
+      analyser.connect(ctx.destination);
+
+      var low = ctx.createBiquadFilter();
+      low.type = 'lowpass'; low.frequency.value = 2300; low.Q.value = 0.5;
+      var shelf = ctx.createBiquadFilter();
+      shelf.type = 'highshelf'; shelf.frequency.value = 4800; shelf.gain.value = -5;
+      low.connect(shelf);
+
+      var dry = ctx.createGain(); dry.gain.value = 0.72;
+      shelf.connect(dry); dry.connect(master);
+
+      var conv = ctx.createConvolver();
+      conv.buffer = impulse(ctx, 4.4, 2.6);
+      var wet = ctx.createGain(); wet.gain.value = 0.34;
+      shelf.connect(conv); conv.connect(wet); wet.connect(master);
+
+      var bus = ctx.createGain(); bus.gain.value = 1;
+      bus.connect(low);
+
+      /* 방의 공기처럼 낮게 깔리는 황종·임종 — 아주 느리게 숨쉰다 */
+      var drone = ctx.createGain(); drone.gain.value = 0.016;
+      drone.connect(low);
+      [[65.41, 0.55], [98.0, 0.30], [130.81, 0.13]].forEach(function (p) {
+        var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = p[0];
+        var g = ctx.createGain(); g.gain.value = p[1];
+        o.connect(g); g.connect(drone); o.start();
+        var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = p[0] * 1.0035;
+        var g2 = ctx.createGain(); g2.gain.value = p[1] * 0.55;
+        o2.connect(g2); g2.connect(drone); o2.start();
+      });
+      var lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.026;
+      var lfoGain = ctx.createGain(); lfoGain.gain.value = 0.005;
+      lfo.connect(lfoGain); lfoGain.connect(drone.gain); lfo.start();
+
+      SND.ctx = ctx; SND.master = master; SND.bus = bus; SND.analyser = analyser;
+      SND.built = true;
+      return ctx;
+    } catch (e) { return null; }
+  }
+
+  function pannedOut(panValue) {
+    var ctx = SND.ctx;
+    var out = ctx.createGain(); out.gain.value = 1;
+    if (ctx.createStereoPanner) {
+      var p = ctx.createStereoPanner();
+      p.pan.value = panValue;
+      out.connect(p); p.connect(SND.bus);
+    } else {
+      out.connect(SND.bus);
+    }
+    return out;
+  }
+
+  /* 가야금 — 손톱으로 뜯는 순간의 마찰음 + 명주실이 길게 우는 몸통 */
+  function playPluck(deg, at, level, long) {
+    var ctx = SND.ctx;
+    if (!ctx || !SND.bus) return;
+    var f = degFreq(deg);
+    var t = (at != null) ? at : ctx.currentTime + 0.02;
+    var dur = long ? 4.8 : 2.9;
+    var amp = level * (deg >= 5 ? 0.88 : 1);
+    var out = pannedOut((Math.random() * 2 - 1) * 0.30);
+
+    var env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.exponentialRampToValueAtTime(amp, t + 0.014);
+    env.gain.exponentialRampToValueAtTime(amp * 0.30, t + 0.34);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    env.connect(out);
+
+    var o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = f;
+    var o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = f * 1.0007;
+    var g2 = ctx.createGain(); g2.gain.value = 0.66;
+    o2.connect(g2); g2.connect(env);
+    o1.connect(env);
+
+    /* 전성 — 줄을 눌러 살짝 올렸다가 제자리로, 끝음은 퇴성으로 내려앉는다 */
+    [o1, o2].forEach(function (o) {
+      o.detune.setValueAtTime(20, t);
+      o.detune.linearRampToValueAtTime(0, t + 0.17);
+      if (long) {
+        o.detune.setValueAtTime(0, t + 0.55);
+        o.detune.linearRampToValueAtTime(-32, t + 1.6);
+      }
+    });
+
+    [[2.004, 0.14, 0.55], [3.01, 0.055, 0.34], [4.03, 0.022, 0.22]].forEach(function (p) {
+      var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f * p[0];
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(amp * p[1], t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + p[2] * 1.4);
+      o.connect(g); g.connect(out);
+      o.start(t); o.stop(t + p[2] * 1.5);
+    });
+
+    var nb = ctx.createBufferSource(); nb.buffer = noiseBuf(ctx);
+    var bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass'; bp.frequency.value = Math.min(5600, f * 3.2); bp.Q.value = 0.9;
+    var ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.0001, t);
+    ng.gain.exponentialRampToValueAtTime(amp * 0.09, t + 0.004);
+    ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
+    nb.connect(bp); bp.connect(ng); ng.connect(out);
+    nb.start(t); nb.stop(t + 0.3);
+
+    o1.start(t); o1.stop(t + dur + 0.2);
+    o2.start(t); o2.stop(t + dur + 0.2);
+    SND.notes++;
+    SND.trace.push({ deg: deg, at: Math.round((t - ctx.currentTime) * 100) / 100, hz: Math.round(f) });
+    if (SND.trace.length > 80) SND.trace.shift();
+  }
+
+  /* 대금 — 숨이 섞인 낮은 울림, 느린 요성(떨림)으로 길게 남는다 */
+  function playDaegeum(deg, at, level, dur) {
+    var ctx = SND.ctx;
+    if (!ctx || !SND.bus) return;
+    var f = degFreq(deg);
+    var t = (at != null) ? at : ctx.currentTime + 0.3;
+    var len = dur || 5.2;
+    var out = pannedOut(-0.12);
+    var env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.linearRampToValueAtTime(level, t + 0.9);
+    env.gain.setValueAtTime(level, t + Math.max(1.0, len - 1.7));
+    env.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    env.connect(out);
+
+    var o1 = ctx.createOscillator(); o1.type = 'triangle'; o1.frequency.value = f;
+    var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2.002;
+    var g2 = ctx.createGain(); g2.gain.value = 0.10;
+    o2.connect(g2); g2.connect(env);
+    o1.connect(env);
+
+    var vib = ctx.createOscillator(); vib.type = 'sine'; vib.frequency.value = 5.0 + Math.random() * 0.6;
+    var vg = ctx.createGain(); vg.gain.value = 9;
+    vib.connect(vg); vg.connect(o1.detune); vg.connect(o2.detune);
+
+    var nb = ctx.createBufferSource(); nb.buffer = noiseBuf(ctx); nb.loop = true;
+    var bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass'; bp.frequency.value = Math.min(3600, f * 1.8); bp.Q.value = 0.55;
+    var ng = ctx.createGain(); ng.gain.value = 0.42;
+    nb.connect(bp); bp.connect(ng); ng.connect(env);
+
+    o1.start(t); o1.stop(t + len + 0.2);
+    o2.start(t); o2.stop(t + len + 0.2);
+    vib.start(t); vib.stop(t + len + 0.2);
+    nb.start(t); nb.stop(t + len + 0.2);
+    SND.notes++;
+  }
+
+  /* 풍경 — 처마 끝에서 아주 가끔, 멀리 */
+  function playChime(at, level) {
+    var ctx = SND.ctx;
+    if (!ctx || !SND.bus) return;
+    var t = (at != null) ? at : ctx.currentTime + 0.1;
+    var base = 1046.5 * (Math.random() < 0.5 ? 1 : 9 / 8);
+    var out = pannedOut((Math.random() < 0.5 ? -1 : 1) * 0.45);
+    var env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.exponentialRampToValueAtTime(level, t + 0.012);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + 7.2);
+    env.connect(out);
+    [[1, 1, 7.4], [2.76, 0.38, 4.2], [5.4, 0.15, 2.4], [8.94, 0.06, 1.3]].forEach(function (p) {
+      var o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = base * p[0];
+      var g = ctx.createGain(); g.gain.value = p[1];
+      o.connect(g); g.connect(env);
+      o.start(t); o.stop(t + p[2]);
+    });
+  }
+
+  /* 한 마디 = 세에서 다섯 음, 그 사이는 쉼. 마디 끝에 5~8초의 여백. */
+  var MOTIFS = [
+    [1, 2, 3, 2, 1],
+    [0, 1, 2, 1, 0],
+    [2, 3, 4, 3, 2],
+    [0, 2, 3, 2, 0],
+    [3, 4, 3, 1, 0],
+    [1, 3, 2, 0],
+    [0, 1, 0]
+  ];
+
+  function nextPhrase() {
+    if (!SND.on || !SND.ctx) return;
+    var ctx = SND.ctx;
+    var t0 = ctx.currentTime + 0.2;
+    var mi = Math.floor(Math.random() * MOTIFS.length);
+    if (mi === SND.lastMotif) mi = (mi + 1 + Math.floor(Math.random() * (MOTIFS.length - 1))) % MOTIFS.length;
+    SND.lastMotif = mi;
+    var m = MOTIFS[mi];
+    var shift = Math.random() < 0.16 ? 5 : 0;   /* 드물게 한 옥타브 위 청을 섞는다 */
+    var at = 0, lastAt = 0, lastDeg = 0;
+
+    for (var i = 0; i < m.length; i++) {
+      var last = (i === m.length - 1);
+      var deg = m[i] + shift;
+      if (!last && at > 0.4 && Math.random() < 0.2) {
+        playPluck(Math.min(9, deg + 1), t0 + at - 0.17, 0.09, false);
+      }
+      playPluck(deg, t0 + at, last ? 0.24 : 0.15 + Math.random() * 0.06, last);
+      lastAt = at; lastDeg = deg;
+      at += last ? 0 : (1.05 + Math.random() * 0.8);
+    }
+
+    if (Math.random() < 0.42) {
+      playDaegeum(Math.max(0, lastDeg - (Math.random() < 0.5 ? 1 : 0)),
+        t0 + lastAt + 0.5, 0.072, 5.2 + Math.random() * 1.4);
+    }
+    if (Math.random() < 0.28) {
+      playChime(t0 + lastAt + 1.5 + Math.random() * 1.2, 0.032);
+    }
+
+    var rest = 5000 + Math.random() * 2800;
+    clearTimeout(SND.timer);
+    SND.timer = setTimeout(nextPhrase, lastAt * 1000 + rest);
+  }
+
+  function fadeIn(seconds) {
+    if (!SND.ctx || !SND.master) return;
+    var t = SND.ctx.currentTime, g = SND.master.gain;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(Math.max(0.0001, g.value), t);
+    g.exponentialRampToValueAtTime(0.5, t + (seconds || 3.6));
+  }
+  function fadeOut(seconds) {
+    if (!SND.ctx || !SND.master) return;
+    var t = SND.ctx.currentTime, g = SND.master.gain;
+    g.cancelScheduledValues(t);
+    g.setValueAtTime(Math.max(0.0001, g.value), t);
+    g.exponentialRampToValueAtTime(0.0001, t + (seconds || 1.9));
+  }
+
+  function begin() {
+    if (SND.on) return;
+    SND.on = true;
+    SND.notes = 0;
+    fadeIn(3.6);
+    clearTimeout(SND.timer);
+    SND.timer = setTimeout(nextPhrase, 1100);
+    syncSoundBtn();
+  }
+
+  function stopSound() {
+    SND.want = false;
+    if (!SND.on) { syncSoundBtn(); return; }
+    SND.on = false;
+    clearTimeout(SND.timer);
+    fadeOut(1.9);
+    syncSoundBtn();
+    var ctx = SND.ctx;
+    setTimeout(function () {
+      if (!SND.on && ctx && ctx.state === 'running' && ctx.suspend) {
+        try { ctx.suspend(); } catch (e) {}
+      }
+    }, 2200);
+  }
+
+  /* 처음 켜는 순간이 사용자의 손짓이어야 iOS Safari가 소리를 열어 준다 */
+  function startSound() {
+    var ctx = buildSound();
+    if (!ctx) return false;
+    var go = function () { if (ctx.state === 'running') begin(); };
+    if (ctx.state === 'suspended' && ctx.resume) {
+      ctx.resume().then(go, function () { syncSoundBtn(); });
+    } else { go(); }
+    return true;
+  }
+
+  function toggleSound() {
+    if (SND.on || SND.want) {
+      setSoundPref(false);
+      stopSound();
+      ga('journal_music', { state: 'off', lang: LANG });
+      return;
+    }
+    setSoundPref(true);
+    SND.want = true;
+    if (!startSound()) { SND.want = false; return; }
+    ga('journal_music', { state: 'on', lang: LANG });
+  }
+
+  function syncSoundBtn() {
+    var b = dom.snd;
+    if (!b) return;
+    var on = SND.on;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? T('sndAriaOn') : T('sndAriaOff'));
+    b.title = on ? T('sndOn') : T('sndAriaOff');
+    b.querySelector('.ic').textContent = on ? '🎶' : '🔇';
+    b.querySelector('.st').textContent = on ? 'ON' : 'OFF';
+  }
+
+  /* 다시 들어온 사람이 지난번에 켜 두었다면, 첫 손짓에 이어서 울린다 */
+  function armSound() {
+    if (!soundPref()) return;
+    SND.want = true;
+    var kick = function () {
+      if (!SND.want || SND.on) return;
+      startSound();
+    };
+    if (!SND.armed) {
+      SND.armed = true;
+      root.addEventListener('pointerdown', kick);
+      root.addEventListener('keydown', kick);
+      document.addEventListener('visibilitychange', function () {
+        if (!SND.ctx) return;
+        if (document.hidden) {
+          if (SND.on) { clearTimeout(SND.timer); try { SND.ctx.suspend(); } catch (e) {} }
+        } else if (SND.on && SND.ctx.state === 'suspended') {
+          SND.ctx.resume().then(function () {
+            clearTimeout(SND.timer);
+            SND.timer = setTimeout(nextPhrase, 1300);
+          }, function () {});
+        }
+      });
+    }
+    kick();
+  }
+
+  function maybeSoundHint() {
+    var shown = '';
+    try { shown = localStorage.getItem(HKEY) || ''; } catch (e) {}
+    if (shown === '1') return;
+    setTimeout(function () {
+      if (!root.classList.contains('open') || SND.on) return;
+      try { localStorage.setItem(HKEY, '1'); } catch (e) {}
+      toast(T('sndHint'), 4600);
+    }, 1700);
+  }
+
+  function peakLevel() {
+    if (!SND.analyser) return 0;
+    var b = new Float32Array(SND.analyser.fftSize);
+    SND.analyser.getFloatTimeDomainData(b);
+    var p = 0;
+    for (var i = 0; i < b.length; i++) { var v = Math.abs(b[i]); if (v > p) p = v; }
+    return p;
+  }
+
+  /* ============================================================
      OPEN / CLOSE
      ============================================================ */
   function open(opts) {
@@ -1361,6 +1770,8 @@
       u.searchParams.set('view', 'journal');
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch (e) {}
+    armSound();
+    maybeSoundHint();
     ga('journal_open', { entry: opts.entry || (opts.gesture ? 'button' : 'url'), lang: LANG });
   }
 
@@ -1368,6 +1779,7 @@
     if (!root.classList.contains('open')) return;
     autoKeepIfAny();
     closeSheet();
+    stopSound();
     root.classList.remove('open');
     root.setAttribute('aria-hidden', 'true');
     try {
@@ -1445,7 +1857,16 @@
       updateCounter(); paintScreen(); scheduleRender(true);
     },
     entries: loadEntries,
-    lang: function () { return LANG; }
+    lang: function () { return LANG; },
+    sound: function () {
+      return {
+        on: SND.on, want: SND.want, notes: SND.notes,
+        state: SND.ctx ? SND.ctx.state : 'none',
+        gain: SND.master ? SND.master.gain.value : 0,
+        peak: peakLevel(), time: SND.ctx ? SND.ctx.currentTime : 0, trace: SND.trace.slice()
+      };
+    },
+    toggleSound: toggleSound
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

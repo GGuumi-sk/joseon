@@ -91,6 +91,20 @@
 #journal .jn-mine b{color:var(--accent); font-weight:700; margin-left:1px}
 #journal[data-theme="dalbam"] .jn-mine b{color:var(--gold)}
 
+/* ---------- 국악 배경음 토글 ---------- */
+#journal .jn-snd .st{font-size:9px; letter-spacing:.09em; font-weight:700; opacity:.5; transform:translateY(.5px)}
+#journal .jn-snd.on .st{opacity:1; color:var(--accent)}
+#journal[data-theme="dalbam"] .jn-snd.on .st{color:var(--gold)}
+#journal .jn-snd.on{background:rgba(255,255,255,.52); border-color:var(--line-2)}
+#journal[data-theme="dalbam"] .jn-snd.on{background:rgba(240,236,222,.13)}
+#journal .jn-snd .eq{display:none; align-items:flex-end; gap:1.5px; height:10px; margin-left:1px}
+#journal .jn-snd.on .eq{display:inline-flex}
+#journal .jn-snd .eq i{display:block; width:2px; border-radius:1px; background:currentColor; opacity:.55; transform-origin:bottom; animation:jnEq 1.8s ease-in-out infinite}
+#journal .jn-snd .eq i:nth-child(1){height:4px}
+#journal .jn-snd .eq i:nth-child(2){height:9px; animation-delay:.24s}
+#journal .jn-snd .eq i:nth-child(3){height:6px; animation-delay:.48s}
+@keyframes jnEq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+
 /* ---------- scroll body ---------- */
 #journal .jn-scroll{
   position:absolute; inset:0; overflow-y:auto; overflow-x:hidden;
@@ -337,6 +351,8 @@
   #journal .jn-close::before{content:"✕"; font-size:14px}
   #journal .jn-close{width:36px; padding:0}
   #journal .jn-mine .tx-short{display:inline}
+  #journal .jn-snd{padding:0 10px}
+  #journal .jn-snd .eq{display:none}
   #journal .jn-title{font-size:26px}
   #journal .jn-lead{font-size:12px}
   #journal .jn-actions .primary{flex:1 1 100%}
@@ -349,4 +365,5 @@
 }
 @media (prefers-reduced-motion:reduce){
   #journal .jn-sheet, #journal .jn-sheet-card, #journal .jn-toast{transition:none}
+  #journal .jn-snd .eq i{animation:none}
 }
