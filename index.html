@@ -433,14 +433,38 @@ body:not(.playing) .hud{opacity:0;pointer-events:none;transition:opacity .35s}
 .past-shortform .psf-label{position:absolute;left:9px;right:28px;bottom:8px;pointer-events:none;
   color:#ffeec4;font-size:11px;font-weight:700;line-height:1.25;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .past-shortform .psf-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:38px;height:38px;border-radius:50%;display:none;place-items:center;pointer-events:none;
-  color:#26180a;background:linear-gradient(160deg,#f8e2ab,#cf9b43);font-size:15px;
+  width:54px;height:54px;border-radius:50%;display:none;place-items:center;pointer-events:none;
+  color:#26180a;background:linear-gradient(160deg,#f8e2ab,#cf9b43);font-size:20px;padding-left:3px;
   box-shadow:0 10px 26px -10px rgba(0,0,0,.85)}
 .past-shortform.paused .psf-play{display:grid}
-.past-shortform .psf-close{position:absolute;right:6px;top:6px;width:24px;height:24px;padding:0;
+.past-shortform .psf-close{position:absolute;right:6px;top:6px;width:32px;height:32px;padding:0;z-index:3;
   border-radius:50%;border:1px solid rgba(255,232,180,.42);background:rgba(16,10,6,.58);
   color:#ffeec4;font-size:16px;line-height:1;backdrop-filter:blur(5px)}
 #sceneScreen:not(.on) .past-shortform,#sceneScreen.immersive .past-shortform{opacity:0;pointer-events:none;transform:translateY(-6px)}
+
+.past-shortform .psf-expand{position:absolute;left:6px;top:6px;z-index:3;padding:6px 9px;border-radius:99px;
+  border:1px solid rgba(255,232,180,.5);background:rgba(16,10,6,.66);color:#ffeec4;
+  font-size:11px;font-weight:700;line-height:1;backdrop-filter:blur(5px)}
+.past-shortform .psf-hint{position:absolute;right:8px;bottom:8px;z-index:2;pointer-events:none;
+  padding:4px 7px;border-radius:99px;background:rgba(16,10,6,.55);color:#ffe9bd;
+  font-size:10px;font-weight:700;line-height:1}
+.past-shortform .psf-label{right:8px;bottom:30px}
+.past-shortform .psf-status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  display:none;align-items:center;gap:7px;padding:8px 11px;border-radius:99px;pointer-events:none;
+  background:rgba(16,10,6,.72);border:1px solid rgba(255,232,180,.4);color:#ffeec4;
+  font-size:11px;font-weight:700;white-space:nowrap;backdrop-filter:blur(5px)}
+.past-shortform.loading .psf-status{display:flex}
+.past-shortform.loading .psf-play{display:none}
+.past-shortform .psf-status i{width:14px;height:14px;border-radius:50%;flex:none;
+  border:2px solid rgba(255,238,196,.35);border-top-color:#ffeec4;animation:psfSpin .8s linear infinite}
+@keyframes psfSpin{to{transform:rotate(360deg)}}
+#pastShortformBackdrop{position:fixed;inset:0;z-index:39;background:rgba(5,3,2,.82);backdrop-filter:blur(3px)}
+.past-shortform.expanded{position:fixed;left:50%;top:50%;right:auto;z-index:40;
+  width:min(92vw,calc((100dvh - 96px)*9/16),430px);
+  transform:translate(-50%,-50%);border-radius:22px}
+.past-shortform.expanded .psf-hint{display:none}
+.past-shortform.expanded .psf-label{font-size:14px;bottom:12px}
+#sceneScreen.immersive .past-shortform.expanded{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
 @media(max-width:374px){.past-shortform{width:96px;right:9px;top:calc(104px + env(safe-area-inset-top))}}
 @media(max-height:640px){.past-shortform{width:92px;top:calc(100px + env(safe-area-inset-top))}}
 
@@ -597,11 +621,15 @@ gtag('config', 'G-WQPE3KXQ1N');
       </div>
       <div class="spinner" id="spinner" data-t="spinner">풍경을 불러오는 중…</div>
     </div>
+    <div id="pastShortformBackdrop" class="hidden"></div>
     <div id="pastShortform" class="past-shortform hidden" data-testid="pastShortform" aria-label="1795년 움직이는 풍경">
       <video id="pastShortformVideo" autoplay muted defaultmuted loop playsinline preload="none" disablepictureinpicture></video>
       <div class="psf-shade"></div>
       <div id="pastShortformLabel" class="psf-label">1795</div>
+      <div class="psf-hint">눌러서 크게 보기</div>
+      <div class="psf-status" aria-live="polite"><i></i><span>영상 불러오는 중</span></div>
       <div class="psf-play" aria-hidden="true">▶</div>
+      <button id="pastShortformExpand" class="psf-expand" type="button" aria-label="영상 크게 보기">⛶ 크게</button>
       <button id="pastShortformClose" class="psf-close" type="button" aria-label="움직이는 풍경 닫기">×</button>
     </div>
     <div class="scene-card">
@@ -1602,6 +1630,8 @@ function hidePastVideo(){
   var box=$('#pastShortform'), v=$('#pastShortformVideo');
   if(!box || !v) return;
   box.classList.add('hidden');
+  box.classList.remove('expanded','loading');
+  var bd=$('#pastShortformBackdrop'); if(bd) bd.classList.add('hidden');
   try{ v.pause(); }catch(e){}
   if(pastVideoTag){
     v.removeAttribute('src');
@@ -1620,6 +1650,8 @@ function updatePastVideo(sc){
   box.style.backgroundImage='url("'+sceneUrl(sc.img)+'")';
   if(pastVideoTag!==sc.img){
     pastVideoTag=sc.img;
+    box.classList.add('loading');
+    box.classList.remove('paused');
     v.preload='auto';
     v.src=src;
   }
@@ -1637,9 +1669,10 @@ function tryPlayPastVideo(tag){
   if(!box || !v || !tag || pastVideoTag!==tag) return;
   v.muted=true; v.defaultMuted=true; v.playsInline=true;
   box.classList.remove('paused');
+  if(v.paused && v.readyState<3) box.classList.add('loading');
   var attempt=function(){
     if(pastVideoTag!==tag || box.classList.contains('hidden')) return;
-    var p; try{ p=v.play(); }catch(e){ box.classList.add('paused'); return; }
+    var p; try{ p=v.play(); }catch(e){ box.classList.remove('loading'); box.classList.add('paused'); return; }
     if(p && p.catch) p.catch(function(){
       if(pastVideoTag!==tag) return;
       if(v.readyState<3){
@@ -1647,7 +1680,7 @@ function tryPlayPastVideo(tag){
           v.removeEventListener('canplay',onCan);
           if(pastVideoTag===tag && !box.classList.contains('paused')) attempt();
         });
-      }else box.classList.add('paused');
+      }else{ box.classList.remove('loading'); box.classList.add('paused'); }
     });
   };
   if(v.readyState>=2) attempt();
@@ -1661,22 +1694,46 @@ function tryPlayPastVideo(tag){
 }
 (function initPastVideo(){
   var box=$('#pastShortform'), v=$('#pastShortformVideo'), close=$('#pastShortformClose');
+  var expand=$('#pastShortformExpand'), backdrop=$('#pastShortformBackdrop');
   if(!box || !v) return;
+  function setExpanded(on){
+    box.classList.toggle('expanded',!!on);
+    if(backdrop) backdrop.classList.toggle('hidden',!on);
+    if(expand){
+      expand.textContent=on?'⛶ 작게':'⛶ 크게';
+      expand.setAttribute('aria-label',on?'영상 작게 보기':'영상 크게 보기');
+    }
+  }
   box.addEventListener('click',function(ev){
     ev.stopPropagation();
     if(v.paused){
       tryPlayPastVideo(pastVideoTag);
+    }else if(!box.classList.contains('expanded')){
+      setExpanded(true);
     }else{
       v.pause();
       box.classList.add('paused');
     }
   });
+  if(expand) expand.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    setExpanded(!box.classList.contains('expanded'));
+    if(v.paused) tryPlayPastVideo(pastVideoTag);
+  });
+  if(backdrop) backdrop.addEventListener('click',function(){ setExpanded(false); });
+  document.addEventListener('keydown',function(ev){
+    if(ev.key==='Escape' && box.classList.contains('expanded')) setExpanded(false);
+  });
   if(close) close.addEventListener('click',function(ev){
     ev.stopPropagation();
+    if(box.classList.contains('expanded')){ setExpanded(false); return; }
     pastVideoHiddenTag=pastVideoTag;
     hidePastVideo();
   });
-  v.addEventListener('playing',function(){ box.classList.remove('paused'); });
+  v.addEventListener('playing',function(){ box.classList.remove('paused','loading'); });
+  v.addEventListener('canplay',function(){ if(!v.paused) box.classList.remove('loading'); });
+  v.addEventListener('waiting',function(){ if(!box.classList.contains('hidden')) box.classList.add('loading'); });
+  v.addEventListener('error',function(){ box.classList.remove('loading'); box.classList.add('paused'); });
   document.addEventListener('visibilitychange',function(){
     if(document.hidden){ try{ v.pause(); }catch(e){} }
     else if(sceneOpen && eraMode==='past' && pastVideoTag && !box.classList.contains('paused')){
