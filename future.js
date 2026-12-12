@@ -269,7 +269,7 @@
         p = levelIndex(V.pop), h = levelIndex(V.heritage);
     if (c === 2 && h === 2) return 'F';              // 폭염 + 보존 → 기후 방벽
     if (c === 2 && h === 0 && a === 2) return 'H';   // 폭염 + 보존 없음 + AI → 스모그 빌딩숲
-    if (c === 2 && h === 1 && p === 0 && a <= 1) return 'I';
+    if (c === 2 && p === 0 && a <= 1) return 'I';   // 빈 도시 + 폭염 → 수풀에 잠긴 유적
     if (c === 2) return 'B';                          // 폭염
     if (p === 0 && h === 2) return 'D';
     if (p === 0) return a === 2 ? 'E' : 'I';          // 빈 도시
