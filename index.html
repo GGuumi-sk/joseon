@@ -427,7 +427,8 @@ body:not(.playing) .hud{opacity:0;pointer-events:none;transition:opacity .35s}
   border:1px solid rgba(240,206,140,.48);background-color:#120c08;background-size:cover;background-position:center;
   box-shadow:0 18px 42px -18px rgba(0,0,0,.9),0 0 0 4px rgba(255,214,120,.07);
   transition:opacity .3s ease,transform .3s ease}
-.past-shortform video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.past-shortform video,.past-shortform .psf-fallback{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.past-shortform .psf-fallback{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .past-shortform .psf-shade{position:absolute;inset:auto 0 0;height:44%;pointer-events:none;
   background:linear-gradient(0deg,rgba(9,6,4,.78),transparent)}
 .past-shortform .psf-label{position:absolute;left:9px;right:28px;bottom:8px;pointer-events:none;
@@ -624,6 +625,7 @@ gtag('config', 'G-WQPE3KXQ1N');
     <div id="pastShortformBackdrop" class="hidden"></div>
     <div id="pastShortform" class="past-shortform hidden" data-testid="pastShortform" aria-label="1795년 움직이는 풍경">
       <video id="pastShortformVideo" autoplay muted defaultmuted loop playsinline preload="none" disablepictureinpicture></video>
+      <img id="pastShortformFallback" class="psf-fallback hidden" alt="">
       <div class="psf-shade"></div>
       <div id="pastShortformLabel" class="psf-label">1795</div>
       <div class="psf-hint">눌러서 크게 보기</div>
@@ -1636,6 +1638,7 @@ function hidePastVideo(){
   if(!box || !v) return;
   box.classList.add('hidden');
   box.classList.remove('expanded','loading');
+  var fb=$('#pastShortformFallback'); if(fb){ fb.classList.add('hidden'); fb.removeAttribute('src'); }
   var bd=$('#pastShortformBackdrop'); if(bd) bd.classList.add('hidden');
   try{ v.pause(); }catch(e){}
   if(pastVideoTag){
@@ -1673,6 +1676,18 @@ function updatePastVideo(sc){
     v.preload='auto';
     v.src=src;
   }
+  (function(tag){
+    setTimeout(function(){
+      if(pastVideoTag!==tag || eraMode!=='past' || pastVideoUserPaused) return;
+      var vv=$('#pastShortformVideo'), bb=$('#pastShortform'), fb=$('#pastShortformFallback');
+      if(!vv || !bb || !fb || bb.classList.contains('hidden')) return;
+      if(vv.paused){
+        fb.src='assets/videos/'+tag+'.webp?v=20261213h';
+        fb.classList.remove('hidden');
+        bb.classList.remove('loading','paused');
+      }
+    },2200);
+  })(sc.img);
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if(saveData || reduceMotion){
@@ -1729,7 +1744,10 @@ function tryPlayPastVideo(tag){
   }
   box.addEventListener('click',function(ev){
     ev.stopPropagation();
-    if(v.paused){
+    var fb=$('#pastShortformFallback');
+    if(fb && !fb.classList.contains('hidden')){
+      setExpanded(!box.classList.contains('expanded'));
+    }else if(v.paused){
       pastVideoUserPaused=false;
       tryPlayPastVideo(pastVideoTag);
     }else if(!box.classList.contains('expanded')){
@@ -1757,7 +1775,10 @@ function tryPlayPastVideo(tag){
     pastVideoHiddenTag=pastVideoTag;
     hidePastVideo();
   });
-  v.addEventListener('playing',function(){ box.classList.remove('paused','loading'); });
+  v.addEventListener('playing',function(){
+    box.classList.remove('paused','loading');
+    var fb=$('#pastShortformFallback'); if(fb){ fb.classList.add('hidden'); fb.removeAttribute('src'); }
+  });
   v.addEventListener('canplay',function(){
     if(!v.paused) box.classList.remove('loading');
     else if(!pastVideoUserPaused && !box.classList.contains('hidden') && eraMode==='past') tryPlayPastVideo(pastVideoTag);
