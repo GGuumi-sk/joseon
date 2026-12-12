@@ -1678,11 +1678,11 @@ function updatePastVideo(sc){
   }
   (function(tag){
     setTimeout(function(){
-      if(pastVideoTag!==tag || eraMode!=='past' || pastVideoUserPaused) return;
+      if(pastVideoTag!==tag || eraMode!=='past') return;
       var vv=$('#pastShortformVideo'), bb=$('#pastShortform'), fb=$('#pastShortformFallback');
       if(!vv || !bb || !fb || bb.classList.contains('hidden')) return;
       if(vv.paused){
-        fb.src='assets/videos/'+tag+'.webp?v=20261213h';
+        fb.src='assets/videos/'+tag+'.webp?v=20261213i';
         fb.classList.remove('hidden');
         bb.classList.remove('loading','paused');
       }
