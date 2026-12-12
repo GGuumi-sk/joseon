@@ -1458,6 +1458,7 @@ function updateEnter(){
   var n=nearestPlace(), wrap=$('#enterWrap');
   if(!n||n.d>112||sceneOpen||!state.started){ wrap.classList.add('hidden'); M.near=null; return; }
   M.near=n.p;
+  if(typeof preloadPastVideo==='function') preloadPastVideo(n.p);
   var x=n.p.map.x*M.zoom-M.cam.x, y=n.p.map.y*M.zoom-M.cam.y;
   wrap.classList.remove('hidden');
   wrap.style.left=x+'px'; wrap.style.top=(y-70)+'px';
@@ -1533,6 +1534,7 @@ function buildPins(){
 }
 function showPop(pl,btn){
   popPlace=pl;
+  if(typeof preloadPastVideo==='function') preloadPastVideo(pl);
   $('#popType').textContent=(state.visited[pl.id]? t('popVisited',{n:pl.scenes.length}) : t('popPlace',{n:pl.scenes.length}));
   $('#popName').textContent=pl.short;
   $('#popDesc').textContent=pl.sub;
@@ -1626,6 +1628,7 @@ var PAST_VIDEOS = {
 };
 var pastVideoTag = '';
 var pastVideoHiddenTag = '';
+var pastVideoUserPaused = false;
 function hidePastVideo(){
   var box=$('#pastShortform'), v=$('#pastShortformVideo');
   if(!box || !v) return;
@@ -1639,6 +1642,18 @@ function hidePastVideo(){
     pastVideoTag='';
   }
 }
+function preloadPastVideo(pl){
+  if(!pl || !pl.scenes || !pl.scenes[0]) return;
+  var tag=pl.scenes[0].img, src=PAST_VIDEOS[tag];
+  var v=$('#pastShortformVideo');
+  if(!src || !v || pastVideoTag===tag) return;
+  pastVideoTag=tag;
+  pastVideoUserPaused=false;
+  v.muted=true; v.defaultMuted=true; v.playsInline=true;
+  v.preload='auto';
+  v.src=src;
+  try{ v.load(); }catch(e){}
+}
 function updatePastVideo(sc){
   var box=$('#pastShortform'), v=$('#pastShortformVideo');
   if(!box || !v) return;
@@ -1650,6 +1665,7 @@ function updatePastVideo(sc){
   box.style.backgroundImage='url("'+sceneUrl(sc.img)+'")';
   if(pastVideoTag!==sc.img){
     pastVideoTag=sc.img;
+    pastVideoUserPaused=false;
     box.classList.add('loading');
     box.classList.remove('paused');
     v.preload='auto';
@@ -1658,6 +1674,7 @@ function updatePastVideo(sc){
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   if(saveData || reduceMotion){
+    pastVideoUserPaused=true;
     try{ v.pause(); }catch(e){}
     box.classList.add('paused');
     return;
@@ -1707,10 +1724,12 @@ function tryPlayPastVideo(tag){
   box.addEventListener('click',function(ev){
     ev.stopPropagation();
     if(v.paused){
+      pastVideoUserPaused=false;
       tryPlayPastVideo(pastVideoTag);
     }else if(!box.classList.contains('expanded')){
       setExpanded(true);
     }else{
+      pastVideoUserPaused=true;
       v.pause();
       box.classList.add('paused');
     }
@@ -1718,7 +1737,7 @@ function tryPlayPastVideo(tag){
   if(expand) expand.addEventListener('click',function(ev){
     ev.stopPropagation();
     setExpanded(!box.classList.contains('expanded'));
-    if(v.paused) tryPlayPastVideo(pastVideoTag);
+    if(v.paused){ pastVideoUserPaused=false; tryPlayPastVideo(pastVideoTag); }
   });
   if(backdrop) backdrop.addEventListener('click',function(){ setExpanded(false); });
   document.addEventListener('keydown',function(ev){
@@ -1731,7 +1750,13 @@ function tryPlayPastVideo(tag){
     hidePastVideo();
   });
   v.addEventListener('playing',function(){ box.classList.remove('paused','loading'); });
-  v.addEventListener('canplay',function(){ if(!v.paused) box.classList.remove('loading'); });
+  v.addEventListener('canplay',function(){
+    if(!v.paused) box.classList.remove('loading');
+    else if(!pastVideoUserPaused && !box.classList.contains('hidden') && eraMode==='past') tryPlayPastVideo(pastVideoTag);
+  });
+  document.addEventListener('pointerdown',function(){
+    if(v.paused && !pastVideoUserPaused && !box.classList.contains('hidden') && eraMode==='past') tryPlayPastVideo(pastVideoTag);
+  },true);
   v.addEventListener('waiting',function(){ if(!box.classList.contains('hidden')) box.classList.add('loading'); });
   v.addEventListener('error',function(){ box.classList.remove('loading'); box.classList.add('paused'); });
   document.addEventListener('visibilitychange',function(){
