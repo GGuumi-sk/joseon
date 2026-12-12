@@ -1,6 +1,6 @@
 /* ============================================================
    2075 미래 시뮬레이터 — index.html?view=future
-   같은 자리의 1795 · 2026 · 2075를 다섯 개 변수로 체험하는 화면
+   같은 자리의 1795 · 2026 · 2075를 네 개 변수로 체험하는 화면
    (모든 선택자는 #future 아래로 한정)
    ============================================================ */
 #future{
@@ -177,7 +177,7 @@
 #future .fu-place b{color:#fff; font-weight:500}
 
 /* sliders */
-#future .fu-sliders{display:grid; gap:11px}
+#future .fu-sliders{display:grid; gap:9px}
 #future .fu-sl{display:grid; gap:5px}
 #future .fu-sl .row{display:flex; align-items:baseline; gap:8px}
 #future .fu-sl .em{font-size:13px; line-height:1}
@@ -209,11 +209,28 @@
 }
 #future .fu-hint{font-size:11px; line-height:1.55; color:var(--fu-muted); margin:11px 0 0}
 
+/* 3단계 눈금 (낮음·보통·높음) */
+#future .fu-stops{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:-2px}
+#future .fu-stop{
+  height:20px; padding:0 2px; border:0; border-radius:7px; background:none;
+  font-size:10px; letter-spacing:.02em; color:var(--fu-muted);
+  position:relative; transition:color .18s, background .18s;
+}
+#future .fu-stop::before{
+  content:''; position:absolute; top:1px; left:50%; transform:translateX(-50%);
+  width:3px; height:3px; border-radius:50%; background:currentColor; opacity:.55;
+}
+#future .fu-stop:hover{color:var(--fu-ink-2); background:rgba(255,255,255,.04)}
+#future .fu-stop[aria-pressed="true"]{
+  color:#eaf7ff; background:rgba(111,227,255,.14);
+}
+#future .fu-stop[aria-pressed="true"]::before{background:var(--fu-cyan); opacity:1; box-shadow:0 0 6px rgba(111,227,255,.9)}
+
 /* presets */
 #future .fu-presets{display:flex; gap:6px; flex-wrap:wrap}
 #future .fu-presets button{
-  flex:1 1 46%; min-width:0; height:36px; padding:0 10px; border-radius:11px;
-  border:1px solid var(--fu-line-2); font-size:11.5px; color:#d8e3f8;
+  flex:1 1 30%; min-width:0; height:30px; padding:0 7px; border-radius:10px;
+  border:1px solid var(--fu-line-2); font-size:10.5px; color:#d8e3f8;
   background:rgba(255,255,255,.035); transition:.2s; white-space:nowrap;
   overflow:hidden; text-overflow:ellipsis;
 }

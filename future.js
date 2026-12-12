@@ -1,6 +1,6 @@
 /* ============================================================
    🔮 2075 미래 시뮬레이터 — index.html?view=future
-   도시 대표 명소 4곳 × 5가지 미래 시나리오 × 5개 변수 슬라이더
+   도시 대표 명소 4곳 × 9가지 미래 시나리오 × 4개 변수(낮음·보통·높음) 3단계
    - 1795 과거 · 2026 현재 · 2075 미래 비교
    - KO / EN, GA4(future_open · future_sim_change)
    ============================================================ */
@@ -56,20 +56,20 @@
     }
   };
 
-  /* 시나리오: [AI, 기후, 인구, 행복, 전통] 목표값 */
+  /* 시나리오: [AI, 기후, 인구, 전통] 목표값 — 각 변수는 0(낮음) · 50(보통) · 100(높음) */
   var SCEN = {
     A: {
-      v: [90, 15, 70, 90, 65],
+      v: [100, 0, 100, 50],
       name: { ko: 'AI 생태도시', en: 'AI Eco-City' },
       tag: { ko: '유토피아', en: 'Utopia' },
-      head: { ko: '{city} — 50년 만에 돌아온 걷는 거리, 행복지수 {happy}점',
-              en: '{city} — the walkable city returns: happiness index {happy}' },
+      head: { ko: '{city} — 50년 만에 돌아온 걷는 거리, 자동화율 {auto}%',
+              en: '{city} — the walkable street returns, with {auto}% automation' },
       line: { ko: '가로수와 초목이 건물 벽을 타고 오르고, 전동 포드가 소리 없이 지나갑니다. 하늘에는 새 떼가 돌아왔습니다.',
               en: 'Greenery climbs the building walls, silent electric pods glide past, and the birds have come back.' },
       tint: 'linear-gradient(180deg, rgba(70,225,190,.55), rgba(40,130,255,.22))'
     },
     B: {
-      v: [60, 95, 30, 40, 45],
+      v: [50, 100, 50, 50],
       name: { ko: '기후위기 경고', en: 'Climate Alert' },
       tag: { ko: '폭염·열대화', en: 'Heat · Tropics' },
       head: { ko: '{city} — 낮 최고 {temp}℃, 그늘 캐노피 아래로 사람들이 몰렸다',
@@ -79,17 +79,17 @@
       tint: 'linear-gradient(180deg, rgba(255,165,60,.62), rgba(190,70,25,.34))'
     },
     C: {
-      v: [95, 45, 85, 55, 12],
+      v: [100, 50, 100, 0],
       name: { ko: '초현대 빌딩숲', en: 'Hyper Tower Forest' },
       tag: { ko: '개발 극대화', en: 'Max development' },
-      head: { ko: '{city} — 320층 타워 준공, 옛 거리의 흔적은 {heritage}%만 남아',
-              en: '{city} — a 320-storey tower opens; only {heritage}% of the old street survives' },
+      head: { ko: '{city} — 320층 타워 준공, 옛 거리는 타워 그늘에 묻혔다',
+              en: '{city} — a 320-storey tower opens; the old street is buried in its shadow' },
       line: { ko: '유리 타워가 하늘을 가리고, 성문은 그 아래 작은 골동품처럼 남았습니다. 네온과 홀로그램이 밤을 대신합니다.',
               en: 'Glass towers swallow the sky; the old gate survives like a small antique beneath them, and neon replaces the night.' },
       tint: 'linear-gradient(180deg, rgba(125,110,255,.5), rgba(20,40,120,.42))'
     },
     D: {
-      v: [45, 25, 55, 78, 98],
+      v: [0, 0, 50, 100],
       name: { ko: '전통 슬로우시티', en: 'Heritage Slow City' },
       tag: { ko: '전통 보존', en: 'Heritage first' },
       head: { ko: '{city} — 성문 아래 한옥 마을, 유네스코 ‘느린 도시’로 등재',
@@ -99,61 +99,109 @@
       tint: 'linear-gradient(180deg, rgba(255,215,155,.48), rgba(200,150,90,.26))'
     },
     E: {
-      v: [92, 55, 12, 35, 60],
+      v: [100, 50, 0, 50],
       name: { ko: '무인 자동화 도시', en: 'Automated Empty City' },
       tag: { ko: '인구 급감', en: 'Population collapse' },
       head: { ko: '{city} — 유동인구 지수 {popidx}, 이제 청소 로봇만 밤을 지킨다',
               en: '{city} — footfall index {popidx}; only cleaning robots keep the night now' },
       line: { ko: '셔터 내린 가게와 풀이 자란 광장, 로봇이 혼자 바닥을 닦습니다. 벤치에는 한 사람만 남았습니다.',
-              en: 'Shuttered shops, grass in the cracks of the plaza, a robot polishing the ground alone — one person left on a bench.' }
+              en: 'Shuttered shops, grass in the cracks of the plaza, a robot polishing the ground alone — one person left on a bench.' },
+      tint: 'linear-gradient(180deg, rgba(150,165,185,.42), rgba(60,75,95,.32))'
+    },
+    F: {
+      v: [100, 100, 50, 100],
+      name: { ko: '기후 방벽 도시', en: 'Climate Shield City' },
+      tag: { ko: '폭염·보존', en: 'Heat · heritage kept' },
+      head: { ko: '{city} — 낮 최고 {temp}℃, 성문 위로 방재 돔이 닫혔다',
+              en: '{city} — {temp}°C at noon; a heat dome closes over the old gate' },
+      line: { ko: '그늘막과 안개 분사가 뜨거운 공기를 밀어내고, 센서가 성문의 온도와 습도를 살핍니다. 지킬 것은 지키고, 더위는 막아 냅니다.',
+              en: 'Shade canopies and misting rings hold the heat back while sensors watch the gate’s stone — the old kept, the heat shut out.' },
+      tint: 'linear-gradient(180deg, rgba(255,140,70,.55), rgba(255,205,120,.26))'
+    },
+    G: {
+      v: [50, 0, 100, 100],
+      name: { ko: '전통 축제 거리', en: 'Heritage Festival Street' },
+      tag: { ko: '인구 회복·축제', en: 'Crowds · festival' },
+      head: { ko: '{city} — 성문 앞 광장에 다시 사람이 넘친다, 유동인구 지수 {popidx}',
+              en: '{city} — the plaza fills again: footfall index {popidx}' },
+      line: { ko: '등불과 장터, 거리 공연이 이어지고 한복과 작업복이 섞여 걷습니다. 사람이 돌아오자 옛 거리도 스스로 살아났습니다.',
+              en: 'Lanterns, stalls and street stages line the square; hanbok and work clothes mix in the crowd, and the old street wakes up because people came back.' },
+      tint: 'linear-gradient(180deg, rgba(255,196,110,.5), rgba(235,120,80,.24))'
+    },
+    H: {
+      v: [100, 100, 50, 0],
+      name: { ko: '스모그 빌딩숲', en: 'Smog Tower Forest' },
+      tag: { ko: '폭염·개발', en: 'Heat · max build' },
+      head: { ko: '{city} — 붉은 하늘 아래 성문, 옛 거리는 흔적조차 남지 않았다',
+              en: '{city} — under a red sky, the old street is gone without a trace' },
+      line: { ko: '연무가 빌딩 사이를 흐르고 네온이 성문의 돌벽을 덮습니다. 더위와 개발이 함께 남긴, 무대 장치 같은 풍경입니다.',
+              en: 'Smog drifts between towers and neon washes over the stone; heat and development leave a scene like a stage set.' },
+      tint: 'linear-gradient(180deg, rgba(205,45,55,.55), rgba(95,20,65,.4))'
+    },
+    I: {
+      v: [0, 100, 0, 50],
+      name: { ko: '수풀에 잠긴 유적', en: 'Overgrown Ruins' },
+      tag: { ko: '인구 소멸·방치', en: 'Emptied · overgrown' },
+      head: { ko: '{city} — 유동인구 지수 {popidx}, 성문에는 덩굴만 남았다',
+              en: '{city} — footfall index {popidx}; only vines are left on the gate' },
+      line: { ko: '사람이 떠난 광장에 풀과 어린 나무가 들어왔습니다. 새 소리만 남은 자리에서 성문은 천천히 자연의 것이 되어 갑니다.',
+              en: 'Grass and saplings move into the empty square; with only birdsong left, the gate slowly becomes part of nature again.' },
+      tint: 'linear-gradient(180deg, rgba(110,150,110,.46), rgba(55,85,75,.3))'
     }
   };
-  var SKEYS = ['A', 'B', 'C', 'D', 'E'];
+  var SKEYS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
 
   var VARS = [
     { id: 'ai',       em: '🤖', ko: 'AI 발전 정도',   en: 'AI development' },
     { id: 'climate',  em: '🌡️', ko: '기후 변화 정도', en: 'Climate change' },
     { id: 'pop',      em: '👥', ko: '인구수 변화 정도', en: 'Population change' },
-    { id: 'happy',    em: '😊', ko: '행복도 변화 정도', en: 'Happiness' },
     { id: 'heritage', em: '🏛️', ko: '전통 보존 정도', en: 'Heritage preservation' }
   ];
-  var DEFAULT = { ai: 70, climate: 35, pop: 60, happy: 75, heritage: 70 };
+  /* 3단계 눈금: 0 · 50 · 100 */
+  var LEVELS = [0, 50, 100];
+  var LV = { ko: ['낮음', '보통', '높음'], en: ['Low', 'Mid', 'High'] };
+  var DEFAULT = { ai: 100, climate: 0, pop: 100, heritage: 50 };
 
   var PRESETS = [
     { id: 'A', em: '🌱', ko: 'AI 생태도시', en: 'AI Eco-City' },
     { id: 'B', em: '🔥', ko: '기후위기 경고', en: 'Climate Alert' },
     { id: 'C', em: '🏙️', ko: '초현대 빌딩숲', en: 'Hyper Towers' },
-    { id: 'D', em: '🏯', ko: '전통 슬로우시티', en: 'Slow Heritage' }
+    { id: 'D', em: '🏯', ko: '전통 슬로우시티', en: 'Slow Heritage' },
+    { id: 'E', em: '🤖', ko: '무인 자동화 도시', en: 'Automated Empty' },
+    { id: 'F', em: '🛡️', ko: '기후 방벽 도시', en: 'Climate Shield' },
+    { id: 'G', em: '🏮', ko: '전통 축제 거리', en: 'Festival Street' },
+    { id: 'H', em: '🌫️', ko: '스모그 빌딩숲', en: 'Smog Towers' },
+    { id: 'I', em: '🌿', ko: '수풀에 잠긴 유적', en: 'Overgrown Ruins' }
   ];
 
   var UI = {
     ko: {
       mk: '🔮 2075 미래 시뮬레이터', sub: 'Future Simulator',
       back: '돌아가기', lang: 'EN',
-      boxCity: '도시 · 명소', boxEra: '시대 비교', boxVars: '다섯 가지 변수', boxPreset: '프리셋',
+      boxCity: '도시 · 명소', boxEra: '시대 비교', boxVars: '네 가지 변수 · 낮음·보통·높음', boxPreset: '시나리오 프리셋',
       eraPast: '1795 과거', eraNow: '2026 현재', eraFuture: '2075 미래',
       news: '2075년 가상 뉴스', pastK: '1795년 · 시간여행', nowK: '2026년 · 현재',
       mTemp: '예상 기온', mPop: '유동인구 지수', mAuto: '자동화율', mHeri: '전통 보존',
-      hint: '슬라이더를 움직이면 다섯 값에 가장 가까운 2075 시나리오로 사진이 바뀝니다.',
+      hint: '각 변수를 낮음·보통·높음 세 단계 중 하나로 맞추면, 그 조합에 맞는 2075 시나리오로 사진과 가상 뉴스·지표가 함께 바뀝니다.',
       reset: '처음 값으로', detail: '숭례문 이야기 보기 →',
       foot: '이 화면의 2075년 풍경과 가상 뉴스는 AI가 상상해 만든 시나리오입니다. 실제 미래 예측이 아닙니다.',
-      chip: '2075 미래', startBtn: '🔮 2075 미래 시뮬레이터',
+      chip: '2075 미래', startBtn: '🔮 2075 미래 시뮬레이터 · 네 변수로 보는 미래',
       sceneBtn: '🔮 2075 미래 시뮬레이터', loading: '풍경을 불러오는 중…',
-      deg: '℃', pts: '점'
+      deg: '℃'
     },
     en: {
       mk: '🔮 2075 Future Simulator', sub: 'Time Travel Korea 1795',
       back: 'Back', lang: 'KO',
-      boxCity: 'City · Landmark', boxEra: 'Compare eras', boxVars: 'Five variables', boxPreset: 'Presets',
+      boxCity: 'City · Landmark', boxEra: 'Compare eras', boxVars: 'Four variables · low, mid, high', boxPreset: 'Scenario presets',
       eraPast: '1795 past', eraNow: '2026 now', eraFuture: '2075 future',
       news: '2075 Future News', pastK: '1795 · time travel', nowK: '2026 · present',
       mTemp: 'Projected temp.', mPop: 'Footfall index', mAuto: 'Automation', mHeri: 'Heritage kept',
-      hint: 'Move the dials and the photo switches to the 2075 scenario closest to your five values.',
+      hint: 'Set each variable to low, mid or high, and the photo, future news and figures switch together to the matching 2075 scenario.',
       reset: 'Reset', detail: 'Read the story →',
       foot: 'The 2075 landscape and headlines here are an AI-imagined scenario, not a real forecast.',
-      chip: '2075 Future', startBtn: '🔮 2075 Future Simulator',
+      chip: '2075 Future', startBtn: '🔮 2075 Future Simulator · four variables',
       sceneBtn: '🔮 2075 Future Simulator', loading: 'Loading the landscape…',
-      deg: '°C', pts: ''
+      deg: '°C'
     }
   };
 
@@ -161,7 +209,7 @@
   var CITY = 'hanyang';
   var SCN = 'A';
   var ERA = 'future';
-  var V = { ai: 70, climate: 35, pop: 60, happy: 75, heritage: 70 };
+  var V = { ai: 100, climate: 0, pop: 100, heritage: 50 };
   var built = false, dom = {}, cur = 0, lastFocus = null, toastT = null;
   var rafPending = false, prefetched = {}, prefetchQueued = false;
 
@@ -201,21 +249,34 @@
       temp: temp.toFixed(1).replace(/\.0$/, '.0'),
       popIdx: popIdx,
       auto: Math.round(V.ai),
-      happy: Math.round(V.happy),
       heritage: Math.round(V.heritage)
     };
   }
-  function nearestScenario() {
-    var best = 'A', bestD = Infinity;
-    SKEYS.forEach(function (k) {
-      var t = SCEN[k].v, d = 0;
-      for (var i = 0; i < 5; i++) {
-        var key = VARS[i].id;
-        d += (V[key] - t[i]) * (V[key] - t[i]);
-      }
-      if (d < bestD - 0.001) { bestD = d; best = k; }
-    });
+  function levelIndex(v) {
+    var best = 0, bestD = Infinity;
+    for (var i = 0; i < LEVELS.length; i++) {
+      var d = Math.abs(v - LEVELS[i]);
+      if (d < bestD) { bestD = d; best = i; }
+    }
     return best;
+  }
+  function lvText(v) { return LV[LANG][levelIndex(v)]; }
+
+  /* 네 변수의 3단계 조합 → 나리오 (위에서부터 먼저 맞는 규칙)
+     a=AI, c=기후, p=인구, h=전통 보존 · 0 낮음 / 1 보통 / 2 높음 */
+  function pickScenario() {
+    var a = levelIndex(V.ai), c = levelIndex(V.climate),
+        p = levelIndex(V.pop), h = levelIndex(V.heritage);
+    if (c === 2 && h === 2) return 'F';              // 폭염 + 보존 → 기후 방벽
+    if (c === 2 && h === 0 && a === 2) return 'H';   // 폭염 + 보존 없음 + AI → 스모그 빌딩숲
+    if (c === 2 && h === 1 && p === 0 && a <= 1) return 'I';
+    if (c === 2) return 'B';                          // 폭염
+    if (p === 0 && h === 2) return 'D';
+    if (p === 0) return a === 2 ? 'E' : 'I';          // 빈 도시
+    if (p === 2 && h === 2) return 'G';               // 사람 + 보존 → 축제
+    if (h === 2) return a === 2 ? 'A' : 'D';
+    if (h === 0) return 'C';                          // 보존 없음 → 빌딩숲
+    return a >= 1 ? 'A' : 'D';
   }
 
   /* ---------------- shell ---------------- */
@@ -291,9 +352,9 @@
     dom.lang.addEventListener('click', function () { toggleLang(); });
     dom.close.addEventListener('click', function () { close(); });
     dom.reset.addEventListener('click', function () {
-      V = { ai: DEFAULT.ai, climate: DEFAULT.climate, pop: DEFAULT.pop, happy: DEFAULT.happy, heritage: DEFAULT.heritage };
+      V = { ai: DEFAULT.ai, climate: DEFAULT.climate, pop: DEFAULT.pop, heritage: DEFAULT.heritage };
       syncSliders();
-      setScenario(nearestScenario(), true, 'reset');
+      setScenario(pickScenario(), true, 'reset');
       renderReadout();
     });
 
@@ -330,42 +391,61 @@
       dom.eras.appendChild(b);
     });
 
-    /* sliders */
+    /* sliders — 0 / 50 / 100 세 눈금에만 멈추는 3단계 */
     VARS.forEach(function (v) {
       var wrap = el('div', 'fu-sl');
+      var i0 = levelIndex(V[v.id]);
       wrap.innerHTML =
         '<div class="row"><span class="em">' + esc(v.em) + '</span>' +
         '<span class="nm">' + esc(v[LANG] || v.ko) + '</span>' +
-        '<span class="val" id="fuVal-' + v.id + '">' + V[v.id] + '</span></div>';
+        '<span class="val" id="fuVal-' + v.id + '">' + esc(LV[LANG][i0]) + '</span></div>';
       var inp = el('input');
       inp.type = 'range';
-      inp.min = 0; inp.max = 100; inp.step = 1;
-      inp.value = V[v.id];
+      inp.min = 0; inp.max = LEVELS.length - 1; inp.step = 1;
+      inp.value = i0;
       inp.id = 'fuSl-' + v.id;
       inp.setAttribute('data-var', v.id);
+      inp.setAttribute('data-levels', LEVELS.join('/'));
       inp.setAttribute('aria-label', v[LANG] || v.ko);
-      inp.style.setProperty('--p', V[v.id] + '%');
+      inp.setAttribute('aria-valuetext', LV[LANG][i0]);
+      inp.style.setProperty('--p', (i0 * 50) + '%');
       inp.addEventListener('input', function () {
-        V[v.id] = +inp.value;
-        inp.style.setProperty('--p', V[v.id] + '%');
+        var i = +inp.value;
+        V[v.id] = LEVELS[i];
+        inp.style.setProperty('--p', (i * 50) + '%');
+        inp.setAttribute('aria-valuetext', LV[LANG][i]);
         var val = document.getElementById('fuVal-' + v.id);
-        if (val) val.textContent = V[v.id];
+        if (val) val.textContent = LV[LANG][i];
+        markStop(v.id, i);
         if (rafPending) return;
         rafPending = true;
         var run = function () {
           rafPending = false;
-          SCN = nearestScenario();
+          SCN = pickScenario();
           ERA = 'future';
           renderReadout();
         };
         if (window.requestAnimationFrame) window.requestAnimationFrame(run); else setTimeout(run, 16);
       });
       inp.addEventListener('change', function () {
-        ga('future_sim_change', { city: CITY, scenario: SCN, preset: 'slider', variable: v.id, value: V[v.id], era: 'future' });
+        ga('future_sim_change', { city: CITY, scenario: SCN, preset: 'slider', variable: v.id, value: V[v.id], level: levelIndex(V[v.id]), era: 'future' });
       });
       wrap.appendChild(inp);
+
+      var stops = el('div', 'fu-stops');
+      LEVELS.forEach(function (lv, i) {
+        var sb = el('button', 'fu-stop');
+        sb.type = 'button';
+        sb.setAttribute('data-var', v.id);
+        sb.setAttribute('data-level', String(i));
+        sb.textContent = LV.ko[i];
+        sb.addEventListener('click', function () { setLevel(v.id, i, true); });
+        stops.appendChild(sb);
+      });
+      wrap.appendChild(stops);
       dom.sliders.appendChild(wrap);
     });
+    syncStopLabels();
 
     /* presets */
     PRESETS.forEach(function (p) {
@@ -418,7 +498,38 @@
       var b = root.querySelector('#fuPresets [data-preset="' + p.id + '"]');
       if (b) b.textContent = p.em + ' ' + (p[LANG] || p.ko);
     });
+    syncStopLabels();
     syncEntryLabels();
+  }
+
+  /* 3단계 눈금 라벨 (낮음·보통·높음 / Low·Mid·High) */
+  function syncStopLabels() {
+    LEVELS.forEach(function (lv, i) {
+      Array.prototype.forEach.call(root.querySelectorAll('.fu-stop[data-level="' + i + '"]'), function (b) {
+        b.textContent = LV[LANG][i];
+      });
+    });
+    VARS.forEach(function (v) {
+      var inp = document.getElementById('fuSl-' + v.id);
+      if (inp) inp.setAttribute('aria-valuetext', LV[LANG][levelIndex(V[v.id])]);
+      var val = document.getElementById('fuVal-' + v.id);
+      if (val) val.textContent = LV[LANG][levelIndex(V[v.id])];
+      markStop(v.id, levelIndex(V[v.id]));
+    });
+  }
+  function markStop(id, i) {
+    Array.prototype.forEach.call(root.querySelectorAll('.fu-stop[data-var="' + id + '"]'), function (b) {
+      b.setAttribute('aria-pressed', +b.getAttribute('data-level') === i ? 'true' : 'false');
+    });
+  }
+  function setLevel(id, i, track) {
+    if (!(id in V)) return;
+    V[id] = LEVELS[clamp(i, 0, LEVELS.length - 1)];
+    syncSliders();
+    SCN = pickScenario();
+    ERA = 'future';
+    renderReadout();
+    if (track) ga('future_sim_change', { city: CITY, scenario: SCN, preset: 'level', variable: id, value: V[id], level: levelIndex(V[id]), era: 'future' });
   }
 
   function syncEntryLabels() {
@@ -441,10 +552,16 @@
   /* ---------------- render ---------------- */
   function syncSliders() {
     VARS.forEach(function (v) {
+      var i = levelIndex(V[v.id]);
       var inp = document.getElementById('fuSl-' + v.id);
-      if (inp) { inp.value = V[v.id]; inp.style.setProperty('--p', V[v.id] + '%'); }
+      if (inp) {
+        inp.value = i;
+        inp.style.setProperty('--p', (i * 50) + '%');
+        inp.setAttribute('aria-valuetext', LV[LANG][i]);
+      }
       var val = document.getElementById('fuVal-' + v.id);
-      if (val) val.textContent = V[v.id];
+      if (val) val.textContent = LV[LANG][i];
+      markStop(v.id, i);
     });
   }
 
@@ -516,7 +633,7 @@
       dom.head.textContent = L(SCEN[SCN].head)
         .replace('{city}', L(c.town))
         .replace('{temp}', m.temp)
-        .replace('{happy}', m.happy)
+        .replace('{auto}', m.auto)
         .replace('{heritage}', m.heritage)
         .replace('{popidx}', m.popIdx);
       dom.metrics.innerHTML =
@@ -590,7 +707,7 @@
     buildStaticLabels();
     syncSliders();
     syncEntryLabels();
-    SCN = nearestScenario();
+    SCN = pickScenario();
     renderReadout();
     syncEraButtons();
     try {
@@ -718,9 +835,17 @@
     state: function () { return { city: CITY, scenario: SCN, era: ERA, values: V, metrics: metrics() }; },
     scenario: function () { return SCN; }, values: function () { return V; },
     setValues: function (vals) {
-      VARS.forEach(function (v) { if (vals[v.id] != null) V[v.id] = clamp(+vals[v.id], 0, 100); });
-      syncSliders(); setScenario(nearestScenario(), true, null); renderReadout();
+      VARS.forEach(function (v) { if (vals[v.id] != null) V[v.id] = LEVELS[levelIndex(clamp(+vals[v.id], 0, 100))]; });
+      syncSliders(); setScenario(pickScenario(), true, null); renderReadout();
       return SCN;
+    },
+    setLevels: function (lv) { return window.__future.setValues(lv); },
+    scenarioOf: function (vals) {
+      var save = { ai: V.ai, climate: V.climate, pop: V.pop, heritage: V.heritage };
+      VARS.forEach(function (v) { if (vals[v.id] != null) V[v.id] = LEVELS[levelIndex(clamp(+vals[v.id], 0, 100))]; });
+      var s = pickScenario();
+      V = save;
+      return s;
     },
     setCity: function (ck) { if (!CITIES[ck]) return; CITY = ck; renderReadout(); },
     setEra: function (e) { if (['past', 'now', 'future'].indexOf(e) < 0) return; ERA = e; syncEraButtons(); renderReadout(); }
