@@ -477,6 +477,7 @@ html[lang="en"] #start .legal-line .nav-en,html[lang="en"] .bk-legal .nav-en{dis
 <link rel="stylesheet" href="exhibition.css">
 <link rel="stylesheet" href="journal.css?v=20261205b">
 <link rel="stylesheet" href="kitchen.css">
+<link rel="stylesheet" href="future.css">
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1962979284683698" crossorigin="anonymous"></script>
 <!-- Google Analytics 4 -->
@@ -512,6 +513,8 @@ gtag('config', 'G-WQPE3KXQ1N');
             aria-label="사색의 방 열기" title="여백의 일기 · 오늘의 사색을 카드로"><span class="ex-ico">✍️</span><span class="ex-tx" data-jn-label>사색의 방</span></button>
           <button class="ex-chip tk-chip" id="kitchenEntryMap" data-testid="kitchenEntryMap"
             aria-label="시간여행 주방 열기" title="한 그릇으로 만나는 시간여행"><span class="ex-ico">🍲</span><span class="ex-tx" data-tk-label>주방</span></button>
+          <button class="ex-chip fu-chip" id="futureEntryMap" data-testid="futureEntryMap"
+            aria-label="2075 미래 시뮬레이터 열기" title="같은 자리의 2075년, 다섯 변수로 미리 걸어 보기"><span class="ex-ico">🔮</span><span class="ex-tx">2075 미래</span></button>
         </div>
       </div>
       <div class="rt">
@@ -582,6 +585,7 @@ gtag('config', 'G-WQPE3KXQ1N');
           <span class="sc-count" id="scCount">이야기 0/3</span>
           <button class="sc-chat" id="sceneChat" data-testid="sceneChat" data-ta="chatBtnAriaPast"><span class="ss-ico">💬</span><span data-t="chatBtn">대화하기</span></button>
           <button class="sc-share" id="cmpShareBtn" data-testid="cmpShareBtn" data-ta="cmpBtnAria"><span class="ss-ico">📸</span><span data-t="cmpBtn">반반 공유</span></button>
+          <button class="sc-future" id="futureEntryScene" data-testid="futureEntryScene" type="button" hidden aria-label="2075 미래 시뮬레이터" title="2075 미래 시뮬레이터"><span class="ss-ico">🔮</span><span class="tx">2075</span></button>
           <button class="sc-fold" id="scFold" aria-label="설명 접기" data-ta="foldAria">▾</button>
         </div>
         <h2 class="serif" id="scName">광화문 앞 육조거리</h2>
@@ -698,6 +702,7 @@ gtag('config', 'G-WQPE3KXQ1N');
 
   <!-- ============ TIME TRAVEL KITCHEN · 시간여행 주방 (kitchen.js) ============ -->
   <section id="kitchen" aria-hidden="true" aria-label="시간여행 주방"></section>
+  <section id="future" aria-hidden="true" aria-label="2075 미래 시뮬레이터"></section>
 
   <!-- ============ START ============ -->
   <div id="start">
@@ -717,6 +722,7 @@ gtag('config', 'G-WQPE3KXQ1N');
       <button class="btn ghost ex-entry" id="exEntryStart" data-testid="exEntryStart" data-t="exEntry">🎨 특별전시관 · 조선의 한, 현대미술로</button>
       <button class="btn ghost jn-entry" id="journalEntryStart" data-testid="journalEntryStart">✍️ 사색의 방 · 여백의 일기</button>
       <button class="btn ghost tk-entry" id="kitchenEntryStart" data-testid="kitchenEntryStart">🍲 시간여행 주방 · 1795·2026 요리</button>
+      <button class="btn ghost fu-entry" id="futureEntryStart" data-testid="futureEntryStart">🔮 2075 미래 시뮬레이터 · 다섯 변수로 보는 미래</button>
       <div class="keys ks-desk" data-th="keysDesk">
         <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 또는 방향키로 걷기 · 화면을 눌러도 걸어갑니다<br>
         명소에 다가가면 <b>들어가서 구경하기</b>가 나타납니다
@@ -2572,5 +2578,6 @@ boot();
 <script src="exhibition.js"></script>
 <script src="journal.js?v=20261205b"></script>
 <script src="kitchen.js"></script>
+<script src="future.js"></script>
 </body>
 </html>

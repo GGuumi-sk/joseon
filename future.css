@@ -1,0 +1,254 @@
+/* ============================================================
+   2075 미래 시뮬레이터 — index.html?view=future
+   같은 자리의 1795 · 2026 · 2075를 다섯 개 변수로 체험하는 화면
+   (모든 선택자는 #future 아래로 한정)
+   ============================================================ */
+#future{
+  --fu-bg:#070b14;
+  --fu-bg-2:#0d1424;
+  --fu-ink:#eaf1ff;
+  --fu-ink-2:#a9b8d4;
+  --fu-muted:#6e7f9e;
+  --fu-line:rgba(160,190,255,.16);
+  --fu-line-2:rgba(160,190,255,.3);
+  --fu-cyan:#6fe3ff;
+  --fu-violet:#9d8bff;
+  --fu-gold:#e6bd68;
+  --fu-sans:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --fu-serif:"AppleMyungjo","NanumMyeongjo","Noto Serif KR","Batang","바탕",serif;
+
+  position:fixed; inset:0; z-index:93; display:none;
+  background:
+    radial-gradient(120% 80% at 78% -10%, rgba(111,227,255,.13), transparent 60%),
+    radial-gradient(90% 70% at 8% 110%, rgba(157,139,255,.14), transparent 62%),
+    var(--fu-bg);
+  color:var(--fu-ink);
+  font-family:var(--fu-sans); -webkit-font-smoothing:antialiased;
+  overscroll-behavior:contain;
+}
+#future.open{display:flex; flex-direction:column}
+#future *{box-sizing:border-box}
+#future button{font-family:inherit; color:inherit; cursor:pointer; border:0; background:none}
+#future img{display:block; max-width:100%}
+
+/* ---------- top bar ---------- */
+#future .fu-bar{
+  flex:none; display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  padding:calc(10px + env(safe-area-inset-top)) clamp(12px,3vw,26px) 10px;
+  border-bottom:1px solid var(--fu-line);
+  background:linear-gradient(180deg, rgba(7,11,20,.92), rgba(7,11,20,.72));
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  position:relative; z-index:5;
+}
+#future .fu-brand{display:flex; align-items:center; gap:9px; margin-right:auto; min-width:0}
+#future .fu-brand .mk{
+  font-family:var(--fu-serif); font-size:15px; letter-spacing:.01em; white-space:nowrap;
+}
+#future .fu-brand .mk b{color:var(--fu-cyan); font-weight:400}
+#future .fu-brand .rule{width:1px; height:13px; background:var(--fu-line-2); flex:none}
+#future .fu-brand .sb{font-size:9.5px; letter-spacing:.2em; color:var(--fu-muted); text-transform:uppercase; white-space:nowrap}
+#future .fu-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  height:32px; padding:0 11px; border-radius:99px;
+  border:1px solid var(--fu-line-2); font-size:11.5px; letter-spacing:.03em;
+  color:var(--fu-ink-2); background:rgba(255,255,255,.04);
+  transition:background .2s, color .2s, border-color .2s; white-space:nowrap;
+}
+#future .fu-btn:hover{color:var(--fu-ink); border-color:rgba(111,227,255,.55); background:rgba(111,227,255,.1)}
+#future .fu-btn:active{transform:translateY(1px)}
+#future .fu-btn.ic-only{width:32px; padding:0}
+@media (max-width:640px){
+  #future .fu-brand .sb{display:none}
+  #future .fu-brand .rule{display:none}
+  #future .fu-brand .mk{font-size:13px}
+  #future .fu-btn{height:30px; padding:0 9px; font-size:11px}
+}
+
+/* ---------- body ---------- */
+#future .fu-body{
+  flex:1; min-height:0; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  display:grid; grid-template-columns:minmax(0,1.42fr) minmax(320px,.92fr);
+  gap:clamp(12px,1.6vw,20px); padding:clamp(12px,1.6vw,20px);
+}
+@media (max-width:940px){
+  #future .fu-body{grid-template-columns:minmax(0,1fr); padding:clamp(10px,2.4vw,16px)}
+}
+
+/* ---------- stage ---------- */
+#future .fu-stage{
+  position:relative; border-radius:18px; overflow:hidden;
+  min-height:clamp(300px,52vh,620px); height:100%;
+  border:1px solid var(--fu-line); background:#0a1020;
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.9), inset 0 0 0 1px rgba(255,255,255,.03);
+}
+@media (max-width:940px){ #future .fu-stage{height:auto; min-height:clamp(280px,54vh,460px)} }
+#future .fu-img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  opacity:0; transition:opacity .65s ease, transform 9s ease-out;
+  will-change:opacity;
+}
+#future .fu-img.on{opacity:1}
+#future .fu-img.ready{transform:scale(1.02)}
+#future .fu-tint{
+  position:absolute; inset:0; pointer-events:none;
+  mix-blend-mode:soft-light; transition:background .7s ease, opacity .7s ease;
+}
+#future .fu-grade{
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(180deg, rgba(4,7,14,.55) 0%, rgba(4,7,14,0) 26%, rgba(4,7,14,0) 46%, rgba(4,7,14,.82) 100%);
+}
+#future .fu-badge{
+  position:absolute; left:clamp(12px,2vw,20px); top:clamp(12px,2vw,20px);
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+#future .fu-tag{
+  display:inline-flex; align-items:center; gap:6px; height:27px; padding:0 11px;
+  border-radius:99px; font-size:11px; letter-spacing:.06em;
+  background:rgba(6,12,24,.62); border:1px solid rgba(160,190,255,.28);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  color:#dbe7ff;
+}
+#future .fu-tag.scn{color:#06131c; background:var(--fu-cyan); border-color:transparent; font-weight:600}
+#future .fu-tag.year{font-family:var(--fu-serif); font-size:13px; letter-spacing:.1em}
+
+#future .fu-news{
+  position:absolute; left:0; right:0; bottom:0;
+  padding:clamp(14px,2.2vw,26px);
+  display:grid; gap:8px;
+}
+#future .fu-news .k{
+  display:flex; align-items:center; gap:8px;
+  font-size:10px; letter-spacing:.2em; color:var(--fu-cyan); text-transform:uppercase;
+}
+#future .fu-news .k::before{
+  content:""; width:18px; height:1px; background:var(--fu-cyan); opacity:.7;
+}
+#future .fu-head{
+  font-family:var(--fu-serif); font-weight:400;
+  font-size:clamp(17px,2.5vw,26px); line-height:1.42; margin:0;
+  text-shadow:0 2px 22px rgba(0,0,0,.75); text-wrap:balance;
+}
+#future .fu-metrics{
+  display:flex; flex-wrap:wrap; gap:7px 18px; margin:2px 0 0; padding:0; list-style:none;
+}
+#future .fu-metrics li{display:flex; align-items:baseline; gap:7px; font-size:11.5px; color:#c4d2ec}
+#future .fu-metrics .lb{opacity:.66; letter-spacing:.02em}
+#future .fu-metrics .vl{font-family:var(--fu-serif); font-size:15px; color:#fff}
+#future .fu-metrics li.hero .vl{color:var(--fu-gold)}
+#future .fu-line{font-size:12.5px; line-height:1.6; color:#cbd7ee; margin:0; max-width:56ch; text-shadow:0 1px 14px rgba(0,0,0,.7)}
+
+/* ---------- panel ---------- */
+#future .fu-panel{display:flex; flex-direction:column; gap:clamp(10px,1.4vw,14px); min-width:0; min-height:0}
+@media (min-width:941px){ #future .fu-panel{overflow-y:auto; padding-right:3px} }
+#future .fu-box{
+  border:1px solid var(--fu-line); border-radius:16px;
+  background:linear-gradient(180deg, rgba(20,30,52,.72), rgba(10,16,30,.66));
+  padding:clamp(12px,1.6vw,16px);
+}
+#future .fu-box h3{
+  margin:0 0 10px; font-size:10.5px; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--fu-muted); font-weight:600; display:flex; align-items:center; gap:8px;
+}
+#future .fu-box h3 .n{
+  font-family:var(--fu-serif); text-transform:none; letter-spacing:0; font-size:12px; color:var(--fu-ink-2);
+}
+
+/* city + era tabs */
+#future .fu-tabs{display:flex; gap:6px; flex-wrap:wrap}
+#future .fu-tabs button{
+  flex:1 1 auto; min-width:0; height:34px; padding:0 10px; border-radius:10px;
+  border:1px solid var(--fu-line); font-size:12px; color:var(--fu-ink-2);
+  background:rgba(255,255,255,.03); transition:.2s; white-space:nowrap;
+}
+#future .fu-tabs button[aria-pressed="true"]{
+  background:linear-gradient(180deg, rgba(111,227,255,.22), rgba(111,227,255,.1));
+  border-color:rgba(111,227,255,.6); color:#fff; box-shadow:0 0 0 1px rgba(111,227,255,.15) inset;
+}
+#future .fu-tabs.eras button[aria-pressed="true"]{
+  background:linear-gradient(180deg, rgba(230,189,104,.24), rgba(230,189,104,.1));
+  border-color:rgba(230,189,104,.62);
+}
+#future .fu-tabs .yr{font-family:var(--fu-serif); font-size:13px; margin-right:5px}
+#future .fu-place{
+  display:flex; align-items:center; gap:8px; margin:10px 0 0; font-size:12px; color:var(--fu-ink-2);
+}
+#future .fu-place .pin{font-size:13px}
+#future .fu-place b{color:#fff; font-weight:500}
+
+/* sliders */
+#future .fu-sliders{display:grid; gap:11px}
+#future .fu-sl{display:grid; gap:5px}
+#future .fu-sl .row{display:flex; align-items:baseline; gap:8px}
+#future .fu-sl .em{font-size:13px; line-height:1}
+#future .fu-sl .nm{font-size:12.5px; color:#d5e0f6}
+#future .fu-sl .val{
+  margin-left:auto; font-family:var(--fu-serif); font-size:13px; color:var(--fu-cyan);
+  min-width:34px; text-align:right;
+}
+#future input[type=range]{
+  -webkit-appearance:none; appearance:none; width:100%; height:22px; background:none; margin:0;
+  touch-action:pan-y;
+}
+#future input[type=range]::-webkit-slider-runnable-track{
+  height:5px; border-radius:99px;
+  background:linear-gradient(90deg, rgba(111,227,255,.85) var(--p,50%), rgba(160,190,255,.16) var(--p,50%));
+}
+#future input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:17px; height:17px; border-radius:50%; margin-top:-6px;
+  background:radial-gradient(circle at 35% 30%, #fff, #8fe9ff 55%, #2fb6d8);
+  border:1px solid rgba(255,255,255,.7); box-shadow:0 0 0 4px rgba(111,227,255,.14), 0 2px 8px rgba(0,0,0,.6);
+  transition:box-shadow .2s;
+}
+#future input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(111,227,255,.3)}
+#future input[type=range]::-moz-range-track{height:5px; border-radius:99px; background:rgba(160,190,255,.16)}
+#future input[type=range]::-moz-range-progress{height:5px; border-radius:99px; background:rgba(111,227,255,.85)}
+#future input[type=range]::-moz-range-thumb{
+  width:15px; height:15px; border:1px solid #fff; border-radius:50%;
+  background:#8fe9ff; box-shadow:0 0 0 4px rgba(111,227,255,.14);
+}
+#future .fu-hint{font-size:11px; line-height:1.55; color:var(--fu-muted); margin:11px 0 0}
+
+/* presets */
+#future .fu-presets{display:flex; gap:6px; flex-wrap:wrap}
+#future .fu-presets button{
+  flex:1 1 46%; min-width:0; height:36px; padding:0 10px; border-radius:11px;
+  border:1px solid var(--fu-line-2); font-size:11.5px; color:#d8e3f8;
+  background:rgba(255,255,255,.035); transition:.2s; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis;
+}
+#future .fu-presets button:hover{background:rgba(157,139,255,.16); border-color:rgba(157,139,255,.55)}
+#future .fu-presets button.on{background:rgba(157,139,255,.22); border-color:rgba(157,139,255,.7); color:#fff}
+
+#future .fu-actions{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+#future .fu-actions .fu-btn{flex:1 1 auto}
+
+#future .fu-foot{
+  font-size:10.5px; line-height:1.6; color:var(--fu-muted);
+  padding:0 clamp(2px,1vw,6px) 2px;
+}
+
+/* toast inside the view */
+#future .fu-toast{
+  position:absolute; left:50%; bottom:18px; transform:translate(-50%, 14px);
+  background:rgba(6,12,24,.94); border:1px solid var(--fu-line-2); color:#eaf1ff;
+  font-size:12px; padding:9px 14px; border-radius:99px; opacity:0; pointer-events:none;
+  transition:opacity .25s, transform .25s; z-index:9; max-width:88vw; text-align:center;
+}
+#future .fu-toast.on{opacity:1; transform:translate(-50%, 0)}
+
+/* ---------- entry chips in the site ---------- */
+.ex-chip.fu-chip .ex-ico{filter:none}
+.ex-chip.fu-chip{border-color:rgba(111,227,255,.4)}
+.sc-future{
+  display:inline-flex; align-items:center; gap:5px; height:30px; padding:0 10px;
+  border-radius:99px; border:1px solid rgba(230,189,104,.5);
+  background:rgba(20,16,8,.5); font-size:11.5px; color:#f0dfb8; white-space:nowrap;
+}
+.sc-future:hover{background:rgba(230,189,104,.2)}
+.sc-future[hidden]{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  #future .fu-img, #future .fu-tint{transition:opacity .01s linear}
+  #future .fu-img.ready{transform:none}
+}
