@@ -427,7 +427,7 @@ body:not(.playing) .hud{opacity:0;pointer-events:none;transition:opacity .35s}
   border:1px solid rgba(240,206,140,.48);background-color:#120c08;background-size:cover;background-position:center;
   box-shadow:0 18px 42px -18px rgba(0,0,0,.9),0 0 0 4px rgba(255,214,120,.07);
   transition:opacity .3s ease,transform .3s ease}
-.past-shortform video{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.past-shortform video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
 .past-shortform .psf-shade{position:absolute;inset:auto 0 0;height:44%;pointer-events:none;
   background:linear-gradient(0deg,rgba(9,6,4,.78),transparent)}
 .past-shortform .psf-label{position:absolute;left:9px;right:28px;bottom:8px;pointer-events:none;
@@ -1629,6 +1629,8 @@ var PAST_VIDEOS = {
 var pastVideoTag = '';
 var pastVideoHiddenTag = '';
 var pastVideoUserPaused = false;
+var pastVideoPlayPending = false;
+var pastVideoLastPlayAt = 0;
 function hidePastVideo(){
   var box=$('#pastShortform'), v=$('#pastShortformVideo');
   if(!box || !v) return;
@@ -1688,8 +1690,12 @@ function tryPlayPastVideo(tag){
   box.classList.remove('paused');
   if(v.paused && v.readyState<3) box.classList.add('loading');
   var attempt=function(){
-    if(pastVideoTag!==tag || box.classList.contains('hidden')) return;
-    var p; try{ p=v.play(); }catch(e){ box.classList.remove('loading'); box.classList.add('paused'); return; }
+    if(pastVideoTag!==tag || box.classList.contains('hidden') || pastVideoPlayPending) return;
+    pastVideoPlayPending=true;
+    pastVideoLastPlayAt=Date.now();
+    var p; try{ p=v.play(); }catch(e){ pastVideoPlayPending=false; box.classList.remove('loading'); box.classList.add('paused'); return; }
+    if(p && p.then) p.then(function(){ pastVideoPlayPending=false; },function(){ pastVideoPlayPending=false; });
+    else pastVideoPlayPending=false;
     if(p && p.catch) p.catch(function(){
       if(pastVideoTag!==tag) return;
       if(v.readyState<3){
@@ -1728,6 +1734,8 @@ function tryPlayPastVideo(tag){
       tryPlayPastVideo(pastVideoTag);
     }else if(!box.classList.contains('expanded')){
       setExpanded(true);
+    }else if(Date.now()-pastVideoLastPlayAt<800){
+      return;
     }else{
       pastVideoUserPaused=true;
       v.pause();
