@@ -1631,6 +1631,7 @@ var PAST_VIDEOS = {
 var pastVideoTag = '';
 var pastVideoHiddenTag = '';
 var pastVideoUserPaused = false;
+var pastFallbackActive = false;
 var pastVideoPlayPending = false;
 var pastVideoLastPlayAt = 0;
 function hidePastVideo(){pastFallbackActive=false;
@@ -1669,6 +1670,7 @@ function updatePastVideo(sc){
   v.removeAttribute('poster');
   box.style.backgroundImage='url("'+sceneUrl(sc.img)+'")';
   if(pastVideoTag!==sc.img){
+    pastFallbackActive=false;
     pastVideoTag=sc.img;
     pastVideoUserPaused=false;
     box.classList.add('loading');
@@ -1682,7 +1684,7 @@ function updatePastVideo(sc){
       var vv=$('#pastShortformVideo'), bb=$('#pastShortform'), fb=$('#pastShortformFallback');
       if(!vv || !bb || !fb || bb.classList.contains('hidden')) return;
       if(vv.paused){
-        fb.src='assets/videos/'+tag+'.webp?v=20261213i';
+        pastFallbackActive=true; try{vv.pause();}catch(e){} fb.src='assets/videos/'+tag+'.webp?v=20261213j';
         fb.classList.remove('hidden');
         bb.classList.remove('loading','paused');
       }
@@ -1763,7 +1765,7 @@ function tryPlayPastVideo(tag){
   if(expand) expand.addEventListener('click',function(ev){
     ev.stopPropagation();
     setExpanded(!box.classList.contains('expanded'));
-    if(v.paused){ pastVideoUserPaused=false; tryPlayPastVideo(pastVideoTag); }
+    if(v.paused && !pastFallbackActive){ pastVideoUserPaused=false; tryPlayPastVideo(pastVideoTag); }
   });
   if(backdrop) backdrop.addEventListener('click',function(){ setExpanded(false); });
   document.addEventListener('keydown',function(ev){
@@ -1775,13 +1777,13 @@ function tryPlayPastVideo(tag){
     pastVideoHiddenTag=pastVideoTag;
     hidePastVideo();
   });
-  v.addEventListener('playing',function(){if(pastFallbackActive)return;card.classList.remove('loading','paused');});
+  v.addEventListener('playing',function(){if(pastFallbackActive)return;box.classList.remove('loading','paused');});
   v.addEventListener('canplay',function(){
     if(!v.paused) box.classList.remove('loading');
-    else if(!pastVideoUserPaused && !box.classList.contains('hidden') && eraMode==='past') tryPlayPastVideo(pastVideoTag);
+    else if(!pastFallbackActive && !pastVideoUserPaused && !box.classList.contains('hidden') && eraMode==='past') tryPlayPastVideo(pastVideoTag);
   });
   document.addEventListener('pointerdown',function(){
-    if(v.paused && !pastVideoUserPaused && !box.classList.contains('hidden') && eraMode==='past') tryPlayPastVideo(pastVideoTag);
+    if(v.paused && !pastFallbackActive && !pastVideoUserPaused && !box.classList.contains('hidden') && eraMode==='past') tryPlayPastVideo(pastVideoTag);
   },true);
   v.addEventListener('waiting',function(){ if(!box.classList.contains('hidden')) box.classList.add('loading'); });
   v.addEventListener('error',function(){ box.classList.remove('loading'); box.classList.add('paused'); });
