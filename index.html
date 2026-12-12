@@ -2155,11 +2155,44 @@ function cmpBadge(ctx,label,x,y,F){
   ctx.fillText(label, x+w/2, y+28);
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
 }
+/* 반반 카드: 1795 장면과 2026 사진을 같은 대상끼리 짝지어 준다.
+   도시 → 명소 → 장면 1~4번 순서로, 그 장면에 해당하는 2026 사진 번호(1부터). */
+var CMP_PAIRS = {
+ hanyang: {gw:[1,5,1,4], gj:[1,2,3,4], jn:[1,1,2,4], jm:[1,4,3,5], bc:[4,4,4,3], sk:[1,2,4,1],
+           cd:[1,2,3,4], jo:[1,2,1,4], sl:[1,3,4,2], bs:[1,2,3,4], cg:[2,2,4,5], ns:[2,2,3,4]},
+ gwangju: {gse:[1,2,1,4], gge:[3,1,1,4], ghy:[1,2,3,4], gsa:[1,1,2,3], gpo:[1,2,2,3], gwb:[1,2,3,5],
+           ghw:[1,2,3,1], gsy:[1,2,4,1], gcj:[1,2,3,4], gjs:[1,2,3,2], gsd:[1,2,3,4], ggn:[4,1,2,5]},
+ suwon: {hhg:[1,3,2,5], pdl:[1,2,3,5], jan:[1,2,3,5], bhs:[1,2,3,4], hhm:[1,2,3,5], ymd:[2,1,3,5],
+         sjd:[1,2,4,5], hsw:[1,2,3,5], crm:[1,2,3,4], bnd:[1,2,4,5], swy:[1,2,3,4], msk:[2,3,2,4]},
+ jeonju: {jjg:[1,2,3,4], jpn:[1,2,3,4], jgy:[1,2,3,4], jgk:[3,1,4,4], jhy:[5,2,3,1], jod:[3,1,4,5],
+          jhb:[1,2,2,4], jnm:[1,1,4,5], jjc:[1,2,1,2], jjd:[3,3,4,5], jdk:[1,2,3,1], jws:[2,2,3,5]}
+};
+function cmpPairTable(pl){
+  var city = CMP_PAIRS[CITY];
+  return (city && city[pl.id]) ? city[pl.id] : null;
+}
+/* 1795 장면 번호 → 2026 사진 번호(0부터) */
+function cmpSceneToNow(pl, si){
+  var n = (pl.now && pl.now.photos) ? pl.now.photos.length : 1;
+  var row = cmpPairTable(pl), v = row ? row[si] : 0;
+  if(!(v >= 1 && v <= n)) v = Math.min(si + 1, n);
+  return v - 1;
+}
+/* 2026 사진 번호(0부터) → 그 사진에 해당하는 1795 장면 번호(0부터) */
+function cmpNowToScene(pl, ni){
+  var n = pl.scenes.length;
+  var row = cmpPairTable(pl);
+  if(row){
+    for(var i = 0; i < row.length; i++){ if(row[i] - 1 === ni) return Math.min(i, n - 1); }
+  }
+  return Math.min(ni, n - 1);
+}
 function buildCompareCard(){
   var pl = curPlace;
   if(!pl) return Promise.reject(new Error('no place'));
-  var pi = eraMode==='past' ? curScene : 0;
-  var ni = eraMode==='now' ? curNow : 0;
+  var pi, ni;
+  if(eraMode === 'now'){ ni = Math.min(curNow, (pl.now && pl.now.photos ? pl.now.photos.length : 1) - 1); pi = cmpNowToScene(pl, ni); }
+  else { pi = Math.min(curScene, pl.scenes.length - 1); ni = cmpSceneToNow(pl, pi); }
   var ptag = pl.scenes[pi].img, ntag = pl.id + '_' + (ni+1);
   return Promise.all([loadCover(sceneUrl(ptag)), loadCover(nowUrl(ntag))]).then(function(ims){
     var W = 1080, H = 1350;
