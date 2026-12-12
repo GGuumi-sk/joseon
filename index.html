@@ -2178,6 +2178,11 @@ function cmpSceneToNow(pl, si){
   if(!(v >= 1 && v <= n)) v = Math.min(si + 1, n);
   return v - 1;
 }
+/* 짝 표에 없는 2026 사진(명소의 다섯 번째 '곁풍경' 사진 등)의 1795 장면.
+   도시 → 명소 → 2026 사진 번호 : 1795 장면 번호 */
+var CMP_EXTRA = {
+ jeonju: {jgy:{5:1}}
+};
 /* 2026 사진 번호(0부터) → 그 사진에 해당하는 1795 장면 번호(0부터) */
 function cmpNowToScene(pl, ni){
   var n = pl.scenes.length;
@@ -2185,6 +2190,8 @@ function cmpNowToScene(pl, ni){
   if(row){
     for(var i = 0; i < row.length; i++){ if(row[i] - 1 === ni) return Math.min(i, n - 1); }
   }
+  var ex = CMP_EXTRA[CITY];
+  if(ex && ex[pl.id] && ex[pl.id][ni + 1]) return Math.min(ex[pl.id][ni + 1] - 1, n - 1);
   return Math.min(ni, n - 1);
 }
 function buildCompareCard(){
