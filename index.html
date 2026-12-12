@@ -423,8 +423,8 @@ body:not(.playing) .hud{opacity:0;pointer-events:none;transition:opacity .35s}
 
 /* ---------- 1795 SHORTFORM ---------- */
 .past-shortform{position:absolute;right:12px;top:calc(112px + env(safe-area-inset-top));z-index:12;
-  width:clamp(104px,30vw,168px);aspect-ratio:9/16;overflow:hidden;border-radius:18px;cursor:pointer;
-  border:1px solid rgba(240,206,140,.48);background:#120c08;
+  width:clamp(96px,27vw,140px);aspect-ratio:9/16;overflow:hidden;border-radius:18px;cursor:pointer;
+  border:1px solid rgba(240,206,140,.48);background-color:#120c08;background-size:cover;background-position:center;
   box-shadow:0 18px 42px -18px rgba(0,0,0,.9),0 0 0 4px rgba(255,214,120,.07);
   transition:opacity .3s ease,transform .3s ease}
 .past-shortform video{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
@@ -598,7 +598,7 @@ gtag('config', 'G-WQPE3KXQ1N');
       <div class="spinner" id="spinner" data-t="spinner">풍경을 불러오는 중…</div>
     </div>
     <div id="pastShortform" class="past-shortform hidden" data-testid="pastShortform" aria-label="1795년 움직이는 풍경">
-      <video id="pastShortformVideo" muted loop playsinline preload="none" disablepictureinpicture></video>
+      <video id="pastShortformVideo" autoplay muted defaultmuted loop playsinline preload="none" disablepictureinpicture></video>
       <div class="psf-shade"></div>
       <div id="pastShortformLabel" class="psf-label">1795</div>
       <div class="psf-play" aria-hidden="true">▶</div>
@@ -1583,12 +1583,12 @@ function placeEraBtn(){
 /* Representative places only. The file is requested lazily when that past scene opens,
    so visitors who never enter the place download no video at all. */
 var PAST_VIDEOS = {
-  gw_1:'assets/videos/gw_1.mp4?v=20261213a',
-  jn_1:'assets/videos/jn_1.mp4?v=20261213a',
-  sl_1:'assets/videos/sl_1.mp4?v=20261213a',
-  gse_1:'assets/videos/gse_1.mp4?v=20261213a',
-  ggn_1:'assets/videos/ggn_1.mp4?v=20261213a',
-  gjs_1:'assets/videos/gjs_1.mp4?v=20261213a'
+  gw_1:'assets/videos/gw_1.mp4?v=20261213b',
+  jn_1:'assets/videos/jn_1.mp4?v=20261213b',
+  sl_1:'assets/videos/sl_1.mp4?v=20261213b',
+  gse_1:'assets/videos/gse_1.mp4?v=20261213b',
+  ggn_1:'assets/videos/ggn_1.mp4?v=20261213b',
+  gjs_1:'assets/videos/gjs_1.mp4?v=20261213b'
 };
 var pastVideoTag = '';
 var pastVideoHiddenTag = '';
@@ -1610,11 +1610,12 @@ function updatePastVideo(sc){
   if(!src || eraMode!=='past' || pastVideoHiddenTag===sc.img){ hidePastVideo(); return; }
   box.classList.remove('hidden');
   $('#pastShortformLabel').textContent='1795 · '+(curPlace ? curPlace.short : '');
-  v.poster=sceneUrl(sc.img);
+  v.removeAttribute('poster');
+  box.style.backgroundImage='url("'+sceneUrl(sc.img)+'")';
   if(pastVideoTag!==sc.img){
     pastVideoTag=sc.img;
+    v.preload='auto';
     v.src=src;
-    v.load();
   }
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1623,11 +1624,33 @@ function updatePastVideo(sc){
     box.classList.add('paused');
     return;
   }
+  tryPlayPastVideo(sc.img);
+}
+function tryPlayPastVideo(tag){
+  var box=$('#pastShortform'), v=$('#pastShortformVideo');
+  if(!box || !v || !tag || pastVideoTag!==tag) return;
+  v.muted=true; v.defaultMuted=true; v.playsInline=true;
   box.classList.remove('paused');
-  var playPromise;
-  try{ playPromise=v.play(); }catch(e){ box.classList.add('paused'); return; }
-  if(playPromise && playPromise.catch){
-    playPromise.catch(function(){ if(pastVideoTag===sc.img) box.classList.add('paused'); });
+  var attempt=function(){
+    if(pastVideoTag!==tag || box.classList.contains('hidden')) return;
+    var p; try{ p=v.play(); }catch(e){ box.classList.add('paused'); return; }
+    if(p && p.catch) p.catch(function(){
+      if(pastVideoTag!==tag) return;
+      if(v.readyState<3){
+        v.addEventListener('canplay',function onCan(){
+          v.removeEventListener('canplay',onCan);
+          if(pastVideoTag===tag && !box.classList.contains('paused')) attempt();
+        });
+      }else box.classList.add('paused');
+    });
+  };
+  if(v.readyState>=2) attempt();
+  else{
+    v.addEventListener('loadeddata',function onData(){
+      v.removeEventListener('loadeddata',onData);
+      if(pastVideoTag===tag && !box.classList.contains('paused')) attempt();
+    });
+    attempt();
   }
 }
 (function initPastVideo(){
@@ -1636,9 +1659,7 @@ function updatePastVideo(sc){
   box.addEventListener('click',function(ev){
     ev.stopPropagation();
     if(v.paused){
-      box.classList.remove('paused');
-      var p; try{ p=v.play(); }catch(e){ box.classList.add('paused'); return; }
-      if(p && p.catch) p.catch(function(){ box.classList.add('paused'); });
+      tryPlayPastVideo(pastVideoTag);
     }else{
       v.pause();
       box.classList.add('paused');
@@ -1649,11 +1670,11 @@ function updatePastVideo(sc){
     pastVideoHiddenTag=pastVideoTag;
     hidePastVideo();
   });
+  v.addEventListener('playing',function(){ box.classList.remove('paused'); });
   document.addEventListener('visibilitychange',function(){
     if(document.hidden){ try{ v.pause(); }catch(e){} }
     else if(sceneOpen && eraMode==='past' && pastVideoTag && !box.classList.contains('paused')){
-      var p; try{ p=v.play(); }catch(e){}
-      if(p && p.catch) p.catch(function(){});
+      tryPlayPastVideo(pastVideoTag);
     }
   });
 })();
