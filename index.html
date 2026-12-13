@@ -1749,6 +1749,7 @@ var pastVideoUserPaused = false;
 var pastFallbackActive = false;
 var pastVideoPlayPending = false;
 var pastVideoLastPlayAt = 0;
+var pastVideoOff = false;
 function hidePastVideo(){pastFallbackActive=false;
   var box=$('#pastShortform'), v=$('#pastShortformVideo');
   if(!box || !v) return;
@@ -1764,7 +1765,7 @@ function hidePastVideo(){pastFallbackActive=false;
   }
 }
 function preloadPastVideo(pl){
-  if(!pl || !pl.scenes || !pl.scenes[0]) return;
+  if(pastVideoOff || !pl || !pl.scenes || !pl.scenes[0]) return;
   var tag=pl.scenes[0].img, src=PAST_VIDEOS[tag];
   var v=$('#pastShortformVideo');
   if(!src || !v || pastVideoTag===tag) return;
@@ -1779,7 +1780,7 @@ function updatePastVideo(sc){
   var box=$('#pastShortform'), v=$('#pastShortformVideo');
   if(!box || !v) return;
   var src = sc && PAST_VIDEOS[sc.img];
-  if(!src || eraMode!=='past' || pastVideoHiddenTag===sc.img){ hidePastVideo(); return; }
+  if(!src || eraMode!=='past' || pastVideoOff || pastVideoHiddenTag===sc.img){ hidePastVideo(); return; }
   box.classList.remove('hidden');
   $('#pastShortformLabel').textContent='1795 · '+(curPlace ? curPlace.short : '');
   v.removeAttribute('poster');
@@ -1864,13 +1865,13 @@ function tryPlayPastVideo(tag){
     var fb=$('#pastShortformFallback');
     if(fb && !fb.classList.contains('hidden')){
       if(box.classList.contains('expanded')){
-        pastVideoUserPaused=true; pastFallbackActive=false;
+        pastVideoUserPaused=true; pastVideoOff=true; pastFallbackActive=false;
         fb.classList.add('hidden'); fb.removeAttribute('src');
         try{ v.pause(); }catch(e){}
         box.classList.add('paused');
       }else setExpanded(true);
     }else if(v.paused){
-      pastVideoUserPaused=false;
+      pastVideoUserPaused=false; pastVideoOff=false;
       box.classList.remove('paused');
       tryPlayPastVideo(pastVideoTag);
       (function(tag){ setTimeout(function(){
@@ -1885,7 +1886,7 @@ function tryPlayPastVideo(tag){
     }else if(Date.now()-pastVideoLastPlayAt<800){
       return;
     }else{
-      pastVideoUserPaused=true;
+      pastVideoUserPaused=true; pastVideoOff=true;
       v.pause();
       box.classList.add('paused');
     }
@@ -1901,7 +1902,7 @@ function tryPlayPastVideo(tag){
   });
   if(close) close.addEventListener('click',function(ev){
     ev.stopPropagation();
-    pastVideoUserPaused=true;
+    pastVideoUserPaused=true; pastVideoOff=true;
     pastVideoHiddenTag=pastVideoTag;
     hidePastVideo();
   });
@@ -2239,7 +2240,6 @@ $('#prevPhoto').addEventListener('click',function(){ stepPhoto(-1); });
 
 function exitScene(){
   hidePastVideo();
-  pastVideoHiddenTag='';
   sceneOpen=false;
   eraMode='past'; applyEraChrome();
   $('#sceneScreen').classList.remove('immersive');
