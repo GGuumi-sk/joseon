@@ -185,7 +185,7 @@ body:not(.playing) .hintbar{display:none}
 .scene-card{position:absolute;left:0;right:0;bottom:0;z-index:11;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
   background:linear-gradient(0deg,rgba(9,6,4,.97),rgba(9,6,4,.86) 62%,rgba(9,6,4,.42) 88%,transparent)}
 .scene-card .inner{max-width:840px;margin:0 auto}
-.sc-tabs{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;padding:1px 0;scrollbar-width:none;-ms-overflow-style:none;flex:1;min-width:0}
+.sc-tabs{display:flex;flex-wrap:wrap;gap:5px;overflow:visible;padding:1px 0;scrollbar-width:none;-ms-overflow-style:none;flex:1;min-width:0}
 .sc-tabs::-webkit-scrollbar{display:none}
 .sc-tabs button{flex:none;display:flex;align-items:center;gap:5px;padding:6px 10px 6px 6px;border-radius:99px;
   border:1px solid rgba(240,206,140,.22);background:rgba(255,235,190,.05);color:#d9c9ab;font-size:11.5px;line-height:1.1;white-space:nowrap}
@@ -195,7 +195,7 @@ body:not(.playing) .hintbar{display:none}
 .sc-tabs button.now i{background:linear-gradient(160deg,#f6dc9f,#cf9b43);color:#2a1a08;font-weight:700}
 .sc-tabs button.full:after{content:"✓";font-size:10px;color:#9ed7b6;margin-left:2px}
 .sc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.sc-eyebrow{font-size:10.5px;letter-spacing:.16em;color:var(--gold);opacity:.9;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-eyebrow{font-size:10.5px;letter-spacing:.08em;color:var(--gold);opacity:.9;flex:1 1 auto;min-width:0;white-space:normal;line-height:1.35}
 .sc-count{font-size:11px;color:#e6d3ae;background:rgba(255,225,160,.1);border:1px solid rgba(255,214,120,.22);padding:3px 9px;border-radius:99px;white-space:nowrap;flex:none}
 .sc-fold{width:26px;height:26px;border-radius:8px;border:1px solid rgba(240,206,140,.2);background:rgba(255,235,190,.06);
   color:#e9d7b4;font-size:12px;line-height:1;padding:0;margin-left:6px;flex:none}
@@ -779,7 +779,7 @@ gtag('config', 'G-WQPE3KXQ1N');
       <h1 data-th="startTitle">대한민국 시간여행<em>1795</em></h1>
       <p class="lead" data-th="startLead">정조 19년의 한양(서울)과 광주목(광주), 수원 화성과 전주부 성안을 걸어 다니다가,<br>명소에서 버튼 하나로 2026년의 같은 자리로 건너가 보세요.<br>도시마다 열두 곳 · 1795년 풍경 48장 · 2026년 사진 60장</p>
       <div class="citypick" id="cityPick" role="group" aria-label="도시 선택" data-ta="cityPickAria">
-        <button data-city="hanyang" data-testid="pick-hanyang" aria-pressed="true"><span class="cp-ico">🏯</span><span class="cp-tx"><b>한양 1795 · 서울</b><span class="cp-why">익숙한 서울 아래, 230년 전 왕의 거리</span></span></button>
+        <button data-city="hanyang" data-testid="pick-hanyang" aria-pressed="true"><span class="cp-ico">🏯</span><span class="cp-tx"><b>한양 1795 · 서울</b><span class="cp-why">익숙한 서울 아래, 231년 전 왕의 거리</span></span></button>
         <button data-city="gwangju" data-testid="pick-gwangju" aria-pressed="false"><span class="cp-ico">🌿</span><span class="cp-tx"><b>광주목 1795 · 광주</b><span class="cp-why">무등산 누정과 남도의 맛, 덜 알려져 더 진짜인 곳</span></span></button>
         <button data-city="suwon" data-testid="pick-suwon" aria-pressed="false"><span class="cp-ico">🏰</span><span class="cp-tx"><b>화성유수부 1795 · 수원</b><span class="cp-why">정조의 꿈이 남은 성곽과 야경, 서울에서 한 시간</span></span></button>
         <button data-city="jeonju" data-testid="pick-jeonju" aria-pressed="false"><span class="cp-ico">🌾</span><span class="cp-tx"><b>전주부 1795 · 전주</b><span class="cp-why">조선 왕조의 본향, 비빔밥과 한옥의 도시</span></span></button>
@@ -824,7 +824,7 @@ var CITY_META = {
  locKo:'정조 19년 · 한양(한성부) → 서울', locEn:'Year 19 of King Jeongjo · Hanyang (Hanseongbu) → Seoul',
  shortKo:'한양·서울', shortEn:'Hanyang·Seoul', transitKo:'2026년 서울', transitEn:'Seoul in 2026',
  cmpKo:'한양 1795 · 서울', cmpEn:'Hanyang 1795 · Seoul',
- whyKo:'익숙한 서울 아래, 230년 전 왕의 거리', whyEn:'The Seoul you know — the king’s road 230 years below'},
+ whyKo:'익숙한 서울 아래, 231년 전 왕의 거리', whyEn:'The Seoul you know — the king’s road 231 years below'},
  gwangju: {icon:'🌿', ko:'광주목 1795 · 광주', en:'Gwangju-mok 1795 · Gwangju',
  chipKo:'광주목·광주', chipEn:'Gwangju-mok·Gwangju',
  locKo:'정조 19년 · 광주목 → 광주광역시', locEn:'Year 19 of King Jeongjo · Gwangju-mok → Gwangju',
