@@ -440,7 +440,8 @@ body:not(.playing) .hud{opacity:0;pointer-events:none;transition:opacity .35s}
   color:#26180a;background:linear-gradient(160deg,#f8e2ab,#cf9b43);font-size:20px;padding-left:3px;
   box-shadow:0 10px 26px -10px rgba(0,0,0,.85)}
 .past-shortform.paused .psf-play{display:grid}
-.past-shortform .psf-close{position:absolute;right:6px;top:6px;width:32px;height:32px;padding:0;z-index:3;
+.past-shortform .psf-on{position:absolute;right:12px;top:calc(118px + env(safe-area-inset-top));z-index:41;padding:8px 12px;border-radius:99px;border:1px solid rgba(255,232,180,.55);background:rgba(16,10,6,.72);color:#ffeec4;font-size:12px;font-weight:700;backdrop-filter:blur(5px)}
+.psf-close{position:absolute;right:6px;top:6px;width:32px;height:32px;padding:0;z-index:3;
   border-radius:50%;border:1px solid rgba(255,232,180,.42);background:rgba(16,10,6,.58);
   color:#ffeec4;font-size:16px;line-height:1;backdrop-filter:blur(5px)}
 #sceneScreen:not(.on) .past-shortform,#sceneScreen.immersive .past-shortform{opacity:0;pointer-events:none;transform:translateY(-6px)}
@@ -637,6 +638,7 @@ gtag('config', 'G-WQPE3KXQ1N');
       <button id="pastShortformExpand" class="psf-expand" type="button" aria-label="영상 크게 보기">⛶ 크게</button>
       <button id="pastShortformClose" class="psf-close" type="button" aria-label="움직이는 풍경 닫기">×</button>
     </div>
+    <button id="pastShortformOn" class="psf-on hidden" type="button">▶ 1795 영상 켜기</button>
     <div class="scene-card">
       <div class="inner">
         <div class="sc-nav">
@@ -1780,7 +1782,10 @@ function updatePastVideo(sc){
   var box=$('#pastShortform'), v=$('#pastShortformVideo');
   if(!box || !v) return;
   var src = sc && PAST_VIDEOS[sc.img];
-  if(!src || eraMode!=='past' || pastVideoOff || pastVideoHiddenTag===sc.img){ hidePastVideo(); return; }
+  var onBtn=$('#pastShortformOn');
+  if(!src || eraMode!=='past'){ if(onBtn) onBtn.classList.add('hidden'); hidePastVideo(); return; }
+  if(pastVideoOff || pastVideoHiddenTag===sc.img){ hidePastVideo(); if(onBtn) onBtn.classList.remove('hidden'); return; }
+  if(onBtn) onBtn.classList.add('hidden');
   box.classList.remove('hidden');
   $('#pastShortformLabel').textContent='1795 · '+(curPlace ? curPlace.short : '');
   v.removeAttribute('poster');
@@ -1905,6 +1910,13 @@ function tryPlayPastVideo(tag){
     pastVideoUserPaused=true; pastVideoOff=true;
     pastVideoHiddenTag=pastVideoTag;
     hidePastVideo();
+  });
+  var onBtn=$('#pastShortformOn');
+  if(onBtn) onBtn.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    pastVideoOff=false; pastVideoHiddenTag=''; pastVideoUserPaused=false;
+    onBtn.classList.add('hidden');
+    if(curPlace && curPlace.scenes[curScene]) updatePastVideo(curPlace.scenes[curScene]);
   });
   v.addEventListener('playing',function(){if(pastFallbackActive)return;box.classList.remove('loading','paused');});
   v.addEventListener('canplay',function(){
@@ -2240,6 +2252,7 @@ $('#prevPhoto').addEventListener('click',function(){ stepPhoto(-1); });
 
 function exitScene(){
   hidePastVideo();
+  var onBtn=$('#pastShortformOn'); if(onBtn) onBtn.classList.add('hidden');
   sceneOpen=false;
   eraMode='past'; applyEraChrome();
   $('#sceneScreen').classList.remove('immersive');
