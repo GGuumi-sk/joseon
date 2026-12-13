@@ -1910,6 +1910,7 @@ function tryPlayPastVideo(tag){
     pastVideoUserPaused=true; pastVideoOff=true;
     pastVideoHiddenTag=pastVideoTag;
     hidePastVideo();
+    var onBtn2=$('#pastShortformOn'); if(onBtn2) onBtn2.classList.remove('hidden');
   });
   var onBtn=$('#pastShortformOn');
   if(onBtn) onBtn.addEventListener('click',function(ev){
