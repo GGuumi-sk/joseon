@@ -36,13 +36,19 @@
     jeonju_bibimbap: ['#efe6d4', '#8a9b45', '#b23a22'],
     jeonju_kongnamul: ['#f4eee2', '#cfd18a', '#4f7a3a'],
     jeonju_moju: ['#f0e4cd', '#c9a86a', '#8a5a2a'],
+    busan_pajeon: ['#d8b45a', '#3f7a3a', '#7a4a22'],
+    busan_onjeong_egg: ['#e8ddc8', '#c9a86a', '#6d7a6a'],
+    busan_goldongmyeon: ['#e6dcc0', '#9bb46a', '#b0742a'],
+    busan_dwaeji_gukbap: ['#e9e1d2', '#b8765a', '#4f7a3a'],
+    busan_milmyeon: ['#dcd2b8', '#c9a86a', '#b04a3a'],
+    busan_eomuk: ['#e3bd6a', '#f0d9a0', '#7a8a5a'],
     yukjeon: ['#f0d089', '#b98a35', '#8a5a2a'],
     barley_rice: ['#dfd2a8', '#8a7c46', '#4f7a3a'],
     oritang: ['#6f4b2f', '#33200f', '#4f7a3a'],
     sangchu_twigim: ['#e9c778', '#a5792b', '#4f7a3a'],
     songjeong_tteokgalbi: ['#9b5b33', '#45230f', '#5d7f45']
   };
-  var TOTAL = 24;
+  var TOTAL = 30;
   var KEY = 'ttk_done_v1';
 
   /* ---------- language ---------- */
@@ -55,15 +61,15 @@
       back: '돌아가기', backAria: '주방을 닫고 시간여행으로 돌아가기',
       lang: 'EN', langTitle: 'View in English',
       coll: '요리 도감', collAria: '요리 도감 진행 상황',
-      kicker: '1795년 한양·광주목·수원·전주부 → 2026년 서울·광주·수원·전주',
+      kicker: '1795년 한양·광주목·수원·전주부·동래부 → 2026년 서울·광주·수원·전주·부산',
       title: '한 그릇으로 만나는 시간여행',
       lead: '시대를 고르고, 그 시대 사람들이 먹던 음식을 직접 차려 보세요. 재료와 도구를 순서대로 누르면 솥이 끓어오르고, 마지막에는 한 그릇이 완성됩니다.',
       cityAria: '도시 고르기', eraAria: '시대 고르기', dishesAria: '음식 고르기',
       eraPast: '1795년', eraNow: '2026년',
       eraPastSub: '· 조선의 부엌', eraNowSub: '· 오늘의 부엌',
       eraPastLong: '1795년, 조선의 부엌', eraNowLong: '2026년, 오늘의 부엌',
-      cityHanyang: '한양 · 서울', cityGwangju: '광주목 · 광주', citySuwon: '화성유수부 · 수원', cityJeonju: '전주부 · 전주',
-      lineHanyang: '1795년 한양 · 2026년 서울', lineGwangju: '1795년 광주목 · 2026년 광주광역시', lineSuwon: '1795년 화성유수부 · 2026년 수원시', lineJeonju: '1795년 전주부 · 2026년 전주시',
+      cityHanyang: '한양 · 서울', cityGwangju: '광주목 · 광주', citySuwon: '화성유수부 · 수원', cityJeonju: '전주부 · 전주', cityBusan: '동래부 · 부산',
+      lineHanyang: '1795년 한양 · 2026년 서울', lineGwangju: '1795년 광주목 · 2026년 광주광역시', lineSuwon: '1795년 화성유수부 · 2026년 수원시', lineJeonju: '1795년 전주부 · 2026년 전주시', lineBusan: '1795년 동래부 · 2026년 부산광역시',
       dishesN: '음식 {n}가지',
       flagDone: '완성', flagNew: '도전',
       openDish: '{name} 만들기',
@@ -90,15 +96,15 @@
       back: 'Back', backAria: 'Close the kitchen and return to the travel',
       lang: 'KO', langTitle: '한국어로 보기',
       coll: 'Collection', collAria: 'Dish collection progress',
-      kicker: '1795 Hanyang, Gwangju-mok, Suwon & Jeonju-bu → 2026 Seoul, Gwangju, Suwon & Jeonju',
+      kicker: '1795 Hanyang, Gwangju-mok, Suwon, Jeonju-bu & Dongnae-bu → 2026 Seoul, Gwangju, Suwon, Jeonju & Busan',
       title: 'A time travel in one bowl',
       lead: 'Pick an era and cook what its people ate. Tap the ingredients and tools in order, the pot comes to life, and a finished dish is served at the end.',
       cityAria: 'Choose a city', eraAria: 'Choose an era', dishesAria: 'Choose a dish',
       eraPast: '1795', eraNow: '2026',
       eraPastSub: '· Joseon kitchen', eraNowSub: "· today's kitchen",
       eraPastLong: '1795, a Joseon kitchen', eraNowLong: '2026, a kitchen today',
-      cityHanyang: 'Hanyang · Seoul', cityGwangju: 'Gwangju-mok · Gwangju', citySuwon: 'Hwaseong · Suwon', cityJeonju: 'Jeonju-bu · Jeonju',
-      lineHanyang: '1795 Hanyang · 2026 Seoul', lineGwangju: '1795 Gwangju-mok · 2026 Gwangju', lineSuwon: '1795 Hwaseong Yusubu · 2026 Suwon', lineJeonju: '1795 Jeonju-bu · 2026 Jeonju',
+      cityHanyang: 'Hanyang · Seoul', cityGwangju: 'Gwangju-mok · Gwangju', citySuwon: 'Hwaseong · Suwon', cityJeonju: 'Jeonju-bu · Jeonju', cityBusan: 'Dongnae-bu · Busan',
+      lineHanyang: '1795 Hanyang · 2026 Seoul', lineGwangju: '1795 Gwangju-mok · 2026 Gwangju', lineSuwon: '1795 Hwaseong Yusubu · 2026 Suwon', lineJeonju: '1795 Jeonju-bu · 2026 Jeonju', lineBusan: '1795 Dongnae-bu · 2026 Busan',
       dishesN: '{n} dishes',
       flagDone: 'Done', flagNew: 'To cook',
       openDish: 'Cook {name}',
@@ -183,7 +189,7 @@
         '<div class="tk-brand"><span class="mk">🍲 <span data-tk="brand"></span></span>' +
           '<span class="rule"></span><span class="sb" data-tk="sub"></span></div>' +
         '<div class="tk-tools">' +
-          '<button class="tk-pill tk-coll-pill" id="tkCollPill" type="button"><span data-tk="coll"></span> <b id="tkCollN">0/24</b></button>' +
+          '<button class="tk-pill tk-coll-pill" id="tkCollPill" type="button"><span data-tk="coll"></span> <b id="tkCollN">0/30</b></button>' +
           '<button class="tk-pill" id="tkLang" type="button"></button>' +
         '</div>' +
       '</div>' +
@@ -311,7 +317,8 @@
       '<button type="button" data-city="hanyang" aria-pressed="' + (st.city === 'hanyang') + '">🏯 ' + esc(T('cityHanyang')) + '</button>' +
       '<button type="button" data-city="gwangju" aria-pressed="' + (st.city === 'gwangju') + '">🌿 ' + esc(T('cityGwangju')) + '</button>' +
       '<button type="button" data-city="suwon" aria-pressed="' + (st.city === 'suwon') + '">🏰 ' + esc(T('citySuwon')) + '</button>' +
-      '<button type="button" data-city="jeonju" aria-pressed="' + (st.city === 'jeonju') + '">🌾 ' + esc(T('cityJeonju')) + '</button>';
+      '<button type="button" data-city="jeonju" aria-pressed="' + (st.city === 'jeonju') + '">🌾 ' + esc(T('cityJeonju')) + '</button>' +
+      '<button type="button" data-city="busan" aria-pressed="' + (st.city === 'busan') + '">⚓ ' + esc(T('cityBusan')) + '</button>';
     eras.innerHTML =
       '<button type="button" data-era="past" aria-pressed="' + (st.era === 'past') + '"><span class="n">' + esc(T('eraPast')) + '</span><span>' + esc(T('eraPastSub')) + '</span></button>' +
       '<button type="button" data-era="now" aria-pressed="' + (st.era === 'now') + '"><span class="n">' + esc(T('eraNow')) + '</span><span>' + esc(T('eraNowSub')) + '</span></button>';
@@ -333,7 +340,7 @@
 
     var line = $('#tkEraLine');
     var list = listFor(st.city, st.era);
-    line.textContent = (st.city === 'hanyang' ? T('lineHanyang') : (st.city === 'suwon' ? T('lineSuwon') : (st.city === 'jeonju' ? T('lineJeonju') : T('lineGwangju')))) + ' · ' + T('dishesN', { n: list.length });
+    line.textContent = (st.city === 'hanyang' ? T('lineHanyang') : (st.city === 'suwon' ? T('lineSuwon') : (st.city === 'jeonju' ? T('lineJeonju') : (st.city === 'busan' ? T('lineBusan') : T('lineGwangju'))))) + ' · ' + T('dishesN', { n: list.length });
 
     var box = $('#tkDishes');
     box.setAttribute('aria-label', T('dishesAria'));
@@ -634,7 +641,7 @@
       if (window.__hanyang && typeof window.__hanyang.city === 'function') c = window.__hanyang.city();
       if (window.__hanyang && typeof window.__hanyang.era === 'function') e = window.__hanyang.era();
     } catch (err) {}
-    if (c === 'hanyang' || c === 'gwangju' || c === 'suwon' || c === 'jeonju') st.city = c;
+    if (c === 'hanyang' || c === 'gwangju' || c === 'suwon' || c === 'jeonju' || c === 'busan') st.city = c;
     if (e === 'past' || e === 'now') st.era = e;
   }
 

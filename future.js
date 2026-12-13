@@ -11,7 +11,7 @@
   if (!root) return;
 
   /* ---------------- data ---------------- */
-  var ORDER = ['hanyang', 'gwangju', 'suwon', 'jeonju'];
+  var ORDER = ['hanyang', 'gwangju', 'suwon', 'jeonju', 'busan'];
 
   var CITIES = {
     hanyang: {
@@ -53,6 +53,16 @@
               en: '1795: the south gate of Jeonju’s fortress, linking the offices inside to the markets outside.' },
       now: { ko: '2026년, 사거리 한가운데 남은 성문 너머로 전주 도심이 이어집니다.',
              en: '2026: the gate stands mid-intersection, the modern city spreading behind it.' }
+    },
+    busan: {
+      key: 'busan', place: 'bjs',
+      name: { ko: '동래부·부산', en: 'Dongnae-bu · Busan' },
+      site: { ko: '부산진성 (자성대)', en: 'Busanjin Fortress (Jaseongdae)' },
+      town: { ko: '부산', en: 'Busan' },
+      past: { ko: '1795년, 왜군이 쌓은 성을 둘러 만든 부산진 첨사영. 성 위에서 부산포와 왜관이 내려다보였습니다.',
+              en: '1795: the Busanjin garrison, built around a Japanese fort, looking over the harbour and the Japan compound.' },
+      now: { ko: '2026년, 자성대공원. 옛 성벽 아래로 부산 도심과 항구가 이어집니다.',
+             en: '2026: Jaseongdae Park, with the modern city and harbour below the old wall.' }
     }
   };
 
@@ -183,7 +193,7 @@
       news: '2075년 가상 뉴스', pastK: '1795년 · 시간여행', nowK: '2026년 · 현재',
       mTemp: '예상 기온', mPop: '유동인구 지수', mAuto: '자동화율', mHeri: '전통 보존',
       hint: '각 변수를 낮음·보통·높음 세 단계 중 하나로 맞추면, 그 조합에 맞는 2075 시나리오로 사진과 가상 뉴스·지표가 함께 바뀝니다.',
-      reset: '처음 값으로', detail: '숭례문 이야기 보기 →',
+      reset: '처음 값으로', detail: '이 명소 이야기 보기 →',
       foot: '이 화면의 2075년 풍경과 가상 뉴스는 AI가 상상해 만든 시나리오입니다. 실제 미래 예측이 아닙니다.',
       chip: '2075 미래', startBtn: '🔮 2075 미래 시뮬레이터 · 네 변수로 보는 미래',
       sceneBtn: '🔮 2075 미래 시뮬레이터', loading: '풍경을 불러오는 중…',
@@ -197,7 +207,7 @@
       news: '2075 Future News', pastK: '1795 · time travel', nowK: '2026 · present',
       mTemp: 'Projected temp.', mPop: 'Footfall index', mAuto: 'Automation', mHeri: 'Heritage kept',
       hint: 'Set each variable to low, mid or high, and the photo, future news and figures switch together to the matching 2075 scenario.',
-      reset: 'Reset', detail: 'Read the story →',
+      reset: 'Reset', detail: 'Read the place story →',
       foot: 'The 2075 landscape and headlines here are an AI-imagined scenario, not a real forecast.',
       chip: '2075 Future', startBtn: '🔮 2075 Future Simulator · four variables',
       sceneBtn: '🔮 2075 Future Simulator', loading: 'Loading the landscape…',
