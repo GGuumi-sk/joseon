@@ -627,18 +627,18 @@ gtag('config', 'G-WQPE3KXQ1N');
       <div class="spinner" id="spinner" data-t="spinner">풍경을 불러오는 중…</div>
     </div>
     <div id="pastShortformBackdrop" class="hidden"></div>
-    <div id="pastShortform" class="past-shortform hidden" data-testid="pastShortform" aria-label="1795년 움직이는 풍경">
+    <div id="pastShortform" class="past-shortform hidden" data-testid="pastShortform" aria-label="1795년 움직이는 풍경" data-ta="psfAria">
       <video id="pastShortformVideo" muted defaultmuted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
       <img id="pastShortformFallback" class="psf-fallback hidden" alt="">
       <div class="psf-shade"></div>
       <div id="pastShortformLabel" class="psf-label">1795</div>
-      <div class="psf-hint">눌러서 크게 보기</div>
-      <div class="psf-status" aria-live="polite"><i></i><span>영상 불러오는 중</span></div>
+      <div class="psf-hint" data-t="psfHint">눌러서 크게 보기</div>
+      <div class="psf-status" aria-live="polite"><i></i><span data-t="psfLoading">영상 불러오는 중</span></div>
       <div class="psf-play" aria-hidden="true">▶</div>
       <button id="pastShortformExpand" class="psf-expand" type="button" aria-label="영상 크게 보기">⛶ 크게</button>
-      <button id="pastShortformClose" class="psf-close" type="button" aria-label="움직이는 풍경 닫기">×</button>
+      <button id="pastShortformClose" class="psf-close" type="button" aria-label="움직이는 풍경 닫기" data-ta="psfCloseAria">×</button>
     </div>
-    <button id="pastShortformOn" class="psf-on hidden" type="button">▶ 1795 영상 켜기</button>
+    <button id="pastShortformOn" class="psf-on hidden" type="button" data-t="psfOn">▶ 1795 영상 켜기</button>
     <div class="scene-card">
       <div class="inner">
         <div class="sc-nav">
@@ -922,6 +922,10 @@ ko: {
   eraToNowAria: '2026년 현재 모습 보기', eraToPastAria: '1795년으로 돌아가기',
   spinner: '풍경을 불러오는 중…',
   prevAria: '이전 풍경', nextAria: '다음 풍경',
+  psfAria: '1795년 움직이는 풍경', psfHint: '눌러서 크게 보기', psfLoading: '영상 불러오는 중',
+  psfExpand: '⛶ 크게', psfShrink: '⛶ 작게',
+  psfExpandAria: '영상 크게 보기', psfShrinkAria: '영상 작게 보기', psfCloseAria: '움직이는 풍경 닫기',
+  psfOn: '▶ 1795 영상 켜기',
   eyebrowPast: '시간여행 · {p} · {i}/{n}',
   eyebrowPastS: '{p} · {i}/{n}', eyebrowNowS: '2026 · {i}/{n}',
   eyebrowNow: '2026 · 오늘의 모습 · {i}/{n}',
@@ -1023,6 +1027,10 @@ en: {
   eraToNowAria: 'See Korea today, 2026', eraToPastAria: 'Back to Korea, 1795',
   spinner: 'Loading the view…',
   prevAria: 'Previous view', nextAria: 'Next view',
+  psfAria: 'A moving view of 1795', psfHint: 'Tap to enlarge', psfLoading: 'Loading the video',
+  psfExpand: '⛶ Larger', psfShrink: '⛶ Smaller',
+  psfExpandAria: 'View the video larger', psfShrinkAria: 'View the video smaller', psfCloseAria: 'Close the moving view',
+  psfOn: '▶ Play the 1795 video',
   eyebrowPast: 'Time travel · {p} · {i}/{n}',
   eyebrowPastS: '{p} · {i}/{n}', eyebrowNowS: '2026 · {i}/{n}',
   eyebrowNow: '2026 · today · {i}/{n}',
@@ -1128,6 +1136,16 @@ function applyStatic(){
   var og=document.querySelector('meta[property="og:title"]'); if(og) og.setAttribute('content', isEN() ? 'Korea Time Travel 1795: Hanyang (Seoul) & Gwangju-mok (Gwangju)' : '대한민국 시간여행 1795 : 한양(서울) · 광주목(광주광역시)');
   var ogd=document.querySelector('meta[property="og:description"]'); if(ogd) ogd.setAttribute('content', isEN() ? 'Walk Hanyang (Seoul), Gwangju-mok (Gwangju), Hwaseong (Suwon), Jeonju-bu (Jeonju) and Dongnae-bu (Busan) in 1795 and cross to the same places in 2026. 60 places in five cities · 240 views of 1795 · 300 photos of 2026 · 720 stories.' : '2D 지도 위의 한양(서울), 광주목(광주), 화성유수부(수원), 전주부(전주), 동래부(부산)를 걸어 다니다가, 명소에서 버튼 하나로 2026년의 같은 자리로 건너갑니다. 도시마다 명소 12곳씩 다섯 도시 60곳 · 1795년 풍경 240장 · 2026년 사진 300장 · 이야기 720개.');
   ['#langBtn','#langBtn2','#langBtn3'].forEach(function(sel){ var b=$(sel); if(!b) return; b.textContent=t('langOther'); b.setAttribute('aria-label',t('langOtherAria')); b.title=t('langOtherTitle'); });
+  /* 장면에 들어가기 전 breadcrumb 자리 표시도 현재 언어로 (영문 모드에서 한글이 남지 않게) */
+  var cr=document.getElementById('crumb');
+  if(cr && !sceneOpen) cr.innerHTML=t('crumbPast',{p:cityName()});
+  /* 1795 영상 크게/작게 버튼은 펼침 상태에 따라 문구가 다르므로 상태까지 보고 맞춘다 */
+  var psf=document.getElementById('pastShortform'), psfEx=document.getElementById('pastShortformExpand');
+  if(psf && psfEx){
+    var psfOn=psf.classList.contains('expanded');
+    psfEx.textContent=t(psfOn?'psfShrink':'psfExpand');
+    psfEx.setAttribute('aria-label', t(psfOn?'psfShrinkAria':'psfExpandAria'));
+  }
 }
 function loadEN(){
   if(EN) return Promise.resolve(EN);
@@ -1862,8 +1880,8 @@ function tryPlayPastVideo(tag){
     box.classList.toggle('expanded',!!on);
     if(backdrop) backdrop.classList.toggle('hidden',!on);
     if(expand){
-      expand.textContent=on?'⛶ 작게':'⛶ 크게';
-      expand.setAttribute('aria-label',on?'영상 작게 보기':'영상 크게 보기');
+      expand.textContent=on? t('psfShrink') : t('psfExpand');
+      expand.setAttribute('aria-label', on? t('psfShrinkAria') : t('psfExpandAria'));
     }
   }
   box.addEventListener('click',function(ev){
@@ -2978,6 +2996,6 @@ boot();
 <script src="exhibition.js"></script>
 <script src="journal.js?v=20261213a"></script>
 <script src="kitchen.js?v=20261213a"></script>
-<script src="future.js?v=20261213a"></script>
+<script src="future.js?v=20261214a"></script>
 </body>
 </html>

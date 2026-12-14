@@ -196,6 +196,7 @@
       reset: '처음 값으로', detail: '이 명소 이야기 보기 →',
       foot: '이 화면의 2075년 풍경과 가상 뉴스는 AI가 상상해 만든 시나리오입니다. 실제 미래 예측이 아닙니다.',
       chip: '2075 미래', startBtn: '🔮 2075 미래 시뮬레이터 · 네 변수로 보는 미래',
+      chipAria: '2075 미래 시뮬레이터 열기', chipTitle: '같은 자리의 2075년, 네 변수를 낮음·보통·높음으로 바꿔 보기',
       sceneBtn: '🔮 2075 미래 시뮬레이터', loading: '풍경을 불러오는 중…',
       deg: '℃'
     },
@@ -210,6 +211,7 @@
       reset: 'Reset', detail: 'Read the place story →',
       foot: 'The 2075 landscape and headlines here are an AI-imagined scenario, not a real forecast.',
       chip: '2075 Future', startBtn: '🔮 2075 Future Simulator · four variables',
+      chipAria: 'Open the 2075 future simulator', chipTitle: 'The same spot in 2075 — set four variables to low, mid or high',
       sceneBtn: '🔮 2075 Future Simulator', loading: 'Loading the landscape…',
       deg: '°C'
     }
@@ -547,6 +549,8 @@
     if (chip) {
       var tx = chip.querySelector('.ex-tx');
       if (tx) tx.textContent = LANG === 'ko' ? '2075 미래' : '2075 Future';
+      chip.setAttribute('aria-label', T('chipAria'));
+      chip.title = T('chipTitle');
     }
     var st = document.getElementById('futureEntryStart');
     if (st) st.textContent = T('startBtn');
@@ -817,7 +821,11 @@
     if ('MutationObserver' in window) {
       new MutationObserver(function () {
         var l = pageLang();
-        if (l !== LANG) { LANG = l; if (root.classList.contains('open')) refreshLang(); }
+        if (l !== LANG) {
+          LANG = l;
+          if (root.classList.contains('open')) refreshLang();
+          else syncEntryLabels();
+        }
       }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     }
 
