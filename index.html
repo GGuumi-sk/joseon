@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#120c08">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="시간여행 1795">
 <title id="docTitle">대한민국 시간여행 1795 · 한양(서울) · 광주목(광주) · 화성유수부(수원) · 전주부(전주) · 동래부(부산)</title>
 <meta name="description" content="정조 19년(1795)의 한양(지금의 서울), 광주목(지금의 광주광역시), 화성유수부(지금의 수원), 전주부(지금의 전주), 동래부(지금의 부산)를 걸어 다니다가, 명소에서 버튼 하나로 2026년의 같은 자리로 건너가는 시간여행. 도시마다 명소 12곳씩 다섯 도시 60곳, 1795년 풍경 240장 · 2026년 사진 300장 · 역사 이야기 720개.">
 <meta property="og:title" content="대한민국 시간여행 1795 : 한양(서울) · 광주목(광주) · 화성유수부(수원) · 전주부(전주) · 동래부(부산)">
@@ -525,6 +531,26 @@ html[lang="en"] #start .legal-line .nav-en,html[lang="en"] .bk-legal .nav-en{dis
 .bk-legal{margin:12px 0 0;text-align:center;font-size:11px;line-height:1.8;color:var(--dim2,#9d8a6e)}
 .bk-legal a{color:var(--dim,#b9a488);text-decoration:underline;text-underline-offset:2px}
 .bk-legal a:hover{color:var(--gold2,#e6bd68)}
+/* ---------- 홈 화면에 추가 안내 배너 ---------- */
+#start .ahb{text-align:left;margin:14px auto 0;max-width:360px;padding:12px 13px;border:1px solid rgba(230,189,104,.34);border-radius:16px;background:rgba(24,16,10,.86);box-shadow:0 10px 26px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:8px;word-break:keep-all}
+.ahb[hidden]{display:none}
+.ahb-top{display:flex;align-items:center;gap:10px}
+.ahb-ico{flex:0 0 auto;width:40px;height:40px;border-radius:11px;overflow:hidden;border:1px solid rgba(230,189,104,.35);background:#120c08}
+.ahb-ico img{display:block;width:100%;height:100%}
+.ahb-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.35}
+.ahb-txt b{font-size:13.5px;font-weight:700;color:#ffe9bd;letter-spacing:-.01em}
+.ahb-txt small{font-size:11px;color:#b9a685}
+.ahb-x{flex:0 0 auto;width:28px;height:28px;border-radius:9px;border:1px solid rgba(230,189,104,.3);background:rgba(255,235,190,.07);color:#d9c7a6;font-size:11px;font-weight:800;display:grid;place-items:center;line-height:1}
+.ahb-steps{font-size:12px;line-height:1.7;color:#e7d6b6;background:rgba(255,235,190,.06);border:1px solid rgba(230,189,104,.2);border-radius:11px;padding:8px 10px}
+.ahb-steps b{color:#fff3d8;font-weight:700}
+.ahb-share{display:inline-grid;place-items:center;width:17px;height:17px;vertical-align:-3px;margin:0 2px;border-radius:5px;background:rgba(255,235,190,.1);border:1px solid rgba(230,189,104,.35);font-size:10px;font-weight:900;line-height:1;color:#ffe9bd}
+.ahb-alt{font-size:10px;font-weight:600;color:#b9a685;opacity:.8;margin:0 1px;white-space:nowrap}
+.ahb-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ahb-go{flex:1 1 auto;padding:9px 13px;border:0;border-radius:11px;background:linear-gradient(180deg,#f2d18e,#d9a84e);color:#2a1a0a;font-size:13px;font-weight:800}
+.ahb-go[hidden]{display:none}
+.ahb-dismiss{display:flex;align-items:center;gap:4px;font-size:11px;color:#a89879;margin-left:auto}
+.ahb-dismiss button{border:0;background:none;font-size:11px;font-weight:700;color:#c8b694;padding:3px 4px;border-radius:6px;text-decoration:underline;text-underline-offset:2px}
+.ahb-dismiss button:active{background:rgba(255,235,190,.1)}
 </style>
 <link rel="stylesheet" href="exhibition.css">
 <link rel="stylesheet" href="journal.css?v=20261205b">
@@ -787,6 +813,26 @@ gtag('config', 'G-WQPE3KXQ1N');
       </div>
       <button class="btn" id="startBtn" data-testid="startBtn" data-t="startBtn">여행 시작하기</button>
       <button class="btn ghost hidden" id="continueBtn" data-t="startContinue">이어서 걷기</button>
+      <!-- 홈 화면에 추가 안내 (앱 모드로 열려 있거나 오늘/다시 보지 않기를 고르면 숨김) -->
+      <section class="ahb" id="ahbBanner" aria-label="홈 화면에 추가 안내" hidden>
+        <div class="ahb-top">
+          <span class="ahb-ico" aria-hidden="true"><img src="icons/apple-touch-icon.png" alt="" width="40" height="40"></span>
+          <div class="ahb-txt">
+            <b id="ahbTitle">대한민국 시간여행 1795를 홈 화면에 두기</b>
+            <small id="ahbSub">주소 없이 한 번에, 지도로 바로 걷기</small>
+          </div>
+          <button class="ahb-x" id="ahbClose" type="button" aria-label="오늘은 안 볼게요" title="오늘은 안 볼게요">✕</button>
+        </div>
+        <div class="ahb-steps" id="ahbSteps"></div>
+        <div class="ahb-actions">
+          <button class="ahb-go" id="ahbGo" type="button" hidden>홈 화면에 추가</button>
+          <div class="ahb-dismiss">
+            <button type="button" id="ahbToday">오늘은 그만 보기</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" id="ahbNever">다시 보지 않기</button>
+          </div>
+        </div>
+      </section>
       <button class="btn ghost ex-entry" id="exEntryStart" data-testid="exEntryStart" data-t="exEntry">🎨 특별전시관 · 조선의 한, 현대미술로</button>
       <button class="btn ghost jn-entry" id="journalEntryStart" data-testid="journalEntryStart">✍️ 사색의 방 · 여백의 일기</button>
       <button class="btn ghost tk-entry" id="kitchenEntryStart" data-testid="kitchenEntryStart">🍲 시간여행 주방 · 1795·2026 요리</button>
@@ -2997,5 +3043,137 @@ boot();
 <script src="journal.js?v=20261213a"></script>
 <script src="kitchen.js?v=20261213a"></script>
 <script src="future.js?v=20261214a"></script>
+<script>
+/* 홈 화면에 추가 안내 (manifest + 배너) — 대한민국 시간여행 1795 */
+(function(){
+  'use strict';
+  var KEY = 'joseon_install_v1';
+  var banner = document.getElementById('ahbBanner');
+  if (!banner) return;
+  var stepsEl = document.getElementById('ahbSteps');
+  var goBtn = document.getElementById('ahbGo');
+  var closeBtn = document.getElementById('ahbClose');
+  var deferred = null;
+
+  var KO_TXT = {
+    aria: '홈 화면에 추가 안내',
+    title: '대한민국 시간여행 1795를 홈 화면에 두기',
+    sub: '주소 없이 한 번에, 지도로 바로 걷기',
+    x: '오늘은 안 볼게요',
+    today: '오늘은 그만 보기',
+    never: '다시 보지 않기',
+    go: '홈 화면에 추가',
+    ios: 'Safari 아래 <b>공유</b> 버튼 <span class="ahb-share" aria-hidden="true">↑</span> → <b>‘홈 화면에 추가’</b> → <b>‘추가’</b>를 누르면 돼요.',
+    androidPrompt: '아래 버튼을 누르면 폰 바탕에 시간여행 아이콘이 생겨요.',
+    androidManual: 'Chrome 오른쪽 위 <b>⋮</b> 메뉴 → <b>‘홈 화면에 추가’</b><span class="ahb-alt">(기기에 따라 ‘앱 설치’)</span>를 누르면 돼요.',
+    desktop: '주소창 오른쪽 <b>아이콘</b> 또는 브라우저 메뉴 → <b>‘홈 화면에 추가’</b>를 누르면 돼요.'
+  };
+  var EN_TXT = {
+    aria: 'Add to Home Screen guide',
+    title: 'Put Korea Time Travel 1795 on your Home Screen',
+    sub: 'No address bar — walk straight to the map',
+    x: 'Not today',
+    today: 'Hide for today',
+    never: 'Don’t show again',
+    go: 'Add to Home Screen',
+    ios: 'Tap the <b>Share</b> button <span class="ahb-share" aria-hidden="true">↑</span> at the bottom of Safari → <b>‘Add to Home Screen’</b> → <b>‘Add’</b>.',
+    androidPrompt: 'Tap the button below and the time-travel icon lands on your home screen.',
+    androidManual: 'Chrome <b>⋮</b> menu at the top right → <b>‘Add to Home screen’</b><span class="ahb-alt">(may say ‘Install app’ on some devices)</span>.',
+    desktop: 'The <b>icon</b> at the right of the address bar, or the browser menu → <b>‘Add to Home screen’</b>.'
+  };
+
+  function kstToday(){
+    try{
+      var parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());
+      var o = {};
+      for (var i=0;i<parts.length;i++) o[parts[i].type] = parts[i].value;
+      var ymd = o.year + '-' + o.month + '-' + o.day;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd;
+    }catch(e){}
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+  }
+  function isEN(){ return document.documentElement.getAttribute('lang') === 'en'; }
+  function isStandalone(){
+    try{
+      if (navigator.standalone === true) return true;
+      if (window.matchMedia){
+        if (matchMedia('(display-mode: standalone)').matches) return true;
+        if (matchMedia('(display-mode: fullscreen)').matches) return true;
+        if (matchMedia('(display-mode: minimal-ui)').matches) return true;
+      }
+    }catch(e){}
+    return false;
+  }
+  function loadMemo(){
+    try{ var o = JSON.parse(window.localStorage.getItem(KEY) || 'null'); return (o && typeof o === 'object') ? o : {}; }
+    catch(e){ return {}; }
+  }
+  function saveMemo(o){ try{ window.localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+  function isIOSDevice(){
+    var ua = navigator.userAgent || '';
+    if (/iphone|ipad|ipod/i.test(ua)) return true;
+    return /macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+  }
+  function isAndroidDevice(){ return /android/i.test(navigator.userAgent || ''); }
+  function render(){
+    var memo = loadMemo();
+    if (isStandalone() || memo.perm || (memo.until && memo.until >= kstToday())){ banner.hidden = true; return; }
+    var t = isEN() ? EN_TXT : KO_TXT;
+    banner.setAttribute('aria-label', t.aria);
+    document.getElementById('ahbTitle').textContent = t.title;
+    document.getElementById('ahbSub').textContent = t.sub;
+    closeBtn.setAttribute('aria-label', t.x); closeBtn.title = t.x;
+    document.getElementById('ahbToday').textContent = t.today;
+    document.getElementById('ahbNever').textContent = t.never;
+    goBtn.textContent = t.go;
+    var steps = '', canPrompt = false;
+    if (isIOSDevice()){ steps = t.ios; }
+    else if (deferred && typeof deferred.prompt === 'function'){ steps = t.androidPrompt; canPrompt = true; }
+    else if (isAndroidDevice()){ steps = t.androidManual; }
+    else { steps = t.desktop; }
+    stepsEl.innerHTML = steps;
+    goBtn.hidden = !canPrompt;
+    banner.hidden = false;
+  }
+  function dismiss(kind){
+    if (kind === 'never') saveMemo({perm:true});
+    else saveMemo({until:kstToday()});
+    banner.hidden = true;
+  }
+  closeBtn.addEventListener('click', function(){ dismiss('today'); });
+  document.getElementById('ahbToday').addEventListener('click', function(){ dismiss('today'); });
+  document.getElementById('ahbNever').addEventListener('click', function(){ dismiss('never'); });
+  goBtn.addEventListener('click', function(){
+    if (!deferred) return;
+    var ev = deferred; deferred = null;
+    try{
+      ev.prompt();
+      if (ev.userChoice && typeof ev.userChoice.then === 'function'){
+        ev.userChoice.then(function(choice){
+          if (choice && choice.outcome === 'accepted'){ saveMemo({perm:true}); banner.hidden = true; }
+          else render();
+        }).catch(function(){});
+      }
+    }catch(e){ render(); }
+  });
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; render(); });
+  window.addEventListener('appinstalled', function(){ deferred = null; saveMemo({perm:true}); banner.hidden = true; });
+  try{
+    var mo = new MutationObserver(function(){ render(); });
+    mo.observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+  }catch(e){}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);
+  else render();
+  window.addEventListener('load', render);
+
+  /* 홈 화면 추가(설치형 웹앱) — 서비스 워커는 네트워크를 그대로 쓰는 최소 버전, /joseon/ 범위에서만 등록 */
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
+    window.addEventListener('load', function(){
+      try{ navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(function(){}); }catch(e){}
+    });
+  }
+})();
+</script>
 </body>
 </html>
