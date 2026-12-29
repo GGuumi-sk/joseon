@@ -1,0 +1,679 @@
+{
+ "title": {
+  "ko": "당연하지 않은 빛",
+  "en": "Uncommon Light"
+ },
+ "subtitle": {
+  "ko": "갈망과 무던함 사이, 1795 · 1980 · 2026",
+  "en": "Between Longing and Indifference · 1795 · 1980 · 2026"
+ },
+ "kicker": {
+  "ko": "특별전시 · 갈망과 무던함 사이, 1795 · 1980 · 2026",
+  "en": "Special Exhibition · Between Longing and Indifference, 1795 · 1980 · 2026"
+ },
+ "lead": {
+  "ko": "조선의 신분제 아래에서 사람들은 태어나면서부터 벗어날 수 없는 선을 받았고, 1980년의 광주와 군부정권의 밤에는 그 선을 깨뜨리려던 사람들이 그 자리에서 목숨을 걸었습니다. 그렇게 1795년의 갈망과 1980년의 열망을 지나 2026년에 이른 자유는, 이제 공기처럼 아무렇지 않게 흘려보내지고 있습니다. 이 전시는 그 모순을 스무 점의 현대미술로 마주합니다 — 보이지 않는 선, 새벽을 뚫는 이름들, 너무 가벼운 공기, 두 시대의 조우, 그리고 당연하지 않은 빛.",
+  "en": "Under the status order of Joseon, people were handed at birth a line they could not step out of. In Gwangju in May 1980 and through the nights of military rule, those who tried to break that line risked everything where they stood. The freedom that came through the longing of 1795 and the hope of 1980 reached 2026 — and now it is let go by like air, without a second thought. This exhibition meets that contradiction in twenty contemporary works: Invisible Lines, Names Through Dawn, Air Without Weight, When Two Eras Meet, and Uncommon Light."
+ },
+ "notice": {
+  "ko": "본 전시의 20점은 AI가 조선의 신분제·한국 현대사·2026년의 일상을 현대미술로 해석해 새롭게 창작한 오리지널 작품입니다. 실존 작가의 작품을 모방하거나 도용하지 않았으며, 역사적 사건은 폭력적 장면 없이 빛과 재료의 은유로 다룹니다.",
+  "en": "All 20 works in this exhibition are original pieces created by AI, reinterpreting the status order of Joseon, modern Korean history and everyday life in 2026 through contemporary art. No existing artist’s work has been copied or reproduced, and historical events are addressed through metaphor of light and material, without scenes of violence."
+ },
+ "meta": [
+  {
+   "ko": "오리지널 작품 20점",
+   "en": "20 original works"
+  },
+  {
+   "ko": "5부 · AI 도슨트 해설",
+   "en": "5 parts · AI docent"
+  },
+  {
+   "ko": "빛 설치 · 유리 · 프리즘 · 거울",
+   "en": "Light installation · glass · prism · mirror"
+  }
+ ],
+ "note": {
+  "label": {
+   "ko": "온라인 특별전시",
+   "en": "ONLINE SPECIAL EXHIBITION"
+  },
+  "text": {
+   "ko": "어두운 방에 남은 한 줄기 빛처럼, 오늘의 자유는 누군가의 갈망 위에 서 있다.",
+   "en": "Like a single beam left in a dark room, today’s freedom stands on someone’s longing."
+  },
+  "foot": {
+   "ko": "20점 · 온라인 특별전시",
+   "en": "20 works · online special exhibition"
+  }
+ },
+ "docKeys": [
+  "view",
+  "context",
+  "contrast",
+  "question"
+ ],
+ "labels": {
+  "ko": {
+   "s1": "작품 시선",
+   "s2": "시대의 맥락",
+   "s3": "숨은 대비",
+   "s4": "오늘의 질문"
+  },
+  "en": {
+   "s1": "Viewing the Work",
+   "s2": "Context of the Era",
+   "s3": "Hidden Contrast",
+   "s4": "A Question for Today"
+  }
+ },
+ "themes": [
+  {
+   "id": "t1",
+   "ko": "보이지 않는 선",
+   "en": "Invisible Lines",
+   "sub": {
+    "ko": "신분제가 그어 둔 보이지 않는 경계 — 태어난 순간 정해진 선",
+    "en": "The invisible boundary of the status order — a line fixed at birth"
+   }
+  },
+  {
+   "id": "t2",
+   "ko": "새벽을 뚫는 이름들",
+   "en": "Names Through Dawn",
+   "sub": {
+    "ko": "5·18, 그리고 군부정권의 밤 — 잃어버린 것들과 지켜낸 빛",
+    "en": "May 1980 and the nights of military rule — what was lost, and the light that was kept"
+   }
+  },
+  {
+   "id": "t3",
+   "ko": "너무 가벼운 공기",
+   "en": "Air Without Weight",
+   "sub": {
+    "ko": "2026년, 자유는 공기처럼 가벼워졌다 — 무감각·스크롤·열린 문 앞의 권태",
+    "en": "In 2026 freedom has grown as light as air — numbness, scrolling, and ennui before an open door"
+   }
+  },
+  {
+   "id": "t4",
+   "ko": "두 시대의 조우",
+   "en": "When Two Eras Meet",
+   "sub": {
+    "ko": "1795의 갈망, 1980의 열망이 2026의 자유와 마주한 순간 — 경이와 환희",
+    "en": "When the longing of 1795 and the hope of 1980 meet the freedom of 2026 — wonder and delight"
+   }
+  },
+  {
+   "id": "t5",
+   "ko": "당연하지 않은 빛",
+   "en": "Uncommon Light",
+   "sub": {
+    "ko": "오늘의 우리에게 남기는 조용하지만 묵직한 질문과 여운",
+    "en": "A quiet, weighty question and lingering resonance for us today"
+   }
+  }
+ ],
+ "works": [
+  {
+   "id": "f01",
+   "no": 1,
+   "theme": "t1",
+   "img": "assets/exhibition-freedom/f01.webp",
+   "ko": {
+    "title": "네 개의 벽, 하나의 하늘",
+    "medium": "빛 설치 · 초투명 유리 · 알루미늄 프레임",
+    "line": "투명한 벽 안에서도 하늘은 끝내 손이 닿지 않았다.",
+    "docent": {
+     "view": "얇은 검은 프레임에 끼운 네 장의 유리벽, 그 위로 뚜껑처럼 덮인 사각의 하늘. 벽은 보이지 않을 만큼 맑은데, 공기는 안과 밖이 서로 다른 것처럼 멈춰 서 있습니다. 빛만이 프레임의 그림자를 바닥에 길게 밀어 놓습니다.",
+     "context": "조선의 신분은 유리벽과 닮아 있었습니다. 양반·중인·상민·천민, 그리고 서얼과 노비. 태어난 집안이 과거 응시 자격을, 오를 수 있는 관직을, 결혼 상대를, 심지어 입는 옷의 빛까지 정해 두었습니다. 벽에는 금이 가지 않았고, 그래서 사람들은 그 벽이 없다고 믿기 어려웠습니다.",
+     "contrast": "이 작품은 한복도, 기와도 쓰지 않았습니다. 국제 현대미술의 가장 적은 어휘 — 투명한 판과 프레임 — 만으로 ‘막히는 감각’을 번역했습니다. 막는 것이 보이지 않을수록 더 단단합니다.",
+     "question": "오늘 우리가 서 있는 이 유리 상자에는 어떤 이름이 붙어 있을까요. 그리고 우리는 그것을 벽이라고 부르고 있을까요."
+    }
+   },
+   "en": {
+    "title": "Four Walls, One Sky",
+    "medium": "Light installation, ultra-clear glass, aluminium frame",
+    "line": "Even behind transparent walls, the sky stayed out of reach.",
+    "docent": {
+     "view": "Four clear glass walls held in thin black frames, topped by a square lid of sky. The walls are so transparent they nearly disappear, yet the air on either side seems to stand still. Only light moves, pushing the shadow of the frame long across the floor.",
+     "context": "Status in Joseon resembled a glass wall. Yangban, chungin, commoners and the low-born, secondary sons and the enslaved: the house you were born into fixed the examinations you could sit, the offices you could reach, whom you could marry — even the colour of cloth you might wear. The wall never cracked, so people could hardly believe it was not there.",
+     "contrast": "The work uses no hanbok, no roof tiles. With the sparest vocabulary of international contemporary art — a transparent pane and a frame — it translates the sensation of being blocked. What blocks you invisibly is the hardest of all.",
+     "question": "What name is written on the glass box we stand in today — and do we even call it a wall?"
+    }
+   }
+  },
+  {
+   "id": "f02",
+   "no": 2,
+   "theme": "t1",
+   "img": "assets/exhibition-freedom/f02.webp",
+   "ko": {
+    "title": "태어난 날 그어진 선",
+    "medium": "흑연 · 석판 · 벽면 드로잉",
+    "line": "선 하나가 사람의 키를 잴 듯 벽을 가로지른다. 그 선 위로는 몇 센티미터밖에 열려 있지 않다.",
+    "docent": {
+     "view": "엄청난 흰 벽을 가로지르는, 손톱만큼 가느다란 흑연의 선 하나. 한가운데에서 선은 고작 몇 센티미터 위로 계단처럼 올라갔다가 다시 이어집니다. 바닥에는 그 선을 다 읽어 낸 듯 조그마한 석판 한 덩이만 놓여 있습니다.",
+     "context": "조선 사람들이 받은 허가는 종종 몇 센티미터짜리였습니다. 서얼은 문과에 오를 수 없었고, 노비는 호적이 바뀌기 전까지 이름을 스스로 고를 수 없었고, 과부는 다시 시집갈 수 없었습니다. 그 선은 1894년 갑오개혁이 지우기 시작할 때까지 거의 삼백 년 가까이 같은 자리에 있었습니다.",
+     "contrast": "아그네스 마틴의 격자와 솔 르윗의 벽면 드로잉을 떠올리게 하는 이 선은 장식이 아니라 규칙입니다. 현대미술은 선 하나로도 권력을 그립니다 — 선의 위와 아래가 다른 세계가 되는 순간, 그것은 이미 제도입니다.",
+     "question": "태어난 순간 정해진 선이 오늘도 어딘가에 남아 있다면, 우리는 그 선을 넘어 본 적이 있습니까. 아니면 보지 못한 채 그 위에 서 있습니까."
+    }
+   },
+   "en": {
+    "title": "The Line Drawn at Birth",
+    "medium": "Graphite, slate, wall drawing",
+    "line": "A single line runs across the wall as if measuring a person’s height. Only a few centimetres are open above it.",
+    "docent": {
+     "view": "Across an immense white wall runs one hair-thin line of graphite. At its centre the line steps upward a few centimetres like a stair and carries on. On the floor sits a single small slab of slate, as if it had read the line to the end.",
+     "context": "What Joseon people were permitted was often only a few centimetres wide. Secondary sons could not rise through the civil examinations; the enslaved could not choose their own names until the register was rewritten; widows could not remarry. The line stayed in place for nearly three centuries, until the Gabo Reform of 1894 began to erase it.",
+     "contrast": "A line recalling Agnes Martin’s grids or Sol LeWitt’s wall drawings is not ornament here but rule. Contemporary art can draw power with a single line: the moment above and below become two different worlds, it is already an institution.",
+     "question": "If a line fixed at birth still runs somewhere today, have we ever stepped over it — or do we stand on it without seeing?"
+    }
+   }
+  },
+  {
+   "id": "f03",
+   "no": 3,
+   "theme": "t1",
+   "img": "assets/exhibition-freedom/f03.webp",
+   "ko": {
+    "title": "유리 너머의 손",
+    "medium": "반투명 아크릴 · 거울 · LED",
+    "line": "손끝이 닿기까지, 아직 한 뼘.",
+    "docent": {
+     "view": "어두운 방에 마주 선 두 장의 반투명 판. 한쪽은 따뜻한 호박빛, 다른 쪽은 푸른 흰빛입니다. 빛을 등지고 판 안에 비친 두 손은 서로를 향해 열려 있지만, 손끝 사이의 틈은 끝내 좁혀지지 않습니다. 검은 거울 바닥이 그 간격을 두 번, 세 번 되비춥니다.",
+     "context": "조선의 남녀는 흔히 혼례 당일에야 처음 얼굴을 마주했습니다. 부부가 된 뒤에도 남편은 사랑채에, 아내는 안채에 머물렀고, 내외법은 두 사람이 드나드는 문까지 갈라 놓았습니다. 가까이 있으되 닿을 수 없는 것 — 그것이 그 시대의 거리였습니다.",
+     "contrast": "두 사람은 온전한 몸으로 그리지 않았습니다. 빛과 그림자, 반투명한 판 위의 흔적으로만 남겨 두었을 때 ‘닿지 못함’은 어느 시대의 것이든 같은 모양이 됩니다. 현대미술은 손가락 하나 그리지 않고도 그리움을 만듭니다.",
+     "question": "가장 가까이 있는 사람에게 닿지 못했던 것은 어느 시대의 일일까요. 오늘 우리가 화면 너머로 내미는 그 손은, 무엇에 닿고 있습니까."
+    }
+   },
+   "en": {
+    "title": "A Hand Beyond the Glass",
+    "medium": "Frosted acrylic, mirror, LED",
+    "line": "One palm’s width short of touch.",
+    "docent": {
+     "view": "Two frosted panels face each other in a dark room: one lit warm amber, the other cool white. From behind each pane, the shadow of an open hand reaches toward the other. The gap between the fingertips never closes. A black mirror floor returns that distance two, three times over.",
+     "context": "Men and women of Joseon often first saw each other on their wedding day. Even as husband and wife they kept to different quarters — he in the outer hall, she in the inner rooms — and the rule of naeoe separated even the doors they walked through. Close, and unable to touch: that was the distance of that age.",
+     "contrast": "Neither figure is drawn in full. Kept only as light, shadow and a trace on a translucent sheet, ‘not reaching’ takes the same shape in any century. Contemporary art can make longing without drawing a single finger.",
+     "question": "Not being able to touch the nearest person — in which age was that true? And the hand we extend across a screen today: what is it touching?"
+    }
+   }
+  },
+  {
+   "id": "f04",
+   "no": 4,
+   "theme": "t1",
+   "img": "assets/exhibition-freedom/f04.webp",
+   "ko": {
+    "title": "닿지 못하는 하늘",
+    "medium": "석고 · 군청 안료 · 거울 연못",
+    "line": "하늘은 머리 위에 있는데, 사람은 고개를 숙여야만 볼 수 있었다.",
+    "docent": {
+     "view": "거대한 회벽 높은 곳에 손바닥만 한 사각 창이 하나 뚫려 있습니다. 올려다보면 눈이 부시고, 고개를 내리면 어느새 바닥의 검은 물 위에 푸른 하늘 한 조각이 떠 있습니다. 하늘은 위에 있으면서 발밑에만 고이고, 방의 나머지는 모두 그림자입니다.",
+     "context": "조선의 신분 질서는 하늘에 가깝다는 말을 좋아했습니다. 임금은 하늘의 아들로 불렸고, 양반의 옷은 하늘의 색에 가까워야 했습니다. 그러나 높은 담 안의 하늘은 뜻을 세운 사람에게도 좀처럼 열리지 않았습니다. 유배지의 선비는 사방이 산과 바다로 닫힌 하늘을 올려다보며 시를 썼습니다.",
+     "contrast": "군청(群靑)은 조선의 푸른빛이자 서양 회화에서 가장 비싼 안료였습니다. 이 작품은 그 색을 오직 거울에만 담았습니다. 하늘을 벽에 그리지 않고 바닥에 떨어뜨린 것은, 그 시대의 하늘이 올려다보는 것이라기보다 가질 수 없는 것이었기 때문입니다.",
+     "question": "당신이 오늘 올려다본 하늘은, 누구에게나 같은 높이에 있었습니까."
+    }
+   },
+   "en": {
+    "title": "The Sky Out of Reach",
+    "medium": "Plaster, ultramarine pigment, mirror pool",
+    "line": "The sky was overhead, yet people could only see it by bowing.",
+    "docent": {
+     "view": "High in a huge plaster wall, a single square window the size of a palm. Looking up at it blinds the eye; lower your gaze, and a blue piece of sky is floating on the black water at your feet. The sky stays overhead, yet it gathers only below — and all the rest of the room is shadow.",
+     "context": "The order of Joseon liked to speak of what was close to heaven. The king was called the son of heaven, and the robes of the yangban were meant to sit close to heaven’s colour. Yet inside high walls the sky rarely opened even to the ambitious; in exile, scholars looked up at a sky closed on every side by mountain and sea, and wrote poems.",
+     "contrast": "Ultramarine was Joseon’s blue and also the costliest pigment of Western painting. Here the colour is kept only in reflection. Dropping the sky onto the floor instead of painting it on the wall is deliberate: in that age the sky was less something to look up at than something one could not possess.",
+     "question": "The sky you looked up at today — was it at the same height for everyone?"
+    }
+   }
+  },
+  {
+   "id": "f05",
+   "no": 5,
+   "theme": "t2",
+   "img": "assets/exhibition-freedom/f05.webp",
+   "ko": {
+    "title": "빈 의자들의 초상",
+    "medium": "설치 · 빈 의자 · 그림자 · 촛불",
+    "line": "사람이 앉아 있던 자리만 남아, 벽에 초상처럼 걸렸다.",
+    "docent": {
+     "view": "커다란 어둠 속에 나무 의자들이 수백 개, 제각기 다른 각도로 놓여 있습니다. 낮게 깔린 빛 한 줄기가 의자들의 긴 그림자를 벽에 밀어 올립니다. 의자 사이사이 작은 촛불 몇 개가 켜져 있고, 아무도 앉지 않을 자리에 그 불빛만 남아 있습니다.",
+     "context": "1980년 5월, 광주. 계엄이 확대되던 밤, 거리에는 시민들이 남긴 것들이 흩어져 있었습니다. 밥을 먹다 만 자리, 학원을 나서던 가방, 회사원의 빈 책상. 열흘 동안 그 도시에는 돌아오지 못한 사람들의 자리가 그대로 비어 있었고, 지금도 그 자리는 누가 대신 앉을 수 없습니다. 잃어버린 사람은 이름만이 아니라, 앉던 자리만큼의 온기도 함께 데려갔습니다.",
+     "contrast": "크리스티안 볼탕스키가 사진과 촛불로 사람들의 부재를 세웠다면, 이 작품은 의자와 그림자만 남겼습니다. 사람을 한 명도 그리지 않았는데도 화면은 꽉 차 있습니다 — 상실은 빈자리의 크기로 재어지니까요.",
+     "question": "우리가 앉아 있지 않은 수많은 자리 중에, 누군가 당연히 돌아와야 할 자리를 우리는 아직 기다리고 있습니까."
+    }
+   },
+   "en": {
+    "title": "Portrait of Empty Chairs",
+    "medium": "Installation: empty chairs, shadow, candlelight",
+    "line": "Only the seats remain, hung on the wall like portraits.",
+    "docent": {
+     "view": "Hundreds of wooden chairs stand in the dark at slightly different angles. A low line of light pushes their long shadows up the wall. Between them a few small candle flames are burning, keeping watch over seats nobody will sit in.",
+     "context": "May 1980, Gwangju. As martial law widened, the things citizens had left behind lay scattered in the streets: a half-eaten meal, a schoolbag outside a study room, an empty desk in an office. For ten days the seats of those who did not come back simply stayed empty — and still no one else can sit in them. Those who were lost took away not only their names but the warmth of the seat they had sat in.",
+     "contrast": "Where Christian Boltanski built the absence of people out of photographs and candles, this work leaves only chairs and shadows. Not one person is drawn, and yet the frame is full — loss is measured by the size of an empty seat.",
+     "question": "Among the seats we are not sitting in, is there one we are still waiting for someone to return to?"
+    }
+   }
+  },
+  {
+   "id": "f06",
+   "no": 6,
+   "theme": "t2",
+   "img": "assets/exhibition-freedom/f06.webp",
+   "ko": {
+    "title": "찢겨 꿰맨 새벽",
+    "medium": "찢긴 광목 · 한지 · 붉은 실 · 빛",
+    "line": "찢긴 자리를 실로 꿰매면, 그 사이로 새벽이 새어 든다.",
+    "docent": {
+     "view": "매달린 거대한 천 한 장이 사방으로 찢겨 있습니다. 검붉은 실이 성기게 꿰매어 가로지르고, 구멍마다 위쪽은 차가운 쪽빛, 아래쪽은 꺼져 가는 불빛이 스며 있습니다. 찢긴 천은 감출 수 없어서, 오히려 빛이 통과하는 창이 되었습니다.",
+     "context": "5월의 광주에서 사람들은 이름을 잃었습니다. 누군가는 아들의 이름을, 누군가는 남편의 이름을, 누군가는 스무 살 친구의 이름을 지워야 했습니다. 그 실종과 상함은 끝내 봉합되지 않았고, 그래서 그 시대의 새벽은 여태껏 찢긴 채로 와 있습니다. 흰 광목은 상을 치르는 자리에도, 새 생명을 감싸던 자리에도 두루 쓰이던 천입니다.",
+     "contrast": "붉은 실은 흉터의 흔적이고, 찢긴 자리는 감추지 않은 기억입니다. 유혈을 그리지 않고도 이 작품은 상처를 정면으로 말합니다. 현대미술에서 재료는 윤리입니다 — 이 천은 예쁜 오브제가 아니라, 아직 다 꿰매지 못한 상처의 기록입니다.",
+     "question": "찢긴 것을 꿰매는 일은 잊는 일입니까, 기억하는 일입니까. 당신은 무엇을 실로 꿰매고 있습니까."
+    }
+   },
+   "en": {
+    "title": "Dawn, Torn and Stitched",
+    "medium": "Torn cotton cloth, hanji, red thread, light",
+    "line": "When the tear is stitched, dawn leaks through the seam.",
+    "docent": {
+     "view": "A huge hanging cloth is torn open in many places. Dark red thread stitches across the wounds loosely; through each gap a cold indigo light seeps from above and an ember glow from below. The tear cannot be hidden, and so it has become a window light passes through.",
+     "context": "In Gwangju in May, people lost names. One had to erase a son’s name, another a husband’s, another a friend’s at twenty. The loss and the wound were never stitched closed, and so the dawn of that time still arrives torn. White cotton was used both for mourning and for wrapping new life.",
+     "contrast": "The red thread is the trace of a scar, and the tear is memory left unhidden. Without painting a drop of blood, the work names the wound outright. In contemporary art material is ethics: this cloth is not a pretty object but a record of a wound not yet sewn.",
+     "question": "Is stitching a tear forgetting, or remembering? And what are you stitching with thread?"
+    }
+   }
+  },
+  {
+   "id": "f07",
+   "no": 7,
+   "theme": "t2",
+   "img": "assets/exhibition-freedom/f07.webp",
+   "ko": {
+    "title": "금 간 콘크리트의 이름",
+    "medium": "콘크리트 · 재(灰) · 금박 · 검붉은 빛",
+    "line": "금이 간 것은 부서진 것이 아니라, 안에서 불이 새어 나오는 곳이다.",
+    "docent": {
+     "view": "거대한 콘크리트 덩이가 세로로 길게 갈라져 서 있습니다. 틈은 깊고 거칠며, 안쪽 깊은 곳에서 검붉은 빛이 실금처럼 번집니다. 표면에는 가느다란 금박의 선 하나가 이름을 쓰듯 균열을 따라 흐르는데, 어떤 글자도 읽히지 않습니다. 바닥에는 재 같은 먼지가 내려앉아 있습니다.",
+     "context": "1980년 5월 27일 새벽, 광주 시민들은 스스로 지킨 도청을 끝까지 지켰습니다. 총탄이 지나간 담장과 도로, 누군가의 집 벽에는 그날의 흔적이 남았습니다. 그리고 그 뒤 수십 년 동안 그날을 말하는 일은 금지되거나 오해받았고, 국가는 오래도록 그 균열을 콘크리트로 덮으려 했습니다. 상처는 덮인 자리에서 더 오래 아픕니다.",
+     "contrast": "도리스 살세도의 금 간 콘크리트와 안젤름 키퍼의 무너진 벽을 잇는 이 작품은 폭력의 장면을 옮기지 않고 결과의 재료만 남깁니다. 균열 안의 검붉은 빛은 설명을 거부합니다. 금박의 이름은 읽히지 않기 때문에 오히려 지워지지 않습니다.",
+     "question": "시간이 지나면 균열은 낫는 것입니까, 아니면 덮이는 것입니까. 우리는 무엇을 콘크리트로 덮어 두고 살고 있습니까."
+    }
+   },
+   "en": {
+    "title": "A Name in Cracked Concrete",
+    "medium": "Concrete, ash, gold leaf, dark red light",
+    "line": "What has cracked is not broken; it is where an inner fire leaks out.",
+    "docent": {
+     "view": "A monumental block of concrete has split vertically from top to bottom. The fissure is deep and rough, and from far inside it a dark red light bleeds along the break. A single thin line of gold leaf traces part of the crack like a name being written — none of it legible. Ash-like dust lies on the floor.",
+     "context": "At dawn on 27 May 1980, the citizens of Gwangju held the provincial office they had defended to the end. Bullets had passed through walls and roads and the sides of houses; and for decades afterwards, speaking of that day was forbidden or misunderstood. For a long time the state tried to cover the crack with concrete. A wound aches longer where it has been covered.",
+     "contrast": "Joining Doris Salcedo’s fractured concrete and Anselm Kiefer’s broken walls, this work keeps no scene of violence — only its material aftermath. The dark red light inside the crack refuses explanation. The gold-leaf name is not readable, and that is why it cannot be erased.",
+     "question": "Does time heal a fracture, or only cover it? And what are we living on top of, covered in concrete?"
+    }
+   }
+  },
+  {
+   "id": "f08",
+   "no": 8,
+   "theme": "t2",
+   "img": "assets/exhibition-freedom/f08.webp",
+   "ko": {
+    "title": "멈춘 시계들의 방",
+    "medium": "설치 · 오래된 시계 · 빛",
+    "line": "모든 시계가 서로 다른 시각에 멈춰 있다. 그 방에서는 아직도 5월이다.",
+    "docent": {
+     "view": "어두운 벽에 크고 작은 오래된 시계들이 빽빽이 걸려 있습니다. 하나같이 멈춰 있고, 침은 제각기 다른 시각을 가리킵니다. 좁은 빛 한 줄기만 벽을 훑고 나머지는 어둠에 묻혀, 수십 개의 시간이 같은 방 안에서 서로 다른 밤을 보내고 있습니다.",
+     "context": "군부정권이 오래 지배한 밤에는 시간이 멈췄습니다. 유신 시대의 언론과 대학은 통제되었고, 1980년 5월에는 광주가 바깥과 끊긴 열흘을 보냈습니다. 1987년 6월의 시민들은 그 멈춘 시간을 다시 움직이려 거리로 나왔습니다 — 박종철의 죽음과 이한열의 죽음이 시간을 깨웠습니다. 그렇게 멈추고 깨는 일이 겹겹이 쌓여, 오늘의 시계가 돌아가고 있습니다.",
+     "contrast": "크리스티안 마클레의 〈The Clock〉이 24시간 분 단위로 시간을 흐르게 한다면, 이 방은 그 정반대입니다. 멈춘 시계가 보여 주는 것은 기다리는 시간이 아니라, 기다림이 끝나지 않은 시간입니다. 수십 개의 시계가 모두 다른 시각을 가리킬 때, 시간은 기억마다 다르게 흐른다는 사실이 드러납니다.",
+     "question": "지금도 어딘가에서 멈춰 있는 시계를, 우리는 다시 감을 의지가 있습니까."
+    }
+   },
+   "en": {
+    "title": "A Room of Stopped Clocks",
+    "medium": "Installation: old clocks, light",
+    "line": "Every clock has stopped at a different hour. In this room it is still May.",
+    "docent": {
+     "view": "An old dark wall is covered with dozens of clocks of different sizes. All are stopped, hands frozen at a different hour for each. One narrow shaft of light grazes the wall while the rest falls into shadow: dozens of times are spending different nights in the same room.",
+     "context": "Under the military regimes, time stopped at night. In the Yushin years the press and the universities were controlled; in May 1980 Gwangju spent ten days cut off from the world. In June 1987 citizens came out to make time move again — the deaths of Park Jong-chul and Lee Han-yeol woke it. Stopping and waking, piled layer on layer, are what keep today’s clock running.",
+     "contrast": "Where Christian Marclay’s The Clock lets time run by the minute for twenty-four hours, this room does the opposite. Stopped clocks show not time that is waited for, but waiting that never ended. When dozens of clocks each point to a different hour, time turns out to flow differently for every memory in one room.",
+     "question": "The clock that still stands stopped somewhere — do we have the will to wind it again?"
+    }
+   }
+  },
+  {
+   "id": "f09",
+   "no": 9,
+   "theme": "t3",
+   "img": "assets/exhibition-freedom/f09.webp",
+   "ko": {
+    "title": "스크롤의 풍경",
+    "medium": "LED 패널 · 스크린 · 디지털 캔버스",
+    "line": "끝없이 미끄러지는 화면들이, 풍경처럼 벽에 걸려 있었다.",
+    "docent": {
+     "view": "어두운 벽에 화면 100여 개가 정갈한 격자로 박혀 있습니다. 하나하나가 조금씩 다른 파랑과 흰빛의 부드러운 그라디언트, 마치 바다이거나 하늘이거나 매끄러운 아침입니다. 바닥에는 그 푸른 빛이 길게 번져, 방 안에도 화면 하나만큼의 하늘이 가라앉아 있습니다.",
+     "context": "2026년의 우리는 매일 수백 개의 풍경을 손끝으로 미끄러뜨려 지나갑니다. 고통도 아름다움도 같은 속도로 스쳐 지나가고, 다음 화면이 나타나면 이전 화면은 곧바로 잊힙니다. 세상에 대한 감각이 ‘알아차림’이 아니라 ‘흘려보내기’로 훈련되어 온 시간입니다.",
+     "contrast": "2부의 검붉은 빛과 균열 앞에서 이 푸른 화면들은 유난히 매끄럽습니다. 어떤 화면에도 상처가 없습니다. 기술이 완벽하게 다듬은 풍경일수록 풍경 속에서 아무 일도 느껴지지 않는 냉각 상태 — 이 작품은 그 상태를 차갑고 세련되게 보여 줍니다.",
+     "question": "오늘 당신이 손가락으로 흘려보낸 풍경 중에, 잠시라도 멈춰서 본 것이 있습니까."
+    }
+   },
+   "en": {
+    "title": "Landscape While Scrolling",
+    "medium": "LED panels, screens, digital canvas",
+    "line": "Endlessly sliding screens hung on the wall like a landscape.",
+    "docent": {
+     "view": "On a dark wall, a hundred-odd screens are set in a tidy grid. Each holds a soft gradient of blues and whites, slightly different from the next — like sea, or sky, or a smooth morning. Their blue light spreads across the floor, so that a screen’s worth of sky has settled in the room.",
+     "context": "In 2026 we slide past hundreds of landscapes a day. Pain and beauty pass at the same speed, and when the next screen appears, the last one is forgotten. Our sense of the world has been trained into letting go rather than noticing.",
+     "contrast": "Against the dark red light and fractured concrete of Part 2, these blue screens look especially smooth. Not one of them carries a wound. The more perfectly technology polishes a landscape, the less anything is felt in it — this work shows that cooled state with a cold, refined calm.",
+     "question": "Among the landscapes you let slide past today, was there even one you stopped to look at?"
+    }
+   }
+  },
+  {
+   "id": "f10",
+   "no": 10,
+   "theme": "t3",
+   "img": "assets/exhibition-freedom/f10.webp",
+   "ko": {
+    "title": "열린 문 앞의 권태",
+    "medium": "스테인리스 · 콘크리트 · 형광등",
+    "line": "다섯 개의 문이 모두 열려 있었다. 들어가고 싶은 문은 없었다.",
+    "docent": {
+     "view": "새하얀 방의 뒤쪽 벽에, 똑같이 생긴 흰 문 다섯 개가 나란히 활짝 열려 있습니다. 문 너머에서 차가운 흰 빛이 바닥으로 쏟아져 나오지만 안에 무엇이 있는지는 보이지 않습니다. 방 안은 텅 비어 있고, 문을 밀 사람은 없습니다.",
+     "context": "2026년의 자유는 선택지가 아니라 배경입니다. 무엇이든 열 수 있고, 어디로든 갈 수 있고, 누구와도 연결될 수 있다는 말은 반복되다 보면 선택의 이유를 잊게 만듭니다. ‘할 수 있는데 굳이 왜’라는 질문이 늘어나면, 자유는 권리가 아니라 무게 없는 권태가 됩니다.",
+     "contrast": "1795년의 사람에게 문은 열려 있지 않은 것이었고, 1980년의 사람에게 문은 부서야 열리는 것이었습니다. 2026년의 이 방에서 문은 다섯 개나 열려 있는데도 아무 기분이 들지 않습니다. 같은 ‘문’의 의미가 시대마다 어떻게 바뀌는지, 이 작품은 군더더기 없는 형광등 아래에서 조용히 보여 줍니다.",
+     "question": "지금 당신 앞에 열려 있는 문 중에, 얼마나 오래 들어가지 않고 서 있습니까. 열려 있다는 사실만으로 충분한 이유가 될 수 있을까요."
+    }
+   },
+   "en": {
+    "title": "Ennui Before an Open Door",
+    "medium": "Stainless steel, concrete, fluorescent light",
+    "line": "Five doors stood wide open. None of them looked worth entering.",
+    "docent": {
+     "view": "At the back of a white room, five identical white doors stand open side by side. Cool white light pours out from beyond them onto the floor, yet nothing of what lies inside can be seen. The room is empty, and no one is here to push a door.",
+     "context": "Freedom in 2026 is not a choice but a backdrop. Told often enough that anything can be opened, anywhere reached and anyone connected, we forget why we would choose. When ‘I can, so why bother’ piles up, freedom stops being a right and becomes a weightless ennui.",
+     "contrast": "To a person in 1795 a door was something not open; to a person in 1980 a door had to be broken down. In this room of 2026 five doors stand open and nothing stirs. Under plain fluorescent light, the work quietly shows how the meaning of the same thing — a door — changes from age to age.",
+     "question": "Of the doors open in front of you now, how long have you stood without walking through? Can being open be reason enough?"
+    }
+   }
+  },
+  {
+   "id": "f11",
+   "no": 11,
+   "theme": "t3",
+   "img": "assets/exhibition-freedom/f11.webp",
+   "ko": {
+    "title": "공기의 무게",
+    "medium": "판유리 · 흰 도료 · 사각 받침",
+    "line": "아무것도 없는 것처럼 보이는 이 상자 안에, 오늘 우리가 가진 모든 자유가 들어 있다.",
+    "docent": {
+     "view": "새하얀 방 한가운데 낮은 흰 받침 위에 투명한 유리 상자가 놓여 있습니다. 안에는 아무것도 없습니다. 다만 천장에서 쏟아지는 빛 속의 먼지와, 가장자리에서 반짝이는 굴절만이 그 안에 ‘무언가’가 차 있다는 사실을 알려 줍니다. 공기는 보이지 않지만, 이 상자는 분명히 무겁습니다.",
+     "context": "공기는 오랫동안 값이 없었습니다. 그래서인지 2026년의 자유도 늘상 거기에 있는 것으로 느껴집니다. 말하고 싶은 것을 말할 수 있고, 어디든 떠날 수 있고, 어떤 의견에도 동의하지 않을 수 있는 일 — 이 모든 것은 방 안에 이미 채워져 있는 공기처럼 당연하게 여겨집니다.",
+     "contrast": "미니멀리즘이 늘 그래 왔듯, 이 작품은 거의 아무것도 보여 주지 않으면서 가장 중요한 것을 보여 줍니다. 18세기 조선의 사람이라면 유리 상자 하나쯤 더 신기해하겠지만, 안에 든 공기가 곧 ‘원하는 대로 숨 쉴 수 있는 권리’임을 알게 된다면 그 상자는 더 이상 투명하지 않습니다.",
+     "question": "당신이 오늘 아무렇지 않게 들이마신 공기 중에, 누군가의 갈망이 섞여 있다는 것을 알고 있습니까."
+    }
+   },
+   "en": {
+    "title": "The Weight of Air",
+    "medium": "Plate glass, white paint, plinth",
+    "line": "Inside this box that seems to hold nothing lies every freedom we have today.",
+    "docent": {
+     "view": "In the middle of a white room a clear glass cube sits on a low white plinth. There is nothing inside. Only the dust in the beam falling from the ceiling and a glint of refraction along the edges tell you the box is full of something. Air cannot be seen, yet this box is plainly heavy.",
+     "context": "Air was without price for ages, and so perhaps the freedom of 2026 feels like something that is simply always there. To say what you want, to leave for anywhere, to disagree with any opinion — all of it is taken as given, like air already filling the room.",
+     "contrast": "As minimalism always has, this work shows almost nothing and so shows the most important thing. A person of eighteenth-century Joseon might merely find a glass box curious — but once they understood that the air inside is the right to breathe as one wishes, the box would no longer be transparent.",
+     "question": "Do you know that the air you breathed without a thought today is mixed with someone else’s longing?"
+    }
+   }
+  },
+  {
+   "id": "f12",
+   "no": 12,
+   "theme": "t3",
+   "img": "assets/exhibition-freedom/f12.webp",
+   "ko": {
+    "title": "읽지 않은 불빛",
+    "medium": "LED · 아크릴 · 검은 벽",
+    "line": "수백 개의 붉은 점이 벽에 떠 있다. 그중 어느 것 하나도 읽히지 않는다.",
+    "docent": {
+     "view": "새까만 벽에 작고 붉은 불빛 수백 개가 별처럼 흩어져 떠 있습니다. 크기도 밝기도 조금씩 다르지만, 어느 것도 숫자가 되지 않고 글자가 되지 않습니다. 불빛은 바닥까지 붉게 번지고, 어둠 속에서 그 점들은 마치 멀리서 누군가 계속 부르는 것처럼 보입니다.",
+     "context": "1980년 광주의 소식은 봉쇄된 도시 밖으로 겨우 새어 나왔습니다. 2026년에는 세상의 모든 외침이 알림이 되어 손바닥 위에 도착합니다. 그런데 도착하는 속도가 빨라질수록 거두어들이는 마음은 느려졌습니다. 수많은 사람이 아프다고 알리는데, 우리는 그 불빛을 습관처럼 꺼 버립니다.",
+     "contrast": "2부의 촛불들은 하나하나가 이름이었지만, 3부의 이 불빛들은 숫자도 되지 못했습니다. 같은 ‘빛’이 어둠 속에서만 빛난다는 사실은 같아도, 하나는 기다리는 빛이고 다른 하나는 지워지는 빛입니다. 현대인의 무감각은 무관심이라기보다, 너무 많은 관심이 고장 난 결과일지도 모릅니다.",
+     "question": "오늘 당신이 지우지 않고 남겨 둔 붉은 점은 몇 개입니까. 그리고 그중 무엇이었습니까."
+    }
+   },
+   "en": {
+    "title": "Unread Lights",
+    "medium": "LED, acrylic, black wall",
+    "line": "Hundreds of red points hover on the wall. Not one of them is ever read.",
+    "docent": {
+     "view": "On a pitch-black wall, hundreds of small red lights float like stars. Each is slightly different in size and brightness, yet none becomes a number or a letter. Their red spreads across the floor, and in the dark the points look like someone calling from far away, again and again.",
+     "context": "In May 1980 news from Gwangju barely leaked out of the sealed city. In 2026 every cry in the world arrives as a notification in the palm of a hand. But the faster they arrive, the slower the heart has become to receive them. So many people are saying they are in pain, and we switch the lights off out of habit.",
+     "contrast": "The candles of Part 2 were each a name; these lights of Part 3 do not even become numbers. Both glow only in darkness, but one is light that waits and the other is light that gets erased. Modern numbness may be less indifference than the breakdown of too much attention.",
+     "question": "How many red points have you left unread today — and what were they?"
+    }
+   }
+  },
+  {
+   "id": "f13",
+   "no": 13,
+   "theme": "t4",
+   "img": "assets/exhibition-freedom/f13.webp",
+   "ko": {
+    "title": "프리즘의 아침",
+    "medium": "프리즘 · 자연광 · 흰 벽",
+    "line": "빛은 원래 하얗지 않았다. 누군가 통과시켜 주어야만 색이 된다.",
+    "docent": {
+     "view": "높은 창으로 들어온 아침 햇살이 허공에 매달린 수십 개의 프리즘을 통과합니다. 그 순간 빛은 무지갯빛 긴 띠로 갈라져 흰 벽과 바닥을 가로질러, 방 전체를 거대한 한 폭의 그림처럼 물들입니다. 한 줄기 하얀 빛이 여기서는 일곱 겹의 빛이 됩니다.",
+     "context": "1795년의 아이가 태어날 때 받은 것은 이름과 신분뿐이었습니다. 세상은 이미 정해져 있었고, 꿈꾸는 일조차 쉽게 허락되지 않았습니다. 그 아이가 2026년의 이 방에 와서 저 프리즘을 올려다본다면, 무엇보다 먼저 ‘빛이 이렇게 여러 색이었구나’ 하고 깨닫겠지요. 그것이 아무도 미리 정해 주지 않은 세상의 첫 감각일 것입니다.",
+     "contrast": "빛의 분광은 물리학이지만, 이 방에서 그것은 해방의 이미지입니다. 현대미술은 언제나 빛으로 감정을 그려 왔고, 이번에는 화려함 자체가 하나의 주장입니다. 아무것도 정해지지 않은 색들 사이에서 한 사람이 처음으로 자기 색을 고르는 순간을, 작품은 그저 아름답게 통과시켜 줍니다.",
+     "question": "당신이 오늘 처음으로 스스로 고른 색은 무엇이었습니까. 그 색을 고를 수 있었던 것은 누구 덕분이었을까요."
+    }
+   },
+   "en": {
+    "title": "Prism Morning",
+    "medium": "Prisms, daylight, white walls",
+    "line": "Light was never white. It only becomes colour when someone lets it through.",
+    "docent": {
+     "view": "Morning sun coming through a high window passes through dozens of prisms hung in the air. In that instant the light splits into long rainbow bands that cross the white wall and the floor — turning the room into a single vast painting. One white beam becomes seven colours here.",
+     "context": "What a child born in 1795 received was a name and a status. The world was already decided, and even dreaming was not easily permitted. If that child walked into this room of 2026 and looked up at those prisms, the first thing they would understand is this: light was this many colours. That is the first feeling of a world nobody has decided for you.",
+     "contrast": "Splitting light is physics, but in this room it becomes an image of liberation. Contemporary art has always painted feeling with light — only here the radiance itself is a claim. Among colours that have not been assigned, the work simply lets the moment a person first chooses their own colour pass through, beautifully.",
+     "question": "What colour did you choose for yourself today for the first time — and whose sake was it that you could?"
+    }
+   }
+  },
+  {
+   "id": "f14",
+   "no": 14,
+   "theme": "t4",
+   "img": "assets/exhibition-freedom/f14.webp",
+   "ko": {
+    "title": "울림",
+    "medium": "물 · 황동 · 빛",
+    "line": "한 번 울린 소리는, 물 위에 동심원으로 남는다.",
+    "docent": {
+     "view": "어둠 속에 둥근 검은 못이 놓여 있고, 그 중심에서 황금빛 물결이 동심원으로 퍼져 나갑니다. 수면 위에는 얇은 황동 원반 하나가 떠 있고, 사선의 빛 한 줄기가 물결의 가장자리를 스칩니다. 아무 소리도 들리지 않는데, 그림은 분명히 울리고 있습니다.",
+     "context": "1980년 광주에서 촛불은 총부리 앞에서도 꺼지지 않았고, 그 노래는 1988년의 대학가를 지나 2026년의 스피커까지 이어졌습니다. 직접 들어 본 적 없는 노래가 오늘도 울리는 이유는, 그것이 한 세대의 소리가 아니라 여러 세대가 번갈아 두드린 종이었기 때문입니다. 울림은 원래 다음 사람의 손에서 이어집니다.",
+     "contrast": "소리는 보이지 않습니다. 그래서 현대 설치미술은 늘 소리를 물, 거울, 금속의 진동으로 번역해 왔습니다. 4부의 첫 소리는 대단한 함성이 아니라, 작은 원 하나가 물 위에 퍼지는 조용한 방식입니다. 가장 오래 남는 울림은 가장 낮은 소리에서 시작됩니다.",
+     "question": "당신의 오늘을 울린 작은 소리는 무엇이었습니까. 그 울림은 누구에게까지 갔습니까."
+    }
+   },
+   "en": {
+    "title": "Resonance",
+    "medium": "Water, brass, light",
+    "line": "A sound once struck remains on the water as concentric rings.",
+    "docent": {
+     "view": "In the dark, a round black pool lies still while golden ripples spread outward from its centre in perfect circles. A thin brass disc hovers above the water, and one diagonal blade of light grazes the edge of the ripples. Nothing can be heard, and yet the image is plainly ringing.",
+     "context": "In Gwangju in May 1980 candles did not go out even before the muzzles of rifles, and that song passed through campuses in 1988 to the speakers of 2026. A song nobody alive has heard in person still rings today because it was never the sound of one generation but a bell struck in turn by many. Resonance is handed on by the next pair of hands.",
+     "contrast": "Sound cannot be seen, so contemporary installation art has always translated it into water, mirror and vibrating metal. The first sound of Part 4 is not a grand shout, but a quiet way for one small circle to spread across water. The resonance that lasts longest begins with the lowest sound.",
+     "question": "What small sound moved your day? And how far did its echo go?"
+    }
+   }
+  },
+  {
+   "id": "f15",
+   "no": 15,
+   "theme": "t4",
+   "img": "assets/exhibition-freedom/f15.webp",
+   "ko": {
+    "title": "새벽과 오늘 사이",
+    "medium": "컬러 아크릴 · 자연광 · 거울 바닥",
+    "line": "밤의 남색에서 아침의 금빛까지, 그 사이 어딘가에 우리가 있다.",
+    "docent": {
+     "view": "햇살이 드는 흰 방에 키 큰 반투명 아크릴 패널들이 나란히 서 있습니다. 왼쪽은 깊은 남색, 차츰 보라와 장미빛, 주홍과 노랑을 지나 오른쪽은 청록과 흰빛으로 번집니다. 햇빛이 판을 통과하며 바닥에 하나하나 다른 색 띠를 남기고, 그 색들이 거의 나란히 놓여 하나의 긴 지평선처럼 보입니다.",
+     "context": "1795년의 조선에서 하늘의 남색은 한 사람이 태어나기 전에 이미 정해진 색이었습니다. 1980년의 사람들이 촛불로 새벽을 기다렸다면, 2026년의 아침은 아직 모든 사람에게 똑같이 열려 있습니다. 이 판들은 그 세 시대의 빛을 한 줄로 세워 놓았습니다 — 밤, 새벽, 그리고 오늘.",
+     "contrast": "하나의 재료로 시대를 나란히 놓으면, 세대 사이의 거리는 색과 색 사이의 거리처럼 좁아집니다. 이 작품은 과거를 향수로도, 현재를 자랑으로도 그리지 않습니다. 그냥 빛을 통과시켰을 뿐인데, 관객은 어느새 남색과 금색 사이의 자기 자리를 찾고 있습니다.",
+     "question": "당신은 이 긴 빛의 띠 중 어디쯤 서 있습니까. 그 자리의 색은, 당신이 고른 것입니까."
+    }
+   },
+   "en": {
+    "title": "Between Dawn and Today",
+    "medium": "Coloured acrylic, daylight, mirror floor",
+    "line": "From the indigo of night to the gold of morning — somewhere in between is where we stand.",
+    "docent": {
+     "view": "Tall translucent acrylic panels stand side by side in a sunlit white room. On the left, deep indigo; then violet and rose, coral and yellow; on the right, turquoise and white. Sunlight passes through the panes and leaves a different band of colour on the floor for each, laid almost side by side like one long horizon.",
+     "context": "In Joseon in 1795, the indigo of the sky was a colour fixed before a person was born. If the people of 1980 waited for dawn with candles, the morning of 2026 is still open the same to everyone. These panels line up the light of three ages in a row — night, dawn, and today.",
+     "contrast": "Put the ages side by side in one material, and the distance between generations grows as narrow as the distance between two colours. The work paints neither the past as nostalgia nor the present as pride. All it does is let light through — and the viewer is already finding their place between indigo and gold.",
+     "question": "Where along this band of light do you stand? And is the colour of that place one you chose?"
+    }
+   }
+  },
+  {
+   "id": "f16",
+   "no": 16,
+   "theme": "t4",
+   "img": "assets/exhibition-freedom/f16.webp",
+   "ko": {
+    "title": "환희의 색",
+    "medium": "몰입형 프로젝션 · 거울 · 소리",
+    "line": "아무도 본 적 없는 색 앞에서, 사람은 말을 잃고 웃는다.",
+    "docent": {
+     "view": "어두운 방의 벽과 천장 전체가 흐르는 빛으로 가득합니다. 황금빛과 청록, 연분홍과 짙은 남색이 비단처럼 흘러내리고, 거울 바닥이 그 빛을 무한히 곱하여 방을 끝없는 빛의 성당으로 만듭니다. 벽과 바닥이 만나는 곳에 가느다란 지평선 하나가 밝게 빛납니다.",
+     "context": "이 빛을 보기까지, 1795년의 사람들은 태어나 정해진 자리에서 벗어나지 못했고, 1980년의 사람들은 그 자리를 지키다 총알 앞에 섰습니다. 그리고 지금, 이 방에 들어온 우리는 아무것도 빼앗기지 않은 채 이 색을 바라봅니다. 이 전시에서 가장 화려한 이 방은 가장 많은 희생 위에 서 있습니다.",
+     "contrast": "1795년의 쪽빛도 1980년의 촛불도 이 방의 색들처럼 찬란하지는 않았습니다. 그러나 그 시대의 빛을 지나 여기까지 온 것이라면, 환희는 단순한 기쁨이 아니라 가까스로 얻어낸 아름다움입니다. 현대미술은 이 감정을 설명하지 않고, 그저 방 전체로 체험하게 합니다.",
+     "question": "아름다움 앞에서 잠시 말을 잃어 본 적이 있습니까. 그 감각은 당신에게 무엇을 깨우치게 했습니까."
+    }
+   },
+   "en": {
+    "title": "The Colour of Delight",
+    "medium": "Immersive projection, mirror, sound",
+    "line": "Before a colour no one has seen, a person loses words and simply smiles.",
+    "docent": {
+     "view": "The walls and ceiling of a dark room are filled with flowing light. Gold and turquoise, soft pink and deep ultramarine stream like silk, and a mirror floor multiplies them endlessly into a cathedral of light. Where wall meets floor, a thin bright horizon glows.",
+     "context": "To see this light, the people of 1795 never left the place assigned to them at birth, and the people of 1980 stood in front of bullets to defend theirs. Now, walking into this room, we look at these colours with nothing taken from us. The most radiant room in this exhibition stands on the greatest sacrifice.",
+     "contrast": "Neither the indigo of 1795 nor the candles of 1980 were as radiant as the colours in this room. Yet if the light of those ages travelled here, then delight is not simple pleasure but beauty narrowly won. The work explains nothing; it simply lets the whole room be felt.",
+     "question": "Have you ever lost your words before something beautiful? What did that feeling wake in you?"
+    }
+   }
+  },
+  {
+   "id": "f17",
+   "no": 17,
+   "theme": "t5",
+   "img": "assets/exhibition-freedom/f17.webp",
+   "ko": {
+    "title": "당연하지 않은 빛",
+    "medium": "빛 설치 · 거울 · 어둠",
+    "line": "빛은 원래 이렇게 좁은 곳에서 시작되었다. 나머지는 다 어둠이다.",
+    "docent": {
+     "view": "거의 새까만 방, 바닥 한가운데 작고 둥근 빛 한 조각이 떨어져 있습니다. 그 좁은 원 안에서만 먼지가 금가루처럼 흩날리고, 원 밖의 어둠은 끝없이 넓습니다. 벽에는 작고 둥근 거울 하나가 기대어 서서, 그 빛의 가장자리를 겨우 받아 안습니다.",
+     "context": "1980년 5월 광주의 촛불 하나는 작았습니다. 그러나 어둠이 넓을수록 작은 빛은 더 또렷하게 보였고, 그 빛이 모여 도시를 지켰습니다. 오늘 우리가 누리는 빛은 그렇게 좁고 작은 곳들에서 하나씩 건너온 것입니다. 지금은 방 전체가 밝아서, 우리는 그 빛이 어디서 왔는지 잊곤 합니다.",
+     "contrast": "이 전시 전체를 대표하는 작품은 가장 적은 빛으로 이루어져 있습니다. 3부의 수백 개 화면도, 4부의 무지개도 여기서는 보이지 않습니다. 빛이 ‘당연하지 않은 것’이라는 사실은, 빛을 걷어 내고 어둠을 곁에 두었을 때에만 보입니다.",
+     "question": "당신이 방에 들어와 스위치를 누르기 전, 그 어둠 속에서 당신을 밝히던 작은 빛은 무엇이었습니까."
+    }
+   },
+   "en": {
+    "title": "Uncommon Light",
+    "medium": "Light installation, mirror, darkness",
+    "line": "Light always began in a space this small. All the rest is darkness.",
+    "docent": {
+     "view": "A nearly black room. On the floor at its centre lies one small round pool of light. Only inside that narrow circle does dust drift like gold powder; beyond it the dark goes on without end. A single slim round mirror leans against the wall, just catching the edge of the light.",
+     "context": "One candle in Gwangju in May 1980 was small. Yet the wider the darkness, the more clearly a small light showed — and those lights together defended a city. The light we have today came across one narrow, small place at a time. Now the whole room is bright, and we tend to forget where it came from.",
+     "contrast": "The piece that stands for the whole exhibition is made of the least light. Neither the hundred screens of Part 3 nor the rainbows of Part 4 appear here. That light is not a given becomes visible only when we let the dark stay beside it.",
+     "question": "Before you came in and pressed the switch — what was the small light that lit you in the dark?"
+    }
+   }
+  },
+  {
+   "id": "f18",
+   "no": 18,
+   "theme": "t5",
+   "img": "assets/exhibition-freedom/f18.webp",
+   "ko": {
+    "title": "물려받은 아침",
+    "medium": "라이트박스 · 사진 · 아크릴",
+    "line": "어느 도시의 아침이든, 누군가 빼앗기지 않은 밤이다.",
+    "docent": {
+     "view": "어두운 벽에 커다란 라이트박스 하나가 걸려 있습니다. 안에는 사람 하나 없는 도시의 거리, 유리 빌딩 사이로 해가 떠오르는 순간이 담겨 있습니다. 횡단보도는 텅 비었고, 건물의 유리에는 분홍빛 아침이 길게 번집니다. 라이트박스의 빛이 어두운 전시실 벽과 바닥에 희미하게 새어 나옵니다.",
+     "context": "1987년 6월, 거리는 사람들로 가득했습니다. 그들은 돌아오는 길에 아침이 어떤 표정인지 상상했습니다. 박종철이, 이한열이, 이름 없는 수많은 사람들이 만들어 준 아침이 2026년의 이 횡단보도까지 와 있습니다. 오늘의 평범한 출근길은 그 거리의 연장입니다.",
+     "contrast": "이 작품은 그림이 아니라 사진입니다. 그래서 더 낯섭니다. 4부의 프리즘과 색채가 경이로웠다면, 이 아침은 너무 평범해서 오히려 낯섭니다. 현대적 초현실은 더 이상 이상한 풍경이 아니라, 이렇게 아무 일도 없는 아침이 누군가 지켜 낸 밤 끝에 있다는 사실입니다.",
+     "question": "오늘 당신이 당연하게 맞이한 아침은, 누가 지켜 낸 밤 끝에 있었을까요."
+    }
+   },
+   "en": {
+    "title": "An Inherited Morning",
+    "medium": "Lightbox, photograph, acrylic",
+    "line": "Every city’s morning is a night somebody did not lose.",
+    "docent": {
+     "view": "A large lightbox hangs on a dark wall. Inside it, a city street with no one in it: the sun rising between glass towers, the crosswalk empty, pink dawn spreading across the glass. Light from the box leaks faintly onto the wall and floor of the dim gallery.",
+     "context": "In June 1987 the streets were full of people. On their way home they imagined what a morning would look like. The morning that Park Jong-chul, Lee Han-yeol and countless unnamed people made has reached this crosswalk in 2026. The ordinary commute of today is that street continued.",
+     "contrast": "This work is a photograph, not a painting — and that is what makes it strange. Where the prisms and colours of Part 4 were wonder, this morning is so ordinary that it unsettles. The contemporary surreal is no longer a strange landscape; it is the fact that a morning as uneventful as this stands at the end of a night somebody kept.",
+     "question": "The morning you received without thinking today — at the end of whose night did it come?"
+    }
+   }
+  },
+  {
+   "id": "f19",
+   "no": 19,
+   "theme": "t5",
+   "img": "assets/exhibition-freedom/f19.webp",
+   "ko": {
+    "title": "켜지 않은 촛불",
+    "medium": "밀랍 · 심지 · 스팟라이트",
+    "line": "촛불은 꺼진 것이 아니다. 아직 아무도 켜지 않았을 뿐이다.",
+    "docent": {
+     "view": "어두운 방, 검은 석재 받침 위에 하얀 초 한 자루가 꺼져 있습니다. 좁고 부드러운 빛이 초와 심지만을 비추고, 나머지는 깊은 어둠에 잠겨 있습니다. 초는 닳지 않았고 심지는 그대로 있습니다 — 이것은 꺼진 촛불이 아니라, 아직 켜지지 않은 촛불입니다.",
+     "context": "1980년 5월의 촛불은 대를 이어 기억으로 남았습니다. 그런데 2026년의 촛불은 점점 기념일의 사진 속에만 자리를 잡습니다. 기억은 남아 있는데 그것을 다시 켜는 손이 모자랍니다. 이 초는 그래서 잊힌 것이 아니라, 기다리는 중일지도 모릅니다.",
+     "contrast": "2부의 의자들 사이에서 촛불은 수백 개가 켜져 있었습니다. 여기서는 단 한 자루가 꺼져 있습니다. 같은 촛불이 수백 개일 때는 타인의 이야기지만, 한 자루만 남았을 때 그것은 내 앞의 질문이 됩니다. 어둠 속 촛불은 더 화려하지만, 이 초는 지금 가장 조용한 방식으로 당신을 부르고 있습니다.",
+     "question": "이 초에 불을 붙이는 사람은 누구여야 할까요. 기억은 켜는 사람이 있을 때까지 불이 붙지 않는 것인지도 모릅니다."
+    }
+   },
+   "en": {
+    "title": "The Candle We Didn’t Light",
+    "medium": "Wax, wick, spotlight",
+    "line": "The candle is not out. Nobody has lit it yet.",
+    "docent": {
+     "view": "A dark room. On a black stone plinth stands a single white candle, unlit. One narrow, soft beam lights only the candle and its wick, and all the rest is sunk in deep dark. The wax is unworn and the wick is intact — this is not a candle put out, but a candle not yet lit.",
+     "context": "The candles of May 1980 have been carried down as memory from one generation to the next. Yet by 2026 the candle is settling more and more into photographs of anniversaries. The memory remains, but hands to light it again are short. So this candle may not be forgotten — it may be waiting.",
+     "contrast": "Among the chairs of Part 2, hundreds of candles were burning. Here a single one is out. When candles are many they are someone else’s story; when only one is left, it becomes a question in front of me. In the dark a candle is more gorgeous, but this one is calling to you in the quietest way it knows.",
+     "question": "Who should be the one to light this candle? Perhaps memory takes no flame until someone reaches for it."
+    }
+   }
+  },
+  {
+   "id": "f20",
+   "no": 20,
+   "theme": "t5",
+   "img": "assets/exhibition-freedom/f20.webp",
+   "ko": {
+    "title": "다음 빛",
+    "medium": "자연광 · 흰 벽 · 빈 마루",
+    "line": "빛이 길을 만들어 놓았으니, 남은 것은 걷는 일뿐이다.",
+    "docent": {
+     "view": "텅 빈 하얀 방, 먼 벽 높은 곳에 가느다란 세로 창 하나가 뚫려 있습니다. 아침 빛이 그 창으로 들어와 바닥에 긴 황금빛 길을 만들고, 그 길은 보는 사람의 발 앞까지 곧게 뻗어 옵니다. 방에는 아무것도 없고, 빛만이 이 방에서 유일한 사건입니다.",
+     "context": "1795년의 사람이 올려다보던 하늘, 1980년의 사람들이 지키려 했던 새벽 — 그것이 이 방의 창 하나까지 이어졌습니다. 그리고 오늘, 우리는 그 빛 속을 걷는 사람들입니다. 이 전시의 마지막 작품은 대답이 아니라, 이제 막 시작된 아침입니다.",
+     "contrast": "전시의 첫 작품은 닿지 못하는 하늘이었고, 마지막 작품은 발 앞에 놓인 빛입니다. 그 사이에 1795년의 유리벽, 1980년의 균열과 빈 의자, 2026년의 스크린과 열린 문이 있었습니다. 현대미술은 결론을 대신 내려 주지 않습니다. 다만 길을 만들고, 관객이 그 위에 서게 합니다.",
+     "question": "당신이 오늘 걸어 들어갈 빛은 어느 쪽입니까. 이 문을 지나고 나서, 당신은 무엇을 당연하게 여기지 않게 될까요."
+    }
+   },
+   "en": {
+    "title": "The Next Light",
+    "medium": "Daylight, white wall, bare floor",
+    "line": "The light has laid out the path. What remains is to walk.",
+    "docent": {
+     "view": "An empty white room, and high in the far wall a single tall narrow window. Morning light enters through it and lays a long golden path across the floor, running straight to the viewer’s feet. There is nothing in the room; the light is its only event.",
+     "context": "The sky that a person of 1795 looked up at, the dawn that the people of 1980 tried to keep — all of it has come down to this one window. And today we are the ones walking in that light. The last work of the exhibition is not an answer but a morning just begun.",
+     "contrast": "The first work of the exhibition was a sky out of reach; the last is light laid at your feet. Between them stood the glass walls of 1795, the cracks and empty chairs of 1980, the screens and open doors of 2026. Contemporary art does not hand down a conclusion. It only makes a path and sets the viewer on it.",
+     "question": "Which way is the light you will walk into today? And after this door, what will you no longer take for granted?"
+    }
+   }
+  }
+ ]
+}

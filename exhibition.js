@@ -1,7 +1,9 @@
 /* ============================================================
-   조선의 한, 빛이 되다 — 특별전시관 (index.html?view=exhibition)
-   - 30 original AI works, KO/EN AI docent
-   - Web Audio ambient (pentatonic gayageum-like plucks), no external files
+   대한민국 시간여행 1795 — 특별전시관 (index.html?view=exhibition)
+   - 현재 전시 「당연하지 않은 빛」 (20 works) — assets/exhibition-freedom.json
+   - 이전 전시 아카이브 「조선의 한, 빛이 되다」 (30 works) — assets/exhibition.json
+     (전시관 안 탭 또는 ?view=exhibition&tab=archive)
+   - KO/EN AI docent, Web Audio ambient (synthesized, no external files)
    ============================================================ */
 (function () {
   'use strict';
@@ -9,13 +11,32 @@
   var root = document.getElementById('exhibit');
   if (!root) return;
 
+  /* ---------- exhibitions (current + preserved archive) ---------- */
+  var EXHIBITS = {
+    light: {
+      key: 'light', file: 'assets/exhibition-freedom.json?v=20261230a', mode: 'ex-mode-light',
+      tab: { ko: '현재 전시', en: 'Current Exhibition' },
+      name: { ko: '당연하지 않은 빛', en: 'Uncommon Light' }
+    },
+    han: {
+      key: 'han', file: 'assets/exhibition.json?v=20261204a', mode: 'ex-mode-han',
+      tab: { ko: '이전 전시 · 아카이브', en: 'Previous · Archive' },
+      name: { ko: '조선의 한, 빛이 되다', en: 'Han — When Sorrow Becomes Light' }
+    }
+  };
+  var EX_ORDER = ['light', 'han'];
+  var EXHIBIT = 'light';
+
   var DATA = null, DATA_PROMISE = null, LANG = 'ko';
+  var DATA_CACHE = {};
   var built = false, currentNo = 0, docentOpen = false;
   var lastFocus = null;
 
   /* ---------- language ---------- */
   function pageLang() { return (document.documentElement.lang === 'en') ? 'en' : 'ko'; }
   function L(obj) { return (obj && (obj[LANG] != null ? obj[LANG] : obj.ko)) || ''; }
+  function exName(k) { var e = EXHIBITS[k] || EXHIBITS.light; return e.name[LANG] || e.name.ko; }
+  function exTabLabel(k) { var e = EXHIBITS[k] || EXHIBITS.light; return e.tab[LANG] || e.tab.ko; }
 
   var UI = {
     ko: {
@@ -333,7 +354,7 @@
   function syncChrome() {
     if (!dom.bar) return;
     dom.bar.querySelector('[data-brand]').textContent = T('brand');
-    dom.bar.querySelector('[data-sb]').textContent = T('short');
+    dom.bar.querySelector('[data-sb]').textContent = exName(EXHIBIT);
     dom.closeBtn.querySelector('.tx').textContent = T('back');
     dom.closeBtn.title = T('backTitle');
     dom.langBtn.querySelector('.tx').textContent = T('langBtn');
@@ -383,14 +404,77 @@
   /* ============================================================
      DATA + RENDER
      ============================================================ */
-  function loadData() {
-    if (DATA) return Promise.resolve(DATA);
-    if (DATA_PROMISE) return DATA_PROMISE;
-    DATA_PROMISE = fetch('assets/exhibition.json?v=20261204a', { cache: 'no-cache' })
+  function loadData(key) {
+    key = key || EXHIBIT;
+    if (!EXHIBITS[key]) key = 'light';
+    if (DATA_CACHE[key]) return Promise.resolve(DATA_CACHE[key]);
+    if (DATA_PROMISE && DATA_PROMISE.exKey === key) return DATA_PROMISE;
+    var p = fetch(EXHIBITS[key].file, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function (j) { DATA = j; return j; })
-      .catch(function (e) { DATA_PROMISE = null; throw e; });
-    return DATA_PROMISE;
+      .then(function (j) { DATA_CACHE[key] = j; if (EXHIBIT === key) DATA = j; return j; })
+      .catch(function (e) { if (DATA_PROMISE === p) DATA_PROMISE = null; throw e; });
+    p.exKey = key;
+    DATA_PROMISE = p;
+    return p;
+  }
+
+  function resolveExhibit() {
+    var q;
+    try { q = new URL(location.href).searchParams; } catch (e) { q = null; }
+    var tab = q && (q.get('tab') || q.get('ex'));
+    if (tab && /^(archive|han|old)$/i.test(tab)) return 'han';
+    if (tab && /^(current|light|new)$/i.test(tab)) return 'light';
+    var art = q && q.get('art');
+    if (art) {
+      if (/^w\d+$/i.test(art)) return 'han';
+      if (/^f\d+$/i.test(art)) return 'light';
+    }
+    return 'light';
+  }
+
+  function applyExhibitMode() {
+    root.classList.toggle('ex-mode-light', EXHIBIT === 'light');
+    root.classList.toggle('ex-mode-han', EXHIBIT === 'han');
+  }
+
+  /* switch the active exhibition; DATA is loaded lazily and cached */
+  function setExhibit(key, opts) {
+    opts = opts || {};
+    if (!EXHIBITS[key]) key = 'light';
+    EXHIBIT = key;
+    applyExhibitMode();
+    DATA = DATA_CACHE[key] || null;
+    currentNo = 0;
+    docentOpen = false;
+    if (dom.viewer) dom.viewer.classList.remove('open');
+    if (!opts.keepContent && dom.scroll) {
+      dom.scroll.innerHTML = '<div class="ex-wrap"><div class="ex-load">' + esc(T('loading')) + '</div></div>';
+      dom.scroll.scrollTop = 0;
+    }
+    syncChrome();
+    return DATA;
+  }
+
+  function switchExhibit(key, from) {
+    if (!EXHIBITS[key] || key === EXHIBIT) return;
+    ga('exhibition_tab', { tab: key, from: from || 'tab', lang: LANG });
+    setExhibit(key);
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('view', 'exhibition');
+      if (key === 'han') u.searchParams.set('tab', 'archive'); else u.searchParams.delete('tab');
+      u.searchParams.delete('ex');
+      u.searchParams.delete('art');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+    loadData(key).then(function () {
+      if (EXHIBIT !== key) return;
+      renderAll();
+      if (dom.scroll) dom.scroll.scrollTop = 0;
+    }).catch(function () {
+      if (EXHIBIT !== key) return;
+      dom.scroll.innerHTML = '<div class="ex-wrap"><div class="ex-load">' + esc(T('loadFail')) + '</div></div>';
+    });
   }
 
   function themeById(id) {
@@ -404,26 +488,58 @@
     return null;
   }
 
+  function buildTabs() {
+    var nav = el('nav', 'ex-tabs');
+    nav.setAttribute('role', 'tablist');
+    nav.setAttribute('aria-label', LANG === 'ko' ? '전시 선택' : 'Choose an exhibition');
+    var inner = el('div', 'in');
+    EX_ORDER.forEach(function (k) {
+      var b = el('button', 'ex-tab' + (EXHIBIT === k ? ' on' : ''));
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', EXHIBIT === k ? 'true' : 'false');
+      b.setAttribute('data-ex', k);
+      b.innerHTML = '<span class="k">' + esc(exTabLabel(k)) + '</span><span class="t">' + esc(exName(k)) + '</span>';
+      b.addEventListener('click', function () { switchExhibit(k, 'tab'); });
+      inner.appendChild(b);
+    });
+    nav.appendChild(inner);
+    return nav;
+  }
+
   function renderAll() {
     if (!DATA) return;
     var scrollTop = dom.scroll.scrollTop;
     var scroll = dom.scroll;
     scroll.innerHTML = '';
+    scroll.appendChild(buildTabs());
     var wrap = el('div', 'ex-wrap');
 
-    /* hero */
+    /* hero (texts come from the exhibition JSON; the old archive keeps its own warm copy) */
+    var metaItems = (DATA.meta && DATA.meta.length) ? DATA.meta : [
+      { ko: '오리지널 작품 30점', en: '30 original works' },
+      { ko: '5부 · AI 도슨트 해설', en: '5 parts · AI docent' },
+      { ko: '한지 · 먹 · 쪽빛 · 금박', en: 'Hanji · ink · indigo · gold leaf' }
+    ];
+    var note = DATA.note || {
+      label: { ko: '온라인 특별전시', en: 'ONLINE SPECIAL EXHIBITION' },
+      text: { ko: '한지와 먹, 쪽빛과 금박. 전통의 재료로 다시 쓴 마음의 기록.', en: 'Hanji and ink, indigo and gold leaf — a record of the heart, rewritten in traditional materials.' },
+      foot: { ko: '30점 · 상설 온라인 전시', en: '30 works · online, always open' }
+    };
+    var titleTxt = L(DATA.title);
+    var comma = titleTxt.indexOf(',');
+    var titleHtml = esc(titleTxt.split(',')[0]) + (comma >= 0 ? '<em>,' + esc(titleTxt.split(',').slice(1).join(',')) + '</em>' : '');
     var hero = el('header', 'ex-hero');
     hero.innerHTML =
       '<div class="ex-hero-grid"><div class="ex-hero-main">' +
       '<p class="ex-eyebrow">' + esc(L(DATA.kicker)) + '</p>' +
-      '<h1>' + esc(L(DATA.title).split(',')[0]) + (L(DATA.title).indexOf(',') >= 0 ? '<em>,' + esc(L(DATA.title).split(',').slice(1).join(',')) + '</em>' : '') + '</h1>' +
+      '<h1>' + titleHtml + '</h1>' +
+      (DATA.subtitle ? '<p class="ex-sub">' + esc(L(DATA.subtitle)) + '</p>' : '') +
       '<p class="ex-lead">' + esc(L(DATA.lead)) + '</p>' +
-      '<div class="ex-meta"><span><i></i>' + esc(LANG === 'ko' ? '오리지널 작품 30점' : '30 original works') + '</span>' +
-      '<span><i></i>' + esc(LANG === 'ko' ? '5부 · AI 도슨트 해설' : '5 parts · AI docent') + '</span>' +
-      '<span><i></i>' + esc(LANG === 'ko' ? '한지 · 먹 · 쪽빛 · 금박' : 'Hanji · ink · indigo · gold') + '</span></div>' +
-      '</div><aside class="ex-hero-note"><span class="nlab">' + esc(LANG === 'ko' ? '온라인 특별전시' : 'ONLINE SPECIAL EXHIBITION') + '</span>' +
-      '<p>' + esc(LANG === 'ko' ? '한지와 먹, 쪽빛과 금박. 전통의 재료로 다시 쓴 마음의 기록.' : 'Hanji and ink, indigo and gold leaf — a record of the heart, rewritten in traditional materials.') + '</p>' +
-      '<span class="nfoot">' + esc(LANG === 'ko' ? '30점 · 상설 온라인 전시' : '30 works · online, always open') + '</span></aside></div>' +
+      '<div class="ex-meta">' + metaItems.map(function (m) { return '<span><i></i>' + esc(L(m)) + '</span>'; }).join('') + '</div>' +
+      '</div><aside class="ex-hero-note"><span class="nlab">' + esc(L(note.label)) + '</span>' +
+      '<p>' + esc(L(note.text)) + '</p>' +
+      '<span class="nfoot">' + esc(L(note.foot)) + '</span></aside></div>' +
       '<div class="ex-hero-rule"></div>';
     wrap.appendChild(hero);
 
@@ -592,13 +708,16 @@
       '</div>';
 
     var dpanel = info.querySelector('.ex-docent');
+    var labels = (DATA.labels && (DATA.labels[LANG] || DATA.labels.ko)) || {};
+    var dk = DATA.docKeys || ['symbol', 'joseon', 'modern', 'message'];
+    var lab = [labels.s1 || T('s1'), labels.s2 || T('s2'), labels.s3 || T('s3'), labels.s4 || T('s4')];
     dpanel.innerHTML =
       '<div class="dh">🎧 ' + esc(T('docHead')) + '</div>' +
       '<dl>' +
-      '<div class="row"><dt><i>1</i>' + esc(T('s1')) + '</dt><dd>' + esc(d.symbol || '') + '</dd></div>' +
-      '<div class="row"><dt><i>2</i>' + esc(T('s2')) + '</dt><dd>' + esc(d.joseon || '') + '</dd></div>' +
-      '<div class="row"><dt><i>3</i>' + esc(T('s3')) + '</dt><dd>' + esc(d.modern || '') + '</dd></div>' +
-      '<div class="row"><dt><i>4</i>' + esc(T('s4')) + '</dt><dd>' + esc(d.message || '') + '</dd></div>' +
+      '<div class="row"><dt><i>1</i>' + esc(lab[0]) + '</dt><dd>' + esc(d[dk[0]] || '') + '</dd></div>' +
+      '<div class="row"><dt><i>2</i>' + esc(lab[1]) + '</dt><dd>' + esc(d[dk[1]] || '') + '</dd></div>' +
+      '<div class="row"><dt><i>3</i>' + esc(lab[2]) + '</dt><dd>' + esc(d[dk[2]] || '') + '</dd></div>' +
+      '<div class="row"><dt><i>4</i>' + esc(lab[3]) + '</dt><dd>' + esc(d[dk[3]] || '') + '</dd></div>' +
       '</dl>';
 
     var btn = info.querySelector('.ex-docbtn');
@@ -676,6 +795,9 @@
     lastFocus = document.activeElement;
     buildShell();
     LANG = pageLang();
+    if (opts.exhibit && EXHIBITS[opts.exhibit]) EXHIBIT = opts.exhibit;
+    else EXHIBIT = resolveExhibit();
+    setExhibit(EXHIBIT);
     root.classList.add('open');
     root.setAttribute('aria-hidden', 'false');
     var st0 = document.getElementById('start');
@@ -686,7 +808,9 @@
       dom.hint.querySelector('button').textContent = T('soundHintBtn');
     }
 
-    var p = loadData().then(function () {
+    var loadKey = EXHIBIT;
+    var p = loadData(EXHIBIT).then(function () {
+      if (EXHIBIT !== loadKey) return;
       renderAll();
       var m = /[?&]art=([a-z0-9]+)/i.exec(location.search);
       if (m) {
@@ -703,10 +827,12 @@
     try {
       var u = new URL(location.href);
       u.searchParams.set('view', 'exhibition');
+      if (EXHIBIT === 'han') u.searchParams.set('tab', 'archive'); else u.searchParams.delete('tab');
+      u.searchParams.delete('ex');
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch (e) {}
 
-    ga('exhibition_open', { entry: opts.gesture ? 'button' : 'url', lang: LANG });
+    ga('exhibition_open', { entry: opts.gesture ? 'button' : 'url', lang: LANG, exhibit: EXHIBIT });
     return p;
   }
 
@@ -723,6 +849,8 @@
       var u = new URL(location.href);
       u.searchParams.delete('view');
       u.searchParams.delete('art');
+      u.searchParams.delete('tab');
+      u.searchParams.delete('ex');
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     } catch (e) {}
     var st = document.getElementById('start');
@@ -771,6 +899,8 @@
      ============================================================ */
   function boot() {
     LANG = pageLang();
+    EXHIBIT = resolveExhibit();
+    applyExhibitMode();
     buildShell();
     syncChrome();
     var q;
@@ -780,7 +910,7 @@
     } else {
       /* prefetch quietly so the room opens instantly */
       var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 1800); };
-      idle(function () { loadData().catch(function () {}); });
+      idle(function () { loadData('light').catch(function () {}); });
     }
 
     ['#exEntryStart', '#exEntryMap'].forEach(function (sel) {
@@ -795,6 +925,7 @@
   }
 
   window.__exhibit = { open: open, close: close, lang: function () { return LANG; }, setLang: setLang, viewer: openViewer,
+    exhibit: function () { return EXHIBIT; }, switchTo: switchExhibit,
     sound: function () { return { on: audio.on, state: audio.ctx ? audio.ctx.state : null, gain: audio.master ? audio.master.gain.value : 0, plucks: audio.plucks || 0 }; } };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

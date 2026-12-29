@@ -8,7 +8,7 @@
   --line:rgba(34,29,23,.13); --line-2:rgba(34,29,23,.26);
   --jjok:#2E4E6B; --yeonji:#A95247; --geum:#A9853C;
   --serif:"AppleMyungjo","NanumMyeongjo","Nanum Myeongjo","Noto Serif CJK KR","Noto Serif KR","Batang","바탕",serif;
-  --sans:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --sans:"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕","Noto Sans CJK KR",system-ui,sans-serif;
   --headh:58px;
   position:fixed; inset:0; z-index:92; display:none;
   background:var(--paper); color:var(--ink);
@@ -298,3 +298,86 @@
 #exhibit .ex-load{
   padding:clamp(60px,12vw,120px) 0; text-align:center; font-size:12.5px; letter-spacing:.06em; color:var(--muted);
 }
+
+/* ============================================================
+   Exhibition switch tabs — 현재 전시 / 이전 전시 아카이브
+   ============================================================ */
+#exhibit .ex-tabs{position:relative; z-index:21; border-bottom:1px solid var(--line)}
+#exhibit .ex-tabs .in{
+  max-width:1180px; margin:0 auto; padding:12px clamp(16px,4vw,40px) 0;
+  display:flex; gap:6px; overflow-x:auto; scrollbar-width:none;
+}
+#exhibit .ex-tabs .in::-webkit-scrollbar{display:none}
+#exhibit .ex-tab{
+  display:flex; flex-direction:column; align-items:flex-start; gap:3px; flex:none;
+  padding:9px 14px 12px; border-radius:8px 8px 0 0; text-align:left; white-space:nowrap;
+  color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-1px;
+  transition:color .25s, border-color .25s, background .25s;
+}
+#exhibit .ex-tab .k{font-size:9px; letter-spacing:.18em; color:var(--geum); text-transform:uppercase}
+#exhibit .ex-tab .t{font-family:var(--serif); font-size:13px; letter-spacing:.005em; line-height:1.3}
+#exhibit .ex-tab:hover{color:var(--ink-2); background:rgba(127,127,127,.08)}
+#exhibit .ex-tab.on{color:var(--ink); border-bottom-color:var(--yeonji)}
+#exhibit .ex-tab.on .k{color:var(--yeonji)}
+#exhibit .ex-tab:focus-visible{outline:none; box-shadow:inset 0 0 0 2px var(--yeonji); border-radius:8px}
+@media (max-width:560px){
+  #exhibit .ex-tabs .in{padding-top:10px; gap:2px}
+  #exhibit .ex-tab{padding:8px 10px 10px}
+  #exhibit .ex-tab .t{font-size:12px}
+}
+
+/* subtitle line under the hero title */
+#exhibit .ex-sub{
+  margin:-8px 0 18px; font-family:var(--serif); font-size:clamp(14px,2.4vw,17px);
+  line-height:1.7; letter-spacing:.01em; color:var(--ink-2);
+}
+
+/* ============================================================
+   Modern gallery theme — 「당연하지 않은 빛」 (Uncommon Light)
+   Cool white cube, ultramarine accent, sans-serif headings
+   ============================================================ */
+#exhibit.ex-mode-light{
+  --paper:#F2F2EF; --paper-2:#E9E9E4; --paper-3:#DFDFD9;
+  --ink:#0D0F13; --ink-2:#343941; --muted:#6E747C;
+  --line:rgba(13,15,19,.12); --line-2:rgba(13,15,19,.24);
+  --jjok:#1F2F7A; --yeonji:#2B48E0; --geum:#4F5B6B;
+}
+#exhibit.ex-mode-light .ex-bar{background:rgba(242,242,239,.9)}
+#exhibit.ex-mode-light .ex-nav::before{background:rgba(242,242,239,.94)}
+#exhibit.ex-mode-light .ex-viewer{background:rgba(240,240,238,.985)}
+#exhibit.ex-mode-light .ex-vbar{background:rgba(242,242,239,.97)}
+#exhibit.ex-mode-light .ex-no{background:rgba(242,242,239,.82)}
+#exhibit.ex-mode-light .ex-go{background:rgba(13,15,19,.78)}
+#exhibit.ex-mode-light .ex-thumb{border-color:rgba(13,15,19,.1)}
+#exhibit.ex-mode-light .ex-vart .frame{border-color:rgba(13,15,19,.12)}
+#exhibit.ex-mode-light .ex-docbtn:hover{background:#232831}
+#exhibit.ex-mode-light .ex-soundhint{background:rgba(13,15,19,.92)}
+
+#exhibit.ex-mode-light .ex-brand .mk,
+#exhibit.ex-mode-light .ex-hero h1,
+#exhibit.ex-mode-light .ex-sec-head h2,
+#exhibit.ex-mode-light .ex-cap .t,
+#exhibit.ex-mode-light .ex-vinfo h2,
+#exhibit.ex-mode-light .ex-docent dt,
+#exhibit.ex-mode-light .ex-tab .t,
+#exhibit.ex-mode-light .ex-hero-note p,
+#exhibit.ex-mode-light .ex-vinfo .line{font-family:var(--sans)}
+#exhibit.ex-mode-light .ex-brand .mk{font-weight:700; letter-spacing:-.01em}
+#exhibit.ex-mode-light .ex-hero h1{
+  font-weight:800; font-size:clamp(34px,7.2vw,66px); line-height:1.14; letter-spacing:-.045em;
+}
+#exhibit.ex-mode-light .ex-sub{font-family:var(--sans); font-weight:500; letter-spacing:-.005em; color:var(--ink-2)}
+#exhibit.ex-mode-light .ex-lead{line-height:1.95; max-width:58ch}
+#exhibit.ex-mode-light .ex-eyebrow{letter-spacing:.2em; color:var(--geum)}
+#exhibit.ex-mode-light .ex-meta i{background:var(--yeonji)}
+#exhibit.ex-mode-light .ex-sec-head h2{font-weight:700; letter-spacing:-.03em}
+#exhibit.ex-mode-light .ex-cap .t{font-weight:600; letter-spacing:-.015em}
+#exhibit.ex-mode-light .ex-vinfo h2{font-weight:800; letter-spacing:-.035em}
+#exhibit.ex-mode-light .ex-vinfo .line{font-weight:500; letter-spacing:-.01em}
+#exhibit.ex-mode-light .ex-docent dt{font-weight:600}
+#exhibit.ex-mode-light .ex-tab .t{font-weight:600}
+#exhibit.ex-mode-light .ex-part{border-radius:99px}
+#exhibit.ex-mode-light .ex-no{font-family:var(--sans); font-weight:600; letter-spacing:.08em}
+#exhibit.ex-mode-light .ex-vart .mat,
+#exhibit.ex-mode-light .ex-docent .dh{letter-spacing:.14em}
+#exhibit.ex-mode-light .ex-foot .sig b{font-family:var(--sans); font-weight:700}
