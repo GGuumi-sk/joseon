@@ -366,7 +366,17 @@
 #exhibit.ex-mode-light .ex-hero h1{
   font-weight:800; font-size:clamp(34px,7.2vw,66px); line-height:1.14; letter-spacing:-.045em;
 }
-#exhibit.ex-mode-light .ex-sub{font-family:var(--sans); font-weight:500; letter-spacing:-.005em; color:var(--ink-2)}
+#exhibit.ex-mode-light .ex-sub{
+  font-family:var(--serif); font-weight:400; font-size:clamp(17px,3vw,25px); line-height:1.55;
+  letter-spacing:-.005em; color:var(--ink); margin:-10px 0 22px; text-wrap:balance;
+}
+#exhibit.ex-mode-light .ex-sub::before{
+  content:""; display:block; width:36px; height:1px; background:var(--yeonji); margin:0 0 14px;
+}
+@media (max-width:560px){
+  #exhibit.ex-mode-light .ex-sub{font-size:17px; margin:-6px 0 18px}
+  #exhibit.ex-mode-light .ex-sub::before{margin-bottom:11px}
+}
 #exhibit.ex-mode-light .ex-lead{line-height:1.95; max-width:58ch}
 #exhibit.ex-mode-light .ex-eyebrow{letter-spacing:.2em; color:var(--geum)}
 #exhibit.ex-mode-light .ex-meta i{background:var(--yeonji)}
