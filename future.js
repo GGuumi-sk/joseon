@@ -1,7 +1,7 @@
 /* ============================================================
    🔮 2075 미래 시뮬레이터 — index.html?view=future
    도시 대표 명소 4곳 × 9가지 미래 시나리오 × 4개 변수(낮음·보통·높음) 3단계
-   - 1795 과거 · 2026 현재 · 2075 미래 비교
+   - 1795 과거 · 2027 현재 · 2075 미래 비교
    - KO / EN, GA4(future_open · future_sim_change)
    ============================================================ */
 (function () {
@@ -21,8 +21,8 @@
       town: { ko: '서울', en: 'Seoul' },
       past: { ko: '1795년, 도성의 정남문. 밤이면 문을 닫아 통행을 막고, 새벽 종소리와 함께 다시 열었습니다.',
               en: '1795: the south gate of the walled capital, shut at night and reopened at the dawn bell.' },
-      now: { ko: '2026년, 같은 자리. 성문 아래로 차량과 사람이 끊임없이 오갑니다.',
-             en: '2026: the same spot, with cars and people flowing under the gate all day.' }
+      now: { ko: '2027년, 같은 자리. 성문 아래로 차량과 사람이 끊임없이 오갑니다.',
+             en: '2027: the same spot, with cars and people flowing under the gate all day.' }
     },
     gwangju: {
       key: 'gwangju', place: 'gse',
@@ -31,8 +31,8 @@
       town: { ko: '광주', en: 'Gwangju' },
       past: { ko: '1795년, 광주읍성의 남문 앞. 성벽 아래로 장꾼과 나그네가 오갔습니다.',
               en: '1795: outside the south gate of Gwangju’s town wall, where traders and travellers passed.' },
-      now: { ko: '2026년, 옛 성벽 곁으로 현대 건물과 산책로가 들어섰습니다.',
-             en: '2026: modern buildings and a walking path now stand beside the old wall.' }
+      now: { ko: '2027년, 옛 성벽 곁으로 현대 건물과 산책로가 들어섰습니다.',
+             en: '2027: modern buildings and a walking path now stand beside the old wall.' }
     },
     suwon: {
       key: 'suwon', place: 'hhg',
@@ -41,8 +41,8 @@
       town: { ko: '수원', en: 'Suwon' },
       past: { ko: '1795년, 정조가 머물던 화성행궁의 정전. 을묘원행의 잔치가 이 마당에서 열렸습니다.',
               en: '1795: the main hall of the royal retreat where King Jeongjo stayed during his 1795 visit.' },
-      now: { ko: '2026년, 행궁 마당을 관람객이 걷고, 담장 너머로 수원 시가지가 보입니다.',
-             en: '2026: visitors walk the courtyard, with the city of Suwon rising beyond the walls.' }
+      now: { ko: '2027년, 행궁 마당을 관람객이 걷고, 담장 너머로 수원 시가지가 보입니다.',
+             en: '2027: visitors walk the courtyard, with the city of Suwon rising beyond the walls.' }
     },
     jeonju: {
       key: 'jeonju', place: 'jpn',
@@ -51,8 +51,8 @@
       town: { ko: '전주', en: 'Jeonju' },
       past: { ko: '1795년, 전주성의 남문. 성안의 관아와 성밖의 장터를 잇던 문입니다.',
               en: '1795: the south gate of Jeonju’s fortress, linking the offices inside to the markets outside.' },
-      now: { ko: '2026년, 사거리 한가운데 남은 성문 너머로 전주 도심이 이어집니다.',
-             en: '2026: the gate stands mid-intersection, the modern city spreading behind it.' }
+      now: { ko: '2027년, 사거리 한가운데 남은 성문 너머로 전주 도심이 이어집니다.',
+             en: '2027: the gate stands mid-intersection, the modern city spreading behind it.' }
     },
     busan: {
       key: 'busan', place: 'bjs',
@@ -61,8 +61,8 @@
       town: { ko: '부산', en: 'Busan' },
       past: { ko: '1795년, 왜군이 쌓은 성을 둘러 만든 부산진 첨사영. 성 위에서 부산포와 왜관이 내려다보였습니다.',
               en: '1795: the Busanjin garrison, built around a Japanese fort, looking over the harbour and the Japan compound.' },
-      now: { ko: '2026년, 자성대공원. 옛 성벽 아래로 부산 도심과 항구가 이어집니다.',
-             en: '2026: Jaseongdae Park, with the modern city and harbour below the old wall.' }
+      now: { ko: '2027년, 자성대공원. 옛 성벽 아래로 부산 도심과 항구가 이어집니다.',
+             en: '2027: Jaseongdae Park, with the modern city and harbour below the old wall.' }
     }
   };
 
@@ -72,7 +72,7 @@
       v: [100, 0, 100, 50],
       name: { ko: 'AI 생태도시', en: 'AI Eco-City' },
       tag: { ko: '유토피아', en: 'Utopia' },
-      head: { ko: '{city} — 50년 만에 돌아온 걷는 거리, 자동화율 {auto}%',
+      head: { ko: '{city} — 48년 만에 돌아온 걷는 거리, 자동화율 {auto}%',
               en: '{city} — the walkable street returns, with {auto}% automation' },
       line: { ko: '가로수와 초목이 건물 벽을 타고 오르고, 전동 포드가 소리 없이 지나갑니다. 하늘에는 새 떼가 돌아왔습니다.',
               en: 'Greenery climbs the building walls, silent electric pods glide past, and the birds have come back.' },
@@ -189,8 +189,8 @@
       mk: '🔮 2075 미래 시뮬레이터', sub: 'Future Simulator',
       back: '돌아가기', lang: 'EN',
       boxCity: '도시 · 명소', boxEra: '시대 비교', boxVars: '네 가지 변수 · 낮음·보통·높음', boxPreset: '시나리오 프리셋',
-      eraPast: '1795 과거', eraNow: '2026 현재', eraFuture: '2075 미래',
-      news: '2075년 가상 뉴스', pastK: '1795년 · 시간여행', nowK: '2026년 · 현재',
+      eraPast: '1795 과거', eraNow: '2027 현재', eraFuture: '2075 미래',
+      news: '2075년 가상 뉴스', pastK: '1795년 · 시간여행', nowK: '2027년 · 현재',
       mTemp: '예상 기온', mPop: '유동인구 지수', mAuto: '자동화율', mHeri: '전통 보존',
       hint: '각 변수를 낮음·보통·높음 세 단계 중 하나로 맞추면, 그 조합에 맞는 2075 시나리오로 사진과 가상 뉴스·지표가 함께 바뀝니다.',
       reset: '처음 값으로', detail: '이 명소 이야기 보기 →',
@@ -204,8 +204,8 @@
       mk: '🔮 2075 Future Simulator', sub: 'Time Travel Korea 1795',
       back: 'Back', lang: 'KO',
       boxCity: 'City · Landmark', boxEra: 'Compare eras', boxVars: 'Four variables · low, mid, high', boxPreset: 'Scenario presets',
-      eraPast: '1795 past', eraNow: '2026 now', eraFuture: '2075 future',
-      news: '2075 Future News', pastK: '1795 · time travel', nowK: '2026 · present',
+      eraPast: '1795 past', eraNow: '2027 now', eraFuture: '2075 future',
+      news: '2075 Future News', pastK: '1795 · time travel', nowK: '2027 · present',
       mTemp: 'Projected temp.', mPop: 'Footfall index', mAuto: 'Automation', mHeri: 'Heritage kept',
       hint: 'Set each variable to low, mid or high, and the photo, future news and figures switch together to the matching 2075 scenario.',
       reset: 'Reset', detail: 'Read the place story →',
@@ -634,7 +634,7 @@
     dom.place.innerHTML = '<span class="pin">📍</span><b>' + esc(L(c.site)) + '</b><span>· ' + esc(L(c.name)) + '</span>';
     dom.foot.textContent = T('foot');
 
-    var alt = L(c.site) + ' · ' + (ERA === 'future' ? '2075 ' + L(SCEN[SCN].name) : ERA === 'past' ? '1795' : '2026');
+    var alt = L(c.site) + ' · ' + (ERA === 'future' ? '2075 ' + L(SCEN[SCN].name) : ERA === 'past' ? '1795' : '2027');
     showImg(eraImg(), alt);
 
     if (ERA === 'future') {
@@ -657,11 +657,11 @@
         '<li><span class="lb">' + esc(T('mHeri')) + '</span><span class="vl">' + m.heritage + '%</span></li>';
       dom.line.textContent = L(SCEN[SCN].line);
     } else {
-      dom.year.textContent = ERA === 'past' ? '1795' : '2026';
+      dom.year.textContent = ERA === 'past' ? '1795' : '2027';
       dom.scnTag.style.display = 'none';
       dom.tint.style.opacity = '0';
       dom.newsK.textContent = ERA === 'past' ? T('pastK') : T('nowK');
-      dom.head.textContent = (ERA === 'past' ? (LANG === 'ko' ? '1795년, ' : 'In 1795, ') : (LANG === 'ko' ? '2026년, ' : 'In 2026, ')) + L(c.site);
+      dom.head.textContent = (ERA === 'past' ? (LANG === 'ko' ? '1795년, ' : 'In 1795, ') : (LANG === 'ko' ? '2027년, ' : 'In 2027, ')) + L(c.site);
       dom.metrics.innerHTML = '';
       dom.line.textContent = ERA === 'past' ? L(c.past) : L(c.now);
     }

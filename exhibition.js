@@ -14,7 +14,7 @@
   /* ---------- exhibitions (current + preserved archive) ---------- */
   var EXHIBITS = {
     light: {
-      key: 'light', file: 'assets/exhibition-freedom.json?v=20261230a', mode: 'ex-mode-light',
+      key: 'light', file: 'assets/exhibition-freedom.json?v=20261231a', mode: 'ex-mode-light',
       tab: { ko: '현재 전시', en: 'Current Exhibition' },
       name: { ko: '당연하지 않은 빛', en: 'Uncommon Light' }
     },
